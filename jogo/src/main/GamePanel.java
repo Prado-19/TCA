@@ -11,10 +11,10 @@ import tile.TileManager;
 public class GamePanel extends JPanel implements Runnable{
 
     // configurações da tela
-    final int originalTileSize = 32; // 16x16 blocos
+    final int originalTileSize = 32; // 32x32 blocos
     final int scale = 2;
 
-    public final int tileSize = originalTileSize * scale; // 48x48 blocos
+    public final int tileSize = originalTileSize * scale; // 64 blocos
     public final int maxScreenCol = 20;
     public final int maxScreenRow = 16;
     public final int screenWidth = tileSize * maxScreenCol; // 768 pixels

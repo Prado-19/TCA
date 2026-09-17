@@ -31,13 +31,28 @@ public class TileManager {
             tile[0].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass.png"));
 
             tile[1] = new Tile();
-            tile[1].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grassflower.png"));
+            tile[1].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-brush.png"));
 
             tile[2] = new Tile();
-            tile[2].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/wall.png"));
+            tile[2].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-flower-white.png"));
 
             tile[3] = new Tile();
-            tile[3].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/water.png"));
+            tile[3].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-flower-pink.png"));
+
+            tile[4] = new Tile();
+            tile[4].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-flower-blue.png"));
+
+            tile[5] = new Tile();
+            tile[5].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-flower-pink-blue.png"));
+
+            tile[6] = new Tile();
+            tile[6].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-flower-white-blue.png"));
+
+            tile[7] = new Tile();
+            tile[7].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-stone-small.png"));
+
+            tile[8] = new Tile();
+            tile[8].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-stone-medium.png"));
 
         } catch (IOException e) {
             e.printStackTrace();
