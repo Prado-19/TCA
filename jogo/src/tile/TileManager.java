@@ -17,7 +17,7 @@ public class TileManager {
     public TileManager(GamePanel gp) {
 
         this.gp = gp;
-        tile = new Tile[30];
+        tile = new Tile[50];
         mapTileNum= new int[gp.maxWorldCol][gp.maxWorldRow];
 
         getTileImage();
@@ -107,6 +107,30 @@ public class TileManager {
 
             tile[26] = new Tile();
             tile[26].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/sprite-12.png"));
+
+            tile[27] = new Tile();
+            tile[27].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-1.png"));
+
+            tile[28] = new Tile();
+            tile[28].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-2.png"));
+
+            tile[29] = new Tile();
+            tile[29].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-3.png"));
+
+            tile[30] = new Tile();
+            tile[30].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-4.png"));
+
+            tile[31] = new Tile();
+            tile[31].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/a.png"));
+
+            tile[32] = new Tile();
+            tile[32].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/b.png"));
+
+            tile[33] = new Tile();
+            tile[33].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/c.png"));
+
+            tile[34] = new Tile();
+            tile[34].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/d.png"));
 
         } catch (IOException e) {
             e.printStackTrace();
