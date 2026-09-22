@@ -54,8 +54,8 @@ public class TileManager {
             tile[8] = new Tile();
             tile[8].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-stone-medium.png"));
 
-            // tile[9] = new Tile();
-            // tile[9].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-shadow.png"));
+            tile[9] = new Tile();
+            tile[9].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/grass-shadow.png"));
 
             tile[10] = new Tile();
             tile[10].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-1.png"));
