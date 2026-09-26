@@ -25,10 +25,10 @@ public class Player extends Entity {
         screenY = gp.screenHeight / 2 - (gp.tileSize / 2);
 
         solidArea = new Rectangle();
-        solidArea.x = 28;
-        solidArea.y = 32;
+        solidArea.x = 6;
+        solidArea.y = 40;
         solidArea.width = 52;
-        solidArea.height = 52;
+        solidArea.height = 20;
 
         setDefaultValues();
         getPlayerImage();

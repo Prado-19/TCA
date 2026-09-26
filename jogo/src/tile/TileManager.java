@@ -96,68 +96,68 @@ public class TileManager {
             tile[22] = new Tile();
             tile[22].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/sprite-12.png"));
 
-            tile[23] = new Tile();
-            tile[23].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-1.png"));
+            // tile[23] = new Tile();
+            // tile[23].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-1.png"));
 
-            tile[24] = new Tile();
-            tile[24].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-2.png"));
+            // tile[24] = new Tile();
+            // tile[24].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-2.png"));
 
-            tile[25] = new Tile();
-            tile[25].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-3.png"));
+            // tile[25] = new Tile();
+            // tile[25].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-3.png"));
 
-            tile[26] = new Tile();
-            tile[26].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-4.png"));
+            // tile[26] = new Tile();
+            // tile[26].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-4.png"));
 
-            tile[27] = new Tile();
-            tile[27].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/a.png"));
+            // tile[27] = new Tile();
+            // tile[27].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/a.png"));
 
-            tile[28] = new Tile();
-            tile[28].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/b.png"));
+            // tile[28] = new Tile();
+            // tile[28].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/b.png"));
 
-            tile[29] = new Tile();
-            tile[29].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/c.png"));
+            // tile[29] = new Tile();
+            // tile[29].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/c.png"));
 
-            tile[30] = new Tile();
-            tile[30].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/d.png"));
+            // tile[30] = new Tile();
+            // tile[30].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/d.png"));
 
             tile[31] = new Tile();
-            tile[31].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-a1.png"));
+            tile[31].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arbol-1.png"));
             tile[31].collision = true;
 
             tile[32] = new Tile();
-            tile[32].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-a2.png"));
+            tile[32].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arbol-2.png"));
             tile[32].collision = true;
 
             tile[33] = new Tile();
-            tile[33].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-a3.png"));
+            tile[33].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arbol-3.png"));
             tile[33].collision = true;
 
             tile[34] = new Tile();
-            tile[34].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-b1.png"));
+            tile[34].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arbol-4.png"));
             tile[34].collision = true;
 
             tile[35] = new Tile();
-            tile[35].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-b2.png"));
+            tile[35].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arbol-5.png"));
             tile[35].collision = true;
 
             tile[36] = new Tile();
-            tile[36].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-b3.png"));
+            tile[36].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arbol-6.png"));
             tile[36].collision = true;
 
-            tile[37] = new Tile();
-            tile[37].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-c1.png"));
-            tile[37].collision = true;
+            // tile[37] = new Tile();
+            // tile[37].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-c1.png"));
+            // tile[37].collision = true;
 
-            tile[38] = new Tile();
-            tile[38].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-c2.png"));
-            tile[38].collision = true;
+            // tile[38] = new Tile();
+            // tile[38].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-c2.png"));
+            // tile[38].collision = true;
 
-            tile[39] = new Tile();
-            tile[39].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-c3.png"));
-            tile[39].collision = true;
+            // tile[39] = new Tile();
+            // tile[39].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-c3.png"));
+            // tile[39].collision = true;
 
             tile[40] = new Tile();
-            tile[40].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore.png"));
+            tile[40].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arbol.png"));
             tile[40].collision = true;
 
 
