@@ -96,29 +96,29 @@ public class TileManager {
             tile[22] = new Tile();
             tile[22].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/sprite-12.png"));
 
-            // tile[23] = new Tile();
-            // tile[23].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-1.png"));
+            tile[23] = new Tile();
+            tile[23].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-1.png"));
 
-            // tile[24] = new Tile();
-            // tile[24].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-2.png"));
+            tile[24] = new Tile();
+            tile[24].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-2.png"));
 
-            // tile[25] = new Tile();
-            // tile[25].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-3.png"));
+            tile[25] = new Tile();
+            tile[25].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-3.png"));
 
-            // tile[26] = new Tile();
-            // tile[26].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/chao-4.png"));
+            tile[26] = new Tile();
+            tile[26].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-4.png"));
 
-            // tile[27] = new Tile();
-            // tile[27].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/a.png"));
+            tile[27] = new Tile();
+            tile[27].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-5.png"));
 
-            // tile[28] = new Tile();
-            // tile[28].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/b.png"));
+            tile[28] = new Tile();
+            tile[28].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-6.png"));
 
-            // tile[29] = new Tile();
-            // tile[29].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/c.png"));
+            tile[29] = new Tile();
+            tile[29].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-7.png"));
 
-            // tile[30] = new Tile();
-            // tile[30].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/d.png"));
+            tile[30] = new Tile();
+            tile[30].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-8.png"));
 
             tile[31] = new Tile();
             tile[31].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arbol-1.png"));
@@ -144,13 +144,13 @@ public class TileManager {
             tile[36].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arbol-6.png"));
             tile[36].collision = true;
 
-            // tile[37] = new Tile();
-            // tile[37].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-c1.png"));
-            // tile[37].collision = true;
+            tile[37] = new Tile();
+            tile[37].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-9.png"));
+            tile[37].collision = true;
 
-            // tile[38] = new Tile();
-            // tile[38].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-c2.png"));
-            // tile[38].collision = true;
+            tile[38] = new Tile();
+            tile[38].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/arvore-10.png"));
+            tile[38].collision = true;
 
             // tile[39] = new Tile();
             // tile[39].image = ImageIO.read(getClass().getResourceAsStream("/image/tiles/tree-c3.png"));
@@ -212,8 +212,9 @@ public class TileManager {
             int screenY = worldY - gp.player.worldY + gp.player.screenY;
             
             if (worldX + gp.tileSize > gp.player.worldX - gp.player.screenX && worldX - gp.tileSize < gp.player.worldX + gp.player.screenX &&
-                worldY + gp.tileSize > gp.player.worldY - gp.player.screenY && worldY - gp.tileSize                                                                                                                                                                                                                                                                                                                   < gp.player.worldY + gp.player.screenY) {
-                g2.drawImage(tile[tileNum].image, screenX, screenY, gp.tileSize, gp.tileSize, null);
+                worldY + gp.tileSize > gp.player.worldY - gp.player.screenY && worldY - gp.tileSize < gp.player.worldY + gp.player.screenY) {
+                    
+                    g2.drawImage(tile[tileNum].image, screenX, screenY, gp.tileSize, gp.tileSize, null);
             }
             worldCol++;
 
