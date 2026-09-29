@@ -36,8 +36,8 @@ public class Player extends Entity {
 
     public void setDefaultValues() {
 
-        worldX = gp.tileSize * 9;
-        worldY = gp.tileSize * 7;
+        worldX = gp.tileSize * 5;
+        worldY = gp.tileSize * 1;
         speed = 4;
         direction = "down";
     }
