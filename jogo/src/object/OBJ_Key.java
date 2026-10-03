@@ -10,7 +10,7 @@ public class OBJ_Key extends SuperObject {
         name = "Key";
         try {
 
-            image = ImageIO.read(getClass().getResource("/image/objects/key.png"));
+            image = ImageIO.read(getClass().getResource("/res/objects/key.png"));
 
         } catch (IOException e) {
             e.printStackTrace();
