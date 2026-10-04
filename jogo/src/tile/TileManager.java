@@ -69,6 +69,18 @@ public class TileManager {
             setup(41, "tree-2-13", true);
             setup(42, "tree-2-14", true);
             setup(43, "grass-brush", false);
+            setup(44, "water", true);
+            setup(45, "water-1", true);
+            setup(46, "water-2", true);
+            setup(47, "water-3", true);
+            setup(48, "water-4", true);
+            setup(49, "water-5", true);
+            setup(50, "water-6", true);
+            setup(51, "water-7", true);
+            setup(52, "water-8", true);
+            setup(53, "water-9", true);
+            setup(54, "water-10", true);
+
     }
 
     public void setup(int index, String imageName, boolean collision) {
