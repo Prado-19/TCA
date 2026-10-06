@@ -33,7 +33,7 @@ public class TileManager {
             setup(5, "grass-flower-white-blue", false);
             setup(6, "grass-stone-small", false);
             setup(7, "grass-stone-medium", false);
-            setup(8, "grass-stone", false);
+            setup(8, "grass-stone-big", false);
             setup(9, "grass-shadow", false);
             setup(10, "sprite-0", false);
             setup(11, "sprite-1", false);

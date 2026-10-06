@@ -12,6 +12,7 @@ public class NPC_OldMan extends Entity{
         speed = 1;
 
         getImage();
+        setDialogue();
     }
 
     public void getImage() {
@@ -23,6 +24,13 @@ public class NPC_OldMan extends Entity{
         left2 = setup("/npc/oldman_left_2");
         right1 = setup("/npc/oldman_right_1");
         right2 = setup("/npc/oldman_right_2");
+    }
+
+    public void setDialogue() {
+
+        dialogues[0] = "Qualquer coisa";
+        dialogues[1] = "oi oi oi oi texto grande muito grande sem ideia to\n sem ideia mais um pouco";
+        dialogues[2] = "A Isabeli te ama muito";
     }
 
     public void setAction() {
@@ -47,5 +55,9 @@ public class NPC_OldMan extends Entity{
 
             actionLockCounter = 0;
         }
+    }
+
+    public void speak() {
+       super.speak();
     }
 }
