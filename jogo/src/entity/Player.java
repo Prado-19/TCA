@@ -52,7 +52,7 @@ public class Player extends Entity {
     }
 
     public void update() {
-        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true) {
+        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true || keyH.spacePressed == true ) {
             if (keyH.upPressed == true) {
                 direction = "up";
             }
@@ -81,10 +81,8 @@ public class Player extends Entity {
             // CHECK EVENT
             gp.eHandler.checkEvent();
 
-            gp.keyH.spacePressed = false;
-
             // IF COLLISION IS FLASE, PLAYER CAN MOVE
-            if (collisionOn == false) {
+            if (collisionOn == false && keyH.spacePressed == false) {
                 
                 switch (direction) {
                     case "up":
@@ -101,6 +99,8 @@ public class Player extends Entity {
                         break;
                 }
             }
+
+            gp.keyH.spacePressed = false;
 
             spriteCounter++;
             if (spriteCounter > 6) {
