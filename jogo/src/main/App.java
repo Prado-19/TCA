@@ -7,7 +7,7 @@ public class App {
         JFrame window = new JFrame();
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false); // não conseguir redimencionar a janela
-        window.setTitle("Nome Super Hiper Mega Criativo");
+        window.setTitle("SPACE 404");
 
         GamePanel gamePanel = new GamePanel();
         window.add(gamePanel);

@@ -4,6 +4,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
 
 public class UI {
 
@@ -15,6 +16,8 @@ public class UI {
     int messageCount = 0;
     public boolean gameFinished = false;
     public String currentDialogue = "";
+    public int commandNum = 0;
+    public BufferedImage screenTiTle;
 
 
     public UI(GamePanel gp) {
@@ -35,6 +38,11 @@ public class UI {
         g2.setFont(arial_40);
         g2.setColor(Color.WHITE);
 
+        // TITLE STATE
+        if (gp.gameState == gp.titleState) {
+            drawTitleScreen();
+        }
+
         // PLAY STATE
         if (gp.gameState == gp.playState) {
             
@@ -46,6 +54,76 @@ public class UI {
         // DIALOGUE STATE
         if (gp.gameState == gp.dialogueState) {
             drawDialogueScreen();
+        }
+    }
+
+    public void drawTitleScreen() {
+        g2.setColor(Color.BLACK);
+        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+
+        // IMAGE SCREEN
+        // try {
+        //     screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/title-image.png"));
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        // }
+        
+        // g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
+
+        // TITLE NAME
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 96F));
+        String text = "Space 404";
+        int x = getXforCenteredText(text);
+        int y = gp.tileSize * 5;
+
+        // SHADOW
+        g2.setColor(Color.GRAY);
+        g2.drawString(text, x + 5, y + 5);
+
+        // MAIN COLOR
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y);
+
+        // IMAGE PLAYER
+        x = gp.screenWidth / 2 - (gp.tileSize * 2) / 2;
+        y += gp.tileSize * 2;
+        g2.drawImage(gp.player.down1, x, y, gp.tileSize * 2, gp.tileSize * 2, null);
+
+
+        // MENU
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 48F));
+
+        text = "NEW GAME";
+        x = getXforCenteredText(text);
+        y += gp.tileSize * 4;
+        g2.drawString(text, x, y);
+
+        if (commandNum == 0) {
+            g2.drawString("→", x - gp.tileSize, y);
+        }
+
+        text = "LOAD GAME";
+        x = getXforCenteredText(text);
+        y += gp.tileSize;
+        g2.drawString(text, x, y);
+        if (commandNum == 1) {
+            g2.drawString("→", x - gp.tileSize, y);
+        }
+
+        text = "OPTIONS";
+        x = getXforCenteredText(text);
+        y += gp.tileSize;
+        g2.drawString(text, x, y);
+        if (commandNum == 2) {
+            g2.drawString("→", x - gp.tileSize, y);
+        }
+
+        text = "QUIT";
+        x = getXforCenteredText(text);
+        y += gp.tileSize;
+        g2.drawString(text, x, y);
+        if (commandNum == 3) {
+            g2.drawString("→", x - gp.tileSize, y);
         }
     }
 

@@ -78,6 +78,11 @@ public class Player extends Entity {
             int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
             interactNPC(npcIndex);
 
+            // CHECK EVENT
+            gp.eHandler.checkEvent();
+
+            gp.keyH.spacePressed = false;
+
             // IF COLLISION IS FLASE, PLAYER CAN MOVE
             if (collisionOn == false) {
                 
@@ -129,7 +134,6 @@ public class Player extends Entity {
                 gp.npc[i].speak();
             }
         }
-        gp.keyH.spacePressed = false;
     }
 
     public void draw(Graphics2D g2) {
