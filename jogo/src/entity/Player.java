@@ -23,11 +23,11 @@ public class Player extends Entity {
 
         solidArea = new Rectangle();
         solidArea.x = 6;
-        solidArea.y = 40;
+        solidArea.y = 10;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
         solidArea.width = 52;
-        solidArea.height = 20;
+        solidArea.height = 44;
 
         setDefaultValues();
         getPlayerImage();
