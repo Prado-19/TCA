@@ -20,6 +20,8 @@ public class UI {
     public String currentDialogue = "";
     public int commandNum = 0;
     public BufferedImage screenTiTle;
+    public int slotCol = 0;
+    public int slotRow = 0;
 
 
     public UI(GamePanel gp) {
@@ -48,6 +50,7 @@ public class UI {
         // PLAY STATE
         if (gp.gameState == gp.playState) {
             drawMessage();
+            drawInventorySmall();
         }
         // PAUSE STATE
         if (gp.gameState == gp.pauseState) {
@@ -60,7 +63,111 @@ public class UI {
         // CHARACTER STATE
         if (gp.gameState == gp.characterState) {
             drawCharacterScreen();
+            drawInventory();
         }
+    }
+
+    public void drawInventorySmall() {
+        // FRAME
+        int frameX = (gp.screenWidth / 2) - (gp.tileSize * 3);
+        int frameY = gp.screenHeight - (gp.tileSize * 3);
+        int frameWidth = gp.tileSize * 6 - (gp.tileSize / 2);
+        int frameHeight = gp.tileSize + (gp.tileSize / 2);
+
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
+        // SLOT 
+        final int slotXstart = frameX + 15;
+        final int slotYStart = frameY + 15;
+        int slotX = slotXstart;
+        int slotY = slotYStart;
+
+        // DRAW PLAYER'S ITEMS SMALL
+        // for (int i = 0; i < gp.player.inventorySmall.size(); i++) {
+        //     g2.drawImage(gp.player.inventorySmall.get(i).down1, slotX, slotY, null);
+
+        //     slotX += gp.tileSize;
+
+        // }
+
+        // CURSOR
+        int cursorX = slotXstart + (gp.tileSize * slotCol);
+        int cursorY = slotYStart + (gp.tileSize * slotRow);
+        int cursorWidth = gp.tileSize;
+        int cursorHeight = gp.tileSize;
+
+        // DRAW CURSOR
+        g2.setColor(Color.WHITE);
+        g2.setStroke(new BasicStroke(3));
+        g2.drawRoundRect(cursorX, cursorY, cursorWidth, cursorHeight, 10, 10);
+    }
+
+    public void drawInventory() {
+        // FRAME
+        int frameX = gp.tileSize * 13;
+        int frameY = gp.tileSize * 8;
+        int frameWidth = gp.tileSize * 6;
+        int frameHeight = gp.tileSize * 6;
+
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
+        // SLOT 
+        final int slotXstart = frameX + 30;
+        final int slotYStart = frameY + 30;
+        int slotX = slotXstart;
+        int slotY = slotYStart;
+
+        // DRAW PLAYER'S ITEMS
+        for (int i = 0; i < gp.player.inventory.size(); i++) {
+            g2.drawImage(gp.player.inventory.get(i).down1, slotX, slotY, null);
+
+            slotX += gp.tileSize;
+
+            if (i == 4 || i == 9 || i == 14 || i == 19) {
+                slotX = slotXstart;
+                slotY += gp.tileSize;
+            }
+
+        }
+
+        // CURSOR
+        int cursorX = slotXstart + (gp.tileSize * slotCol);
+        int cursorY = slotYStart + (gp.tileSize * slotRow);
+        int cursorWidth = gp.tileSize;
+        int cursorHeight = gp.tileSize;
+
+        // DRAW CURSOR
+        g2.setColor(Color.WHITE);
+        g2.setStroke(new BasicStroke(3));
+        g2.drawRoundRect(cursorX, cursorY, cursorWidth, cursorHeight, 10, 10);
+
+        // DESCRIPTION FRAME
+        int dFrameX = frameX;
+        int dFrameY = frameY + frameHeight + (gp.tileSize / 2);
+        int dFrameWidth = frameWidth;
+        int dFrameHeight = gp.tileSize;
+        
+
+        // DRAW DESCRIPTION TEXT
+        int textX = dFrameX + 20;
+        int textY = dFrameY + 42;
+
+        g2.setFont(g2.getFont().deriveFont(28F));
+
+        int itemIndex = getItemIndexOnSlot();
+
+        if (itemIndex < gp.player.inventory.size()) {
+            drawSubWindow(dFrameX, dFrameY, dFrameWidth, dFrameHeight);
+            for (String line : gp.player.inventory.get(itemIndex).description.split("\n")) {
+                g2.drawString(line, textX, textY);
+                textY += 20;
+            }
+        }
+    }
+
+    public int getItemIndexOnSlot() {
+        int itemIndex = slotCol + (slotRow * 5);
+        return itemIndex;
     }
 
     public void drawMessage() {
@@ -90,9 +197,9 @@ public class UI {
 
     public void drawCharacterScreen() {
         // CREATE A FRAME 
-        final int frameX = gp.tileSize * 14;
+        final int frameX = gp.tileSize * 13;
         final int frameY = gp.tileSize;
-        final int frameWidth = gp.tileSize * 5;
+        final int frameWidth = gp.tileSize * 6;
         final int frameHeight = gp.tileSize * 6;
 
         drawSubWindow(frameX, frameY, frameWidth, frameHeight);

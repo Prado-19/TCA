@@ -4,8 +4,10 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 import main.GamePanel;
 import main.KeyHandler;
+import object.OBJ_Boots;
 
 public class Player extends Entity {
 
@@ -13,6 +15,10 @@ public class Player extends Entity {
     public final int screenX;
     public final int screenY;
     int standCounter = 0;
+    public ArrayList<Entity> inventory = new ArrayList<>();
+    public ArrayList<Entity> inventorySmall = new ArrayList<>();
+    public final int maxInventorySmallSize = 5;
+    public final int maxInventorySize = 25;
 
     public Player(GamePanel gp, KeyHandler keyH) {
         super(gp);
@@ -31,6 +37,7 @@ public class Player extends Entity {
 
         setDefaultValues();
         getPlayerImage();
+        setItems();
     }
 
     public void setDefaultValues() {
@@ -44,6 +51,34 @@ public class Player extends Entity {
         defense = getDefense();
         coin = 0;
 
+    }
+
+    public void setItems() {
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Boots(gp));
     }
 
     public int getAttack() {
@@ -138,7 +173,18 @@ public class Player extends Entity {
 
     public void pickObject(int i) {
         if (i != 999) {
-            
+            String text;
+
+            if (inventory.size() != maxInventorySize) {
+                inventory.add(gp.obj[i]);
+                text = "Got a " + gp.obj[i].name + "!";
+                gp.obj[i] = null;
+            }
+            else {
+                text = "You cannot carry any more!";
+
+            }
+            gp.ui.addMessage(text);
         }
     }
 

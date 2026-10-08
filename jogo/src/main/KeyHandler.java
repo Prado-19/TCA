@@ -91,6 +91,7 @@ public class KeyHandler implements KeyListener {
     }
 
     public void playState(int code) {
+        // MOVE
         if (code == KeyEvent.VK_W) {
             upPressed = true;
         }
@@ -103,26 +104,28 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_D) {
             rightPressed = true;
         }
-        if (code == KeyEvent.VK_UP) {
-            upPressed = true;
-        }
-        if (code == KeyEvent.VK_DOWN) {
-            downPressed = true;
-        }
-        if (code == KeyEvent.VK_LEFT) {
-            leftPressed = true;
-        }
-        if (code == KeyEvent.VK_RIGHT) {
-            rightPressed = true;
-        }
         if (code == KeyEvent.VK_P) {
             gp.gameState = gp.pauseState;
         }
         if (code == KeyEvent.VK_C) {
             gp.gameState = gp.characterState;
+            gp.ui.slotCol = 0;
+            gp.ui.slotRow = 0;
         }
         if (code == KeyEvent.VK_SPACE) {
             spacePressed = true;
+        }
+
+        // INVENTORY
+        if (code == KeyEvent.VK_LEFT) {
+            if (gp.ui.slotCol != 0) {
+                gp.ui.slotCol--;
+            }
+        }
+        if (code == KeyEvent.VK_RIGHT) {
+            if (gp.ui.slotCol != 4) {
+                gp.ui.slotCol++;
+            }
         }
 
         // DEBUG
@@ -154,7 +157,49 @@ public class KeyHandler implements KeyListener {
     public void characterState(int code) {
         if (code == KeyEvent.VK_C) {
             gp.gameState = gp.playState;
+            gp.ui.slotCol = 0;
+            gp.ui.slotRow = 0;
         }
+        if (code == KeyEvent.VK_W) {
+            if (gp.ui.slotRow != 0) {
+                gp.ui.slotRow--;
+            }
+        }
+        if (code == KeyEvent.VK_S) {
+            if (gp.ui.slotRow != 5) {
+                gp.ui.slotRow++;
+            }
+        }
+        if (code == KeyEvent.VK_A) {
+            if (gp.ui.slotCol != 0) {
+                gp.ui.slotCol--;
+            }
+        }
+        if (code == KeyEvent.VK_D) {
+            if (gp.ui.slotCol != 4) {
+                gp.ui.slotCol++;
+            }
+        }
+        if (code == KeyEvent.VK_UP) {
+            if (gp.ui.slotRow != 0) {
+                gp.ui.slotRow--;
+            }
+        }
+        if (code == KeyEvent.VK_DOWN) {
+            if (gp.ui.slotRow != 5) {
+                gp.ui.slotRow++;
+            }
+        }
+        if (code == KeyEvent.VK_LEFT) {
+            if (gp.ui.slotCol != 0) {
+                gp.ui.slotCol--;
+            }
+        }
+        if (code == KeyEvent.VK_RIGHT) {
+            if (gp.ui.slotCol != 4) {
+                gp.ui.slotCol++;
+            }
+        }        
     }
 
     @Override
