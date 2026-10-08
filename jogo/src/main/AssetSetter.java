@@ -14,8 +14,16 @@ public class AssetSetter {
     }
 
     public void setNPC() {
-        gp.npc[0] = new NPC_OldMan(gp);
-        gp.npc[0].worldX = gp.tileSize * 10;
-        gp.npc[0].worldY = gp.tileSize * 12;
+        int i = 0;
+
+        gp.npc[i] = new NPC_OldMan(gp);
+        gp.npc[i].worldX = gp.tileSize * 10;
+        gp.npc[i].worldY = gp.tileSize * 12;
+        i++;
+
+        gp.npc[i] = new NPC_OldMan(gp);
+        gp.npc[i].worldX = gp.tileSize * 9;
+        gp.npc[i].worldY = gp.tileSize * 9;
+        i++;
     }
 }

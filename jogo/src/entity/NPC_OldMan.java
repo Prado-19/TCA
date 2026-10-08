@@ -10,6 +10,7 @@ public class NPC_OldMan extends Entity{
         
         direction = "down";
         speed = 1;
+        exp = 3;
 
         getImage();
         setDialogue();

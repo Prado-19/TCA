@@ -38,6 +38,21 @@ public class Player extends Entity {
         worldY = gp.tileSize * 10;
         speed = 4;
         direction = "down";
+        level = 1;
+        nextLevelExp = 5;
+        attack = getAttack();
+        defense = getDefense();
+        coin = 0;
+
+    }
+
+    public int getAttack() {
+        return attack = 5;
+
+    }
+    
+    public int getDefense() {
+        return   defense = 5;
     }
 
     public void getPlayerImage() {
@@ -132,7 +147,21 @@ public class Player extends Entity {
             if (gp.keyH.spacePressed == true) {
                 gp.gameState = gp.dialogueState;
                 gp.npc[i].speak();
+                gp.ui.addMessage("NPC");
+                gp.ui.addMessage("Exp + " + gp.npc[i].exp);
+                exp += gp.npc[i].exp;
+                checkLevelUp();
             }
+        }
+    }
+
+    public void checkLevelUp() {
+        if (exp >= nextLevelExp) {
+            level++;
+            nextLevelExp *= 2;
+
+            gp.gameState = gp.dialogueState;
+            gp.ui.currentDialogue =  "You are Level " + level + " now!";
         }
     }
 

@@ -28,6 +28,15 @@ public class Entity {
     public String name;
     public boolean collision = false;
 
+    public int coin;
+
+    // mudar dps
+    public int attack;
+    public int defense;
+    public int level;
+    public int nextLevelExp;
+    public int exp;
+
     public Entity(GamePanel gp){
         this.gp = gp;
     }
