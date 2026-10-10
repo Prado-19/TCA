@@ -2,11 +2,14 @@ package main;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.util.Collections;
 
 public class KeyHandler implements KeyListener {
 
     GamePanel gp;
     public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed;
+    int selectedSlotIndex = -1;
+    int currentSlotIndex;
     
     // DEBUG
     Boolean showDebugText = false;
@@ -105,9 +108,11 @@ public class KeyHandler implements KeyListener {
             rightPressed = true;
         }
         if (code == KeyEvent.VK_P) {
+            gp.stopMusic();
             gp.gameState = gp.pauseState;
         }
         if (code == KeyEvent.VK_C) {
+            gp.stopMusic();
             gp.gameState = gp.characterState;
             gp.ui.slotCol = 0;
             gp.ui.slotRow = 0;
@@ -117,16 +122,16 @@ public class KeyHandler implements KeyListener {
         }
 
         // INVENTORY
-        if (code == KeyEvent.VK_LEFT) {
-            if (gp.ui.slotCol != 0) {
-                gp.ui.slotCol--;
-            }
-        }
-        if (code == KeyEvent.VK_RIGHT) {
-            if (gp.ui.slotCol != 4) {
-                gp.ui.slotCol++;
-            }
-        }
+        // if (code == KeyEvent.VK_LEFT) {
+        //     if (gp.ui.slotCol != 0) {
+        //         gp.ui.slotCol--;
+        //     }
+        // }
+        // if (code == KeyEvent.VK_RIGHT) {
+        //     if (gp.ui.slotCol != 4) {
+        //         gp.ui.slotCol++;
+        //     }
+        // }
 
         // DEBUG
         if (code == KeyEvent.VK_T) {
@@ -144,6 +149,7 @@ public class KeyHandler implements KeyListener {
 
     public void pauseState(int code) {
         if (code == KeyEvent.VK_P) {
+            gp.playMusic(code);
             gp.gameState = gp.playState;
         }
     }
@@ -156,6 +162,7 @@ public class KeyHandler implements KeyListener {
 
     public void characterState(int code) {
         if (code == KeyEvent.VK_C) {
+            gp.playMusic(code);
             gp.gameState = gp.playState;
             gp.ui.slotCol = 0;
             gp.ui.slotRow = 0;
@@ -166,7 +173,7 @@ public class KeyHandler implements KeyListener {
             }
         }
         if (code == KeyEvent.VK_S) {
-            if (gp.ui.slotRow != 5) {
+            if (gp.ui.slotRow != 4) {
                 gp.ui.slotRow++;
             }
         }
@@ -186,7 +193,7 @@ public class KeyHandler implements KeyListener {
             }
         }
         if (code == KeyEvent.VK_DOWN) {
-            if (gp.ui.slotRow != 5) {
+            if (gp.ui.slotRow != 4) {
                 gp.ui.slotRow++;
             }
         }
@@ -199,7 +206,18 @@ public class KeyHandler implements KeyListener {
             if (gp.ui.slotCol != 4) {
                 gp.ui.slotCol++;
             }
-        }        
+        }
+        currentSlotIndex = gp.ui.getItemIndexOnSlot();
+        if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
+            if (selectedSlotIndex == -1) {
+                selectedSlotIndex = currentSlotIndex;
+            } else {
+                Collections.swap(gp.player.inventory, selectedSlotIndex, currentSlotIndex);
+                selectedSlotIndex = -1;
+                spacePressed = false;
+            }
+            gp.ui.drawInventory();
+        }
     }
 
     @Override

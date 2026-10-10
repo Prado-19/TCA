@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import main.GamePanel;
 import main.KeyHandler;
 import object.OBJ_Boots;
+import object.OBJ_Chest;
+import object.OBJ_Coin_Bronze;
+import object.OBJ_Key;
 
 public class Player extends Entity {
 
@@ -16,8 +19,6 @@ public class Player extends Entity {
     public final int screenY;
     int standCounter = 0;
     public ArrayList<Entity> inventory = new ArrayList<>();
-    public ArrayList<Entity> inventorySmall = new ArrayList<>();
-    public final int maxInventorySmallSize = 5;
     public final int maxInventorySize = 25;
 
     public Player(GamePanel gp, KeyHandler keyH) {
@@ -49,36 +50,14 @@ public class Player extends Entity {
         nextLevelExp = 5;
         attack = getAttack();
         defense = getDefense();
-        coin = 0;
-
+        coin = new OBJ_Coin_Bronze(gp);
+        numCoin = 0;
     }
 
     public void setItems() {
         inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Boots(gp));
+        inventory.add(new OBJ_Key(gp));
+        inventory.add(new OBJ_Chest(gp));
     }
 
     public int getAttack() {
@@ -122,7 +101,7 @@ public class Player extends Entity {
 
             // CHECK OBJECT COLLISION
             int objIndex = gp.cChecker.checkObject(this, true);
-            pickObject(objIndex);
+            pickUpObject(objIndex);
 
             // CHECK NPC COLLISION
             int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
@@ -171,20 +150,24 @@ public class Player extends Entity {
         }
     }
 
-    public void pickObject(int i) {
+    public void pickUpObject(int i) {
         if (i != 999) {
-            String text;
 
-            if (inventory.size() != maxInventorySize) {
-                inventory.add(gp.obj[i]);
-                text = "Got a " + gp.obj[i].name + "!";
+            if (gp.obj[i].type == type_pickUpOnly) {
+                gp.obj[i].use(this);
                 gp.obj[i] = null;
-            }
-            else {
-                text = "You cannot carry any more!";
+            } else {
+                String text;
 
+                if (inventory.size() != maxInventorySize) {
+                    inventory.add(gp.obj[i]);
+                    text = "Got a " + gp.obj[i].name + "!";
+                    gp.obj[i] = null;
+                } else {
+                    text = "You cannot carry any more!";
+                }
+                gp.ui.addMessage(text);
             }
-            gp.ui.addMessage(text);
         }
     }
 
@@ -199,7 +182,7 @@ public class Player extends Entity {
                 checkLevelUp();
             }
         }
-    }
+    }   
 
     public void checkLevelUp() {
         if (exp >= nextLevelExp) {
@@ -208,6 +191,18 @@ public class Player extends Entity {
 
             gp.gameState = gp.dialogueState;
             gp.ui.currentDialogue =  "You are Level " + level + " now!";
+        }
+    }
+
+    public void selectItem() {
+        int itemIndex = gp.ui.getItemIndexOnSlot();
+        
+        if (itemIndex < inventory.size()) {
+            Entity selectedItem = inventory.get(itemIndex);
+
+            if (selectedItem.type == type_pickUpOnly ) {
+                gp.ui.drawInventory();
+            }
         }
     }
 

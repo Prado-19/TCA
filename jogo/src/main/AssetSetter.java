@@ -1,6 +1,7 @@
 package main;
 
 import entity.NPC_OldMan;
+import object.OBJ_Coin_Bronze;
 import object.OBJ_Key;
 
 public class AssetSetter {
@@ -16,6 +17,16 @@ public class AssetSetter {
         gp.obj[i] = new OBJ_Key(gp);
         gp.obj[i].worldX = gp.tileSize * 1;
         gp.obj[i].worldY = gp.tileSize * 1;
+        i++;
+
+        gp.obj[i] = new OBJ_Coin_Bronze(gp);
+        gp.obj[i].worldX = gp.tileSize * 15;
+        gp.obj[i].worldY = gp.tileSize * 12;
+        i++;
+
+        gp.obj[i] = new OBJ_Coin_Bronze(gp);
+        gp.obj[i].worldX = gp.tileSize * 13;
+        gp.obj[i].worldY = gp.tileSize * 11;
         i++;
     }
 

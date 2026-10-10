@@ -12,32 +12,45 @@ public class Entity {
 
     GamePanel gp;
 
-    public int worldX, worldY;
-    public int speed;
     public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
-    public String direction = "down";
-    public int spriteCounter = 0;
-    public int spriteNum = 1;
+    public BufferedImage image;
     public Rectangle solidArea = new Rectangle(0, 0, 64, 64);
     public int solidAreaDefaultX, solidAreaDefaultY;
-    public boolean collisionOn = false;
-    public int actionLockCounter = 0;
-    String dialogues[] = new String[20];
-    int dialogueIndex = 0;
-    public BufferedImage image;
-    public String name;
     public boolean collision = false;
-    public String description = "";
+    String dialogues[] = new String[20];
+    
+    // STATE
+    public int worldX, worldY;
+    public int spriteNum = 1;
+    public String direction = "down";
+    int dialogueIndex = 0;
+    public boolean collisionOn = false;
 
-    public int coin;
+    // COUNTER
+    public int actionLockCounter = 0;
+    public int spriteCounter = 0;
 
-    // mudar dps
+    // CHARACTER ATTRIBUTES mudas depois
+    public String name;
+    public int speed;
+    public int level;
     public int attack;
     public int defense;
-    public int level;
+    public Entity coin;
+    public int numCoin;
     public int nextLevelExp;
     public int exp;
 
+    // ITEM ATTRIBUTES
+    public String description = "";
+    public int value;
+
+    //TYPE
+    public int type;
+    public final int type_player = 0;
+    public final int type_npc = 1;
+    public final int type_pickUpOnly = 2;
+    
     public Entity(GamePanel gp){
         this.gp = gp;
     }
@@ -63,6 +76,10 @@ public class Entity {
                 direction = "left";
                 break;
         }
+    }
+
+    public void use(Entity entity) {
+
     }
 
     public void setAction() {
