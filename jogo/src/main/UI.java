@@ -262,7 +262,7 @@ public class UI {
 
         // IMAGE SCREEN
         try {
-            screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/title-image.png"));
+            screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title_screen/screen-title.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }

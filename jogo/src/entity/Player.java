@@ -177,8 +177,8 @@ public class Player extends Entity {
                 gp.gameState = gp.dialogueState;
                 gp.npc[i].speak();
                 gp.ui.addMessage("NPC");
-                gp.ui.addMessage("Exp + " + gp.npc[i].exp);
-                exp += gp.npc[i].exp;
+                // gp.ui.addMessage("Exp + " + gp.npc[i].exp);
+                // exp += gp.npc[i].exp;
                 checkLevelUp();
             }
         }

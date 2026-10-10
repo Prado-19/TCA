@@ -3,6 +3,7 @@ package main;
 import entity.NPC_OldMan;
 import object.OBJ_Coin_Bronze;
 import object.OBJ_Key;
+import tile_interactive.IT_DryTree;
 
 public class AssetSetter {
 
@@ -41,6 +42,22 @@ public class AssetSetter {
         gp.npc[i] = new NPC_OldMan(gp);
         gp.npc[i].worldX = gp.tileSize * 9;
         gp.npc[i].worldY = gp.tileSize * 9;
+        i++;
+    }
+
+    public void setInteractiveTile() {
+        int i = 0;
+
+        gp.iTile[i] = new IT_DryTree(gp, 4, 4);
+        i++;
+
+        gp.iTile[i] = new IT_DryTree(gp, 5, 4);
+        i++;
+
+        gp.iTile[i] = new IT_DryTree(gp, 6, 4);
+        i++;
+
+        gp.iTile[i] = new IT_DryTree(gp, 7, 4);
         i++;
     }
 }

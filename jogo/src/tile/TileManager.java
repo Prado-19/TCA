@@ -108,24 +108,26 @@ public class TileManager {
             while (col < gp.maxWorldCol && row < gp.maxWorldRow) {
                 
                 String line = br.readLine();
-                
-                while (col < gp.maxWorldCol) {
-                    
+
+                if (line != null) {
                     String numbers[] = line.split(" ");
 
-                    int num = Integer.parseInt(numbers[col]);
+                    while (col < gp.maxWorldCol) {
 
-                    mapTileNum[col][row] = num;
-                    col++;
-                }
-                if (col == gp.maxWorldCol) {
-                    col = 0;
-                    row++;
+                        int num = Integer.parseInt(numbers[col]);
+
+                        mapTileNum[col][row] = num;
+                        col++;
+                    }
+                    if (col == gp.maxWorldCol) {
+                        col = 0;
+                        row++;
+                    }
                 }
             }
             br.close();
         } catch (Exception e) {
-
+            e.printStackTrace();
         }
     }
     public void draw(Graphics2D g2) {

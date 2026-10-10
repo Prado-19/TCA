@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import javax.swing.JPanel;
 import tile.TileManager;
+import tile_interactive.InteractiveTile;
 
 public class GamePanel extends JPanel implements Runnable{
 
@@ -47,6 +48,7 @@ public class GamePanel extends JPanel implements Runnable{
     public Player player = new Player(this,keyH);
     public Entity obj[] = new Entity[10];
     public Entity npc[] = new Entity[10];
+    public InteractiveTile iTile[] = new InteractiveTile[10];
     ArrayList<Entity> entityList = new ArrayList<>();
 
     // GAME STATE
@@ -70,6 +72,7 @@ public class GamePanel extends JPanel implements Runnable{
 
         aSetter.setObject();
         aSetter.setNPC();
+        aSetter.setInteractiveTile();
         gameState = titleState;
     }
 
@@ -121,6 +124,11 @@ public class GamePanel extends JPanel implements Runnable{
                     npc[i].update();
                 }
             }
+            for (int i = 0; i < iTile.length; i++) {
+                if (iTile[i] != null) {
+                    iTile[i].update();
+                }
+            }
         }
         if (gameState == pauseState) {
             
@@ -146,6 +154,13 @@ public class GamePanel extends JPanel implements Runnable{
         else {
             // TILE
             tileM.draw(g2);
+
+            // INTERACTIVE TILE
+            for (int i = 0; i < iTile.length; i++) {
+                if (iTile[i] != null) {
+                    iTile[i].draw(g2);
+                }
+            }
 
             // ADD ENTITIES TO THE LIST
             entityList.add(player);
