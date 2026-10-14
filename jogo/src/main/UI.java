@@ -12,7 +12,7 @@ public class UI {
 
     GamePanel gp;
     Graphics2D g2;
-    Font arial_40, arial_80B;
+    Font C059_40, C059_80, freeMono;
     public boolean messageOn = false;
     ArrayList<String> message = new ArrayList<>();
     ArrayList<Integer> messageCounter = new ArrayList<>();
@@ -27,8 +27,9 @@ public class UI {
     public UI(GamePanel gp) {
         this.gp = gp;
 
-        arial_40 = new Font("Arial", Font.PLAIN, 40);
-        arial_80B = new Font("Arial", Font.BOLD, 80);
+        C059_80 = new Font("C059", Font.PLAIN, 80);
+        C059_40 = new Font("C059", Font.PLAIN, 40);
+        freeMono = new Font("Gentium", Font.ROMAN_BASELINE, 80);
     }
 
     public void addMessage(String text) {
@@ -38,9 +39,6 @@ public class UI {
 
     public void draw(Graphics2D g2) {
         this.g2 = g2;
-
-        g2.setFont(arial_40);
-        g2.setColor(Color.WHITE);
 
         // TITLE STATE
         if (gp.gameState == gp.titleState) {
@@ -155,7 +153,7 @@ public class UI {
         int textX = dFrameX + 20;
         int textY = dFrameY + 42;
 
-        g2.setFont(g2.getFont().deriveFont(28F));
+        g2.setFont(C059_40);
 
         int itemIndex = getItemIndexOnSlot();
 
@@ -177,7 +175,7 @@ public class UI {
         int messageX = gp.tileSize;
         int messageY = gp.tileSize * 4;
 
-        g2.setFont(arial_40);
+        g2.setFont(C059_40);
 
         for (int i = 0; i < message.size(); i++) {
             if (message.get(i) != null) {
@@ -209,7 +207,7 @@ public class UI {
 
         // TEXTE
         g2.setColor(Color.WHITE);
-        g2.getFont().deriveFont(Font.PLAIN, 28);
+        g2.setFont(C059_40);
 
         int textX = frameX + gp.tileSize / 2;
         int textY = frameY + gp.tileSize;
@@ -270,18 +268,20 @@ public class UI {
         g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
 
         // TITLE NAME
-        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 96F));
-        String text = "Space 404";
+        g2.setFont(C059_80);
+        String text = "WORLD MYSTERY";
         int x = getXforCenteredText(text);
-        int y = gp.tileSize * 5;
+        int y = gp.tileSize * 6;
 
         // SHADOW
-        g2.setColor(Color.GRAY);
-        g2.drawString(text, x + 5, y + 5);
+        g2.setColor(new Color(45, 45, 45));
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x - 2, y - 2);
 
         // MAIN COLOR
         g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y);
 
         // IMAGE PLAYER
         // x = gp.screenWidth / 2 - (gp.tileSize * 2) / 2;
@@ -290,13 +290,17 @@ public class UI {
 
 
         // MENU
-        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 48F));
+        g2.setFont(C059_40);
 
         text = "NEW GAME";
         x = getXforCenteredText(text);
-        y += gp.tileSize * 4;
-        g2.drawString(text, x, y);
+        y += gp.tileSize * 3;
 
+        g2.setColor(new Color(45, 45, 45));
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y);
         if (commandNum == 0) {
             g2.drawString("→", x - gp.tileSize, y);
         }
@@ -304,6 +308,10 @@ public class UI {
         text = "LOAD GAME";
         x = getXforCenteredText(text);
         y += gp.tileSize;
+        g2.setColor(new Color(45, 45, 45));
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(Color.WHITE);
         g2.drawString(text, x, y);
         if (commandNum == 1) {
             g2.drawString("→", x - gp.tileSize, y);
@@ -312,6 +320,10 @@ public class UI {
         text = "OPTIONS";
         x = getXforCenteredText(text);
         y += gp.tileSize;
+        g2.setColor(new Color(45, 45, 45));
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(Color.WHITE);
         g2.drawString(text, x, y);
         if (commandNum == 2) {
             g2.drawString("→", x - gp.tileSize, y);
@@ -320,6 +332,10 @@ public class UI {
         text = "QUIT";
         x = getXforCenteredText(text);
         y += gp.tileSize;
+        g2.setColor(new Color(45, 45, 45));
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(Color.WHITE);
         g2.drawString(text, x, y);
         if (commandNum == 3) {
             g2.drawString("→", x - gp.tileSize, y);
@@ -335,7 +351,7 @@ public class UI {
 
         drawSubWindow(x, y, width, height);
 
-        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 30));
+        g2.setFont(C059_40);
         x += gp.tileSize;
         y += gp.tileSize;
 
@@ -359,7 +375,7 @@ public class UI {
 
     public void drawPauseScreen() {
 
-        g2.setFont(arial_80B);
+        g2.setFont(C059_40);
         String text = "PAUSED";
         int x = getXforCenteredText(text);
         int y = gp.screenWidth / 2;
