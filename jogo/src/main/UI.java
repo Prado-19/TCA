@@ -12,7 +12,7 @@ public class UI {
 
     GamePanel gp;
     Graphics2D g2;
-    Font C059_40, C059_80, freeMono;
+    Font C059_40, C059_80, C059_20, freeMono;
     public boolean messageOn = false;
     ArrayList<String> message = new ArrayList<>();
     ArrayList<Integer> messageCounter = new ArrayList<>();
@@ -29,7 +29,8 @@ public class UI {
 
         C059_80 = new Font("C059", Font.PLAIN, 80);
         C059_40 = new Font("C059", Font.PLAIN, 40);
-        freeMono = new Font("Gentium", Font.ROMAN_BASELINE, 80);
+        C059_20 = new Font("C059", Font.PLAIN, 20);
+        // freeMono = new Font("Gentium", Font.PLAIN, 80);
     }
 
     public void addMessage(String text) {
@@ -151,9 +152,9 @@ public class UI {
         
         // DRAW DESCRIPTION TEXT
         int textX = dFrameX + 20;
-        int textY = dFrameY + 42;
+        int textY = dFrameY + 40;
 
-        g2.setFont(C059_40);
+        g2.setFont(C059_20);
 
         int itemIndex = getItemIndexOnSlot();
 
@@ -368,14 +369,14 @@ public class UI {
 
         c = new Color(255, 255, 255);
         g2.setColor(c);
-        g2.setStroke(new BasicStroke(5 ));
+        g2.setStroke(new BasicStroke(5));
         g2.drawRoundRect(x + 5, y + 5, width - 10, height - 10, 20, 20);
 
     }
 
     public void drawPauseScreen() {
-
-        g2.setFont(C059_40);
+        g2.setFont(C059_80);
+        g2.setColor(Color.WHITE);
         String text = "PAUSED";
         int x = getXforCenteredText(text);
         int y = gp.screenWidth / 2;

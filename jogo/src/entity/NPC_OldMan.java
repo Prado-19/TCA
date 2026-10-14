@@ -29,9 +29,9 @@ public class NPC_OldMan extends Entity{
 
     public void setDialogue() {
 
-        dialogues[0] = "Qualquer coisa";
-        dialogues[1] = "oi oi oi oi texto grande muito grande sem ideia to\n sem ideia mais um pouco";
-        dialogues[2] = "A Isabeli te ama muito";
+        dialogues[0] = "Oi Isabeli";
+        dialogues[1] = "O Daniel só falou pra avisar que ele te\n ama muito muitão!";
+        dialogues[2] = "Ele te ama muito!";
     }
 
     public void setAction() {
