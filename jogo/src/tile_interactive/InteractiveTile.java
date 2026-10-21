@@ -16,4 +16,8 @@ public class InteractiveTile extends Entity{
     public void update() {
 
     }
+    public InteractiveTile getDestroyedForm() {
+        InteractiveTile tile = null;
+        return tile;
+    }
 }

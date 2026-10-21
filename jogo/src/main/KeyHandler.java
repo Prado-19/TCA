@@ -7,7 +7,7 @@ import java.util.Collections;
 public class KeyHandler implements KeyListener {
 
     GamePanel gp;
-    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed;
     int selectedSlotIndex = -1;
     int currentSlotIndex;
     
@@ -119,6 +119,9 @@ public class KeyHandler implements KeyListener {
         }
         if (code == KeyEvent.VK_SPACE) {
             spacePressed = true;
+        }
+        if (code == KeyEvent.VK_E) {
+            ePressed = true;
         }
 
         // INVENTORY
@@ -248,6 +251,9 @@ public class KeyHandler implements KeyListener {
         }
         if (code == KeyEvent.VK_RIGHT) {
             rightPressed = false;
+        }
+        if (code == KeyEvent.VK_E) {
+            ePressed = false;
         }
     }
 

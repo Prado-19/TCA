@@ -107,6 +107,11 @@ public class Player extends Entity {
             int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
             interactNPC(npcIndex);
 
+            // CHECK INTERACTIVE TILE COLLISION
+            int iTileIndex = gp.cChecker.checkEntity(this, gp.iTile);
+            damageInteractiveTile(iTileIndex);
+
+
             // CHECK EVENT
             gp.eHandler.checkEvent();
 
@@ -147,6 +152,12 @@ public class Player extends Entity {
                 spriteNum = 1;
                 standCounter = 0;
             }
+        }
+    }
+
+    public void damageInteractiveTile(int i) {
+        if (i != 999 && gp.iTile[i].destructible == true && gp.keyH.ePressed) {
+            gp.iTile[i] = gp.iTile[i].getDestroyedForm();
         }
     }
 

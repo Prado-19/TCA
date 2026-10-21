@@ -16,4 +16,9 @@ public class IT_DryTree extends InteractiveTile{
         down1 = setup("/tiles-interactive/drytree");
         destructible = true;
     }
+
+    public InteractiveTile getDestroyedForm() {
+        InteractiveTile tile = new IT_Trunk(gp, worldX / gp.tileSize, worldY / gp.tileSize);
+        return tile;
+    }
 }
