@@ -13,7 +13,7 @@ public class IT_Trunk extends InteractiveTile {
         this.worldX = gp.tileSize * col;
         this.worldY = gp.tileSize * row;
 
-        down1 = setup("/tiles-interactive/trunk");
+        down1 = setup("/tiles/trunk");
 
         solidArea.x = 0;
         solidArea.y = 0;

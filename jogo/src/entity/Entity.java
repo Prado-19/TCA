@@ -93,6 +93,7 @@ public class Entity {
         gp.cChecker.checkTile(this);
         gp.cChecker.checkObject(this, false);
         gp.cChecker.checkPlayer(this);
+        gp.cChecker.checkEntity(this, gp.iTile);
 
         // IF COLLISION IS FLASE, PLAYER CAN MOVE
         if (collisionOn == false) {
