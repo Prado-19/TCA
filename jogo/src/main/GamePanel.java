@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.GraphicsEnvironment;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,7 +24,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     public final int tileSize = originalTileSize * scale; // 64 blocos
     public final int maxScreenCol = 20;
-    public final int maxScreenRow = 12;
+    public final int maxScreenRow = 16; // por enquanto
     public final int screenWidth = tileSize * maxScreenCol; // 1280 pixels
     public final int screenHeight = tileSize * maxScreenRow; // 576 pixels
 
@@ -86,6 +87,11 @@ public class GamePanel extends JPanel implements Runnable{
         g2 = (Graphics2D)tempScreen.getGraphics();
     }
 
+    public void setFullScreen() {
+        // GET LOCAL SCREEN DEVICE
+        GraphicsEnvironment ge = Gra
+    }
+
     public void starGameThread() {
 
         gameThread = new Thread(this);
@@ -112,6 +118,7 @@ public class GamePanel extends JPanel implements Runnable{
             if (delta >= 1) {
                 update();
                 drawToTempScreen();
+                drawToScreen();
                 delta--;
                 drawCount++;
             }
@@ -228,6 +235,12 @@ public class GamePanel extends JPanel implements Runnable{
             y += lineHeight;
             g2.drawString("Draw Time: " + passed, x, y);
         }
+    }
+
+    public void drawToScreen() {
+        Graphics g = getGraphics();
+        g.drawImage(tempScreen, 0, 0, screenWidth2, screenHeight2, null);
+        g.dispose();
     }
 
     public void playMusic(int i) {
