@@ -47,6 +47,10 @@ public class KeyHandler implements KeyListener {
         else if (gp.gameState == gp.characterState) {
             characterState(code);
         }
+        // OPTIONS STATE
+        else if (gp.gameState == gp.optionsState) {
+            optionsState(code);
+        }
     }
 
     public void titleState(int code) {
@@ -122,6 +126,9 @@ public class KeyHandler implements KeyListener {
         }
         if (code == KeyEvent.VK_E) {
             ePressed = true;
+        }
+        if (code == KeyEvent.VK_B) {
+            gp.gameState = gp.optionsState;
         }
 
         // INVENTORY
@@ -220,6 +227,15 @@ public class KeyHandler implements KeyListener {
                 spacePressed = false;
             }
             gp.ui.drawInventory();
+        }
+    }
+
+    public void optionsState(int code) {
+        if (code == KeyEvent.VK_B) {
+            gp.gameState = gp.playState;
+        }
+        if (code == KeyEvent.VK_SPACE) {
+            spacePressed = true;
         }
     }
 

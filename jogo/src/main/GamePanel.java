@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -66,6 +67,7 @@ public class GamePanel extends JPanel implements Runnable{
     public final int pauseState = 2;
     public final int dialogueState = 3;
     public final int characterState = 4;
+    public final int optionsState = 5;
 
     public GamePanel() {
 
@@ -85,11 +87,19 @@ public class GamePanel extends JPanel implements Runnable{
 
         tempScreen = new BufferedImage(screenWidth, screenHeight, BufferedImage.TYPE_INT_ARGB);
         g2 = (Graphics2D)tempScreen.getGraphics();
+
+        // setFullScreen();
     }
 
     public void setFullScreen() {
         // GET LOCAL SCREEN DEVICE
-        GraphicsEnvironment ge = Gra
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();
+        gd.setFullScreenWindow(App.window);
+
+        // GET FULL SCREEN WIDTH AND HEIGHT
+        screenWidth2 = App.window.getWidth();
+        screenHeight2 = App.window.getHeight(); 
     }
 
     public void starGameThread() {
