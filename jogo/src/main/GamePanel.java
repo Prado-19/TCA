@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -22,13 +23,19 @@ public class GamePanel extends JPanel implements Runnable{
 
     public final int tileSize = originalTileSize * scale; // 64 blocos
     public final int maxScreenCol = 20;
-    public final int maxScreenRow = 16;
-    public final int screenWidth = tileSize * maxScreenCol; // 768 pixels
+    public final int maxScreenRow = 12;
+    public final int screenWidth = tileSize * maxScreenCol; // 1280 pixels
     public final int screenHeight = tileSize * maxScreenRow; // 576 pixels
 
     // WORLD SETTINGS
     public final int maxWorldCol = 64;
     public final int maxWorldRow = 64;
+
+    // FOR FULL SCREEN
+    int screenWidth2 =  screenWidth;
+    int screenHeight2 = screenHeight;
+    BufferedImage tempScreen;
+    Graphics2D g2;
 
     // FPS
     int FPS = 60;
@@ -74,6 +81,9 @@ public class GamePanel extends JPanel implements Runnable{
         aSetter.setNPC();
         aSetter.setInteractiveTile();
         gameState = titleState;
+
+        tempScreen = new BufferedImage(screenWidth, screenHeight, BufferedImage.TYPE_INT_ARGB);
+        g2 = (Graphics2D)tempScreen.getGraphics();
     }
 
     public void starGameThread() {
@@ -101,7 +111,7 @@ public class GamePanel extends JPanel implements Runnable{
 
             if (delta >= 1) {
                 update();
-                repaint();
+                drawToTempScreen();
                 delta--;
                 drawCount++;
             }
@@ -135,11 +145,7 @@ public class GamePanel extends JPanel implements Runnable{
         }
     }
 
-    public void paintComponent(Graphics g){
-
-        super.paintComponent(g);
-        Graphics2D g2 = (Graphics2D)g;
-
+    public void drawToTempScreen() {
         // DEBUG
         long drawStart = 0;
         if (keyH.showDebugText == true) {
@@ -222,8 +228,6 @@ public class GamePanel extends JPanel implements Runnable{
             y += lineHeight;
             g2.drawString("Draw Time: " + passed, x, y);
         }
-
-        g2.dispose();
     }
 
     public void playMusic(int i) {

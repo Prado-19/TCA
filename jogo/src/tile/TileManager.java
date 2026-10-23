@@ -80,7 +80,7 @@ public class TileManager {
             setup(52, "water-8", true);
             setup(53, "water-9", true);
             setup(54, "water-10", true);
-            setup(55, "itrunk", true);
+            setup(55, "trunk", true);
 
     }
 
