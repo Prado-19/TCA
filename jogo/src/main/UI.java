@@ -12,7 +12,7 @@ public class UI {
 
     GamePanel gp;
     Graphics2D g2;
-    Font C059_40, C059_80, C059_20, freeMono;
+    Font C059_20, C059_40, C059_60, C059_80;
     public boolean messageOn = false;
     ArrayList<String> message = new ArrayList<>();
     ArrayList<Integer> messageCounter = new ArrayList<>();
@@ -22,12 +22,14 @@ public class UI {
     public BufferedImage screenTiTle;
     public int slotCol = 0;
     public int slotRow = 0;
+    int subState = 0;
 
 
     public UI(GamePanel gp) {
         this.gp = gp;
 
         C059_80 = new Font("C059", Font.PLAIN, 80);
+        C059_60 = new Font("C059", Font.PLAIN, 60);
         C059_40 = new Font("C059", Font.PLAIN, 40);
         C059_20 = new Font("C059", Font.PLAIN, 20);
         // freeMono = new Font("Gentium", Font.PLAIN, 80);
@@ -64,6 +66,99 @@ public class UI {
             drawCharacterScreen();
             drawInventory();
         }
+        // OPTIONS STATE
+        if (gp.gameState == gp.optionsState) {
+            drawOptionsScreen();
+        }  
+    }
+
+    public void drawOptionsScreen() {
+        g2.setColor(Color.WHITE);
+        g2.setFont(C059_40);
+
+        int frameX = gp.tileSize * 5;
+        int frameY = gp.tileSize;
+        int frameWidth = gp.tileSize * 10;
+        int frameHeight = gp.tileSize * 14;
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
+        switch (subState) {
+            case 0:
+                optionsTop(frameX, frameY);
+                break;
+            case 1:
+                
+                break;
+            case 2:
+                
+                break;
+        }
+    }
+
+    public void optionsTop(int frameX, int frameY) {
+        int textX;
+        int textY;
+
+        // TITLE
+        g2.setFont(C059_60);
+        String text = "Options";
+        textX = getXforCenteredText(text);
+        textY = frameY + (gp.tileSize + (gp.tileSize / 2));
+        g2.drawString(text, textX, textY);
+
+        // FULL SCREEN ON/OFF
+        g2.setFont(C059_40);
+        textX = frameX + gp.tileSize;
+        textY += gp.tileSize * 2;
+        g2.drawString("Full Screen", textX, textY);
+        if (commandNum == 0) {
+            g2.drawString("→", textX - 40, textY);
+        }
+
+        // MUSIC
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.drawString("Musice", textX, textY);
+        if (commandNum == 1) {
+            g2.drawString("→", textX - 40, textY);
+        }
+
+        // SE
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.drawString("SE", textX, textY);
+        if (commandNum == 2) {
+            g2.drawString("→", textX - 40, textY);
+        }
+
+        // CONTROL
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.drawString("Control", textX, textY); 
+        if (commandNum == 3) {
+            g2.drawString("→", textX - 40, textY);
+        }
+        
+        // END GAME
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.drawString("End Game", textX, textY);
+        if (commandNum == 4) {
+            g2.drawString("→", textX - 40, textY);
+        }
+
+        // BACK
+        textY += gp.tileSize * 3;
+        g2.drawString("Back", textX, textY);
+        if (commandNum == 5) {
+            g2.drawString("→", textX - 40, textY);
+        }
+
+        // FULL SCREEN CHECK BOX
+        textX = frameX + gp.tileSize * 6;
+        textY = frameY + gp.tileSize * 3;
+        g2.setStroke(new BasicStroke(3));
+        g2.drawRect(textX, textY, gp.tileSize / 2, gp.tileSize / 2);
+
+        // MUSIC VOLUME
+        textY += gp.tileSize + (gp.tileSize / 2);;
+        g2.drawRect(textX, textY, 120, gp.tileSize / 2);
     }
 
     // public void drawInventorySmall() {
