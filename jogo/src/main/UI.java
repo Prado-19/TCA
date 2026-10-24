@@ -87,11 +87,53 @@ public class UI {
                 optionsTop(frameX, frameY);
                 break;
             case 1:
-                
+                optionsFullScreenNotification(frameX, frameY);
                 break;
             case 2:
-                
+                optionsControl(frameX, frameY);
                 break;
+            case 3:
+                optionsEndGameConfimation(frameX, frameY);
+                break;
+        }
+        gp.keyH.spacePressed = false;
+    }
+    
+    public void optionsEndGameConfimation(int frameX, int frameY) {
+        int textX = frameX + gp.tileSize;
+        int textY = frameY + gp.tileSize * 3;
+
+        currentDialogue = "Quit the game and return \nto the title screen?";
+
+        for(String line : currentDialogue.split("\n")) {
+            g2.drawString(line, textX, textY);
+            textY += 40;
+        }
+
+        // YES
+        String text = "Yes";
+        textX = getXforCenteredText(text);
+        textY = frameY + (gp.tileSize * 10);
+        g2.drawString(text, textX, textY);
+        if (commandNum == 0) {
+            g2.drawString("→", textX - 40, textY);
+            if (gp.keyH.spacePressed == true) {
+                subState = 0;
+                gp.gameState = gp.titleState;
+            }
+        }
+
+        // NO
+        text = "No";
+        textX = getXforCenteredText(text);
+        textY = frameY + (gp.tileSize * 11);
+        g2.drawString(text, textX, textY);
+        if (commandNum == 1) {
+            g2.drawString("→", textX - 40, textY);
+            if (gp.keyH.spacePressed == true) {
+                subState = 0;
+                commandNum = 4;
+            }
         }
     }
 
@@ -113,6 +155,15 @@ public class UI {
         g2.drawString("Full Screen", textX, textY);
         if (commandNum == 0) {
             g2.drawString("→", textX - 40, textY);
+            if (gp.keyH.spacePressed == true) {
+                if (gp.fullScreenOn == false) {
+                     gp.fullScreenOn = true;
+                }
+                else if (gp.fullScreenOn == true) {
+                    gp.fullScreenOn = false;
+                }
+                subState = 1;
+            }
         }
 
         // MUSIC
@@ -134,6 +185,10 @@ public class UI {
         g2.drawString("Control", textX, textY); 
         if (commandNum == 3) {
             g2.drawString("→", textX - 40, textY);
+            if (gp.keyH.spacePressed == true) {
+                subState = 2;
+                commandNum = 0;
+            }
         }
         
         // END GAME
@@ -141,13 +196,21 @@ public class UI {
         g2.drawString("End Game", textX, textY);
         if (commandNum == 4) {
             g2.drawString("→", textX - 40, textY);
+            if (gp.keyH.spacePressed == true) {
+                subState = 3;
+                commandNum = 0;
+            }
         }
 
         // BACK
-        textY += gp.tileSize * 3;
+        textY += (gp.tileSize * 3) + (gp.tileSize / 2);
         g2.drawString("Back", textX, textY);
         if (commandNum == 5) {
             g2.drawString("→", textX - 40, textY);
+            if (gp.keyH.spacePressed == true) {
+                gp.gameState = gp.playState;
+                commandNum = 0;
+            }
         }
 
         // FULL SCREEN CHECK BOX
@@ -155,10 +218,21 @@ public class UI {
         textY = frameY + gp.tileSize * 3;
         g2.setStroke(new BasicStroke(3));
         g2.drawRect(textX, textY, gp.tileSize / 2, gp.tileSize / 2);
+        if (gp.fullScreenOn == true) {
+            g2.fillRect(textX, textY, gp.tileSize / 2, gp.tileSize / 2);
+        }
 
         // MUSIC VOLUME
-        textY += gp.tileSize + (gp.tileSize / 2);;
+        textY += gp.tileSize + (gp.tileSize / 2);
         g2.drawRect(textX, textY, 120, gp.tileSize / 2);
+        int volumeWidth = 24 * gp.music.volumeScale;
+        g2.fillRect(textX, textY, volumeWidth, gp.tileSize / 2);
+
+        // SE VOLUME
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.drawRect(textX, textY, 120, gp.tileSize / 2);
+        volumeWidth = 24 * gp.se.volumeScale;
+        g2.fillRect(textX, textY, volumeWidth, gp.tileSize / 2);
     }
 
     // public void drawInventorySmall() {
@@ -195,6 +269,57 @@ public class UI {
     //     g2.setStroke(new BasicStroke(3));
     //     g2.drawRoundRect(cursorX, cursorY, cursorWidth, cursorHeight, 10, 10);
     // }
+
+    public void optionsControl(int frameX, int frameY) {
+        int textX;
+        int textY;
+
+        // TITLE
+        g2.setFont(C059_60);
+        String text = "Control";
+        textX = getXforCenteredText(text);
+        textY = frameY + gp.tileSize;
+        g2.drawString(text, textX, textY);
+
+        // CONTROL
+        g2.setFont(C059_40);
+        textX = frameX + gp.tileSize;
+        textY += gp.tileSize * 2;
+        g2.drawString("Move", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("Confirm", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("Character Screen", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("Pause", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("Options", textX, textY);
+
+        textX = frameX + gp.tileSize * 7;
+        textY = frameY + gp.tileSize * 2;
+        textY += gp.tileSize;
+        g2.drawString("WASD", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("SPACE", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("C", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("P", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("ESC", textX, textY);
+
+        // BACK
+        textX = frameX + gp.tileSize;
+        textY = frameY + (gp.tileSize * 13);
+        g2.drawString("Back", textX, textY);
+        if (commandNum == 0) {
+            g2.drawString("→", textX - 40, textY);
+            if (gp.keyH.spacePressed == true) {
+                subState = 0;
+                commandNum = 3;
+            }
+        }
+    }
 
     public void drawInventory() {
         // FRAME
@@ -258,6 +383,28 @@ public class UI {
             for (String line : gp.player.inventory.get(itemIndex).description.split("\n")) {
                 g2.drawString(line, textX, textY);
                 textY += 20;
+            }
+        }
+    }
+
+    public void optionsFullScreenNotification(int frameX, int frameY) {
+        int textX = frameX + gp.tileSize;
+        int textY = frameY + gp.tileSize * 3;
+
+        currentDialogue = "The change will take effect \nafter restarting the game";
+
+        for (String line : currentDialogue.split("\n")) {
+            g2.drawString(line, textX, textY);
+            textY += 40;
+        }
+
+        // BACK
+        textY = frameY + (gp.tileSize * 13);
+        g2.drawString("Back", textX, textY);
+        if (commandNum == 0) {
+            g2.drawString("→", textX - 40, textY);
+            if (gp.keyH.spacePressed == true) {
+                subState = 0;
             }
         }
     }

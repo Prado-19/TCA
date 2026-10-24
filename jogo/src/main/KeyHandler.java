@@ -59,40 +59,42 @@ public class KeyHandler implements KeyListener {
             if (gp.ui.commandNum < 0) {
                 gp.ui.commandNum = 3;
             }
+            gp.playSE(5);
         }
         if (code == KeyEvent.VK_S) {
             gp.ui.commandNum++;
             if (gp.ui.commandNum > 3) {
                 gp.ui.commandNum = 0;
             }
+            gp.playSE(5);
         }
         if (code == KeyEvent.VK_UP) {
             gp.ui.commandNum--;
             if (gp.ui.commandNum < 0) {
                 gp.ui.commandNum = 3;
             }
+            gp.playSE(5);
         }
         if (code == KeyEvent.VK_DOWN) {
             gp.ui.commandNum++;
             if (gp.ui.commandNum > 3) {
                 gp.ui.commandNum = 0;
             }
+            gp.playSE(5);
         }
         if (code == KeyEvent.VK_SPACE) {
-            switch (gp.ui.commandNum) {
-                case 0:
-                    gp.gameState = gp.playState;
-                    gp.playMusic(0);
-                    break;
-                case 1:
-                    
-                    break;
-                case 2:
-                    
-                    break;
-                case 3:
-                    System.exit(0);
-                    break;
+            if (gp.ui.commandNum == 0) {
+                gp.gameState = gp.playState;
+                gp.playMusic(0);
+            }
+            if (gp.ui.commandNum == 1) {
+                
+            }
+            if (gp.ui.commandNum == 2) {
+                
+            }
+            if (gp.ui.commandNum == 3) {
+                System.exit(0);
             }
         }
     }
@@ -127,7 +129,7 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_E) {
             ePressed = true;
         }
-        if (code == KeyEvent.VK_B) {
+        if (code == KeyEvent.VK_ESCAPE) {
             gp.gameState = gp.optionsState;
         }
 
@@ -219,6 +221,7 @@ public class KeyHandler implements KeyListener {
         }
         currentSlotIndex = gp.ui.getItemIndexOnSlot();
         if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
+            gp.playSE(5);
             if (selectedSlotIndex == -1) {
                 selectedSlotIndex = currentSlotIndex;
             } else {
@@ -231,7 +234,7 @@ public class KeyHandler implements KeyListener {
     }
 
     public void optionsState(int code) {
-        if (code == KeyEvent.VK_B) {
+        if (code == KeyEvent.VK_ESCAPE) {
             gp.gameState = gp.playState;
         }
         if (code == KeyEvent.VK_SPACE) {
@@ -243,6 +246,9 @@ public class KeyHandler implements KeyListener {
             case 0:
                 maxCommandNum = 5;
                 break;
+            case 3:
+                maxCommandNum = 1;
+                break;
         }
 
         if (code == KeyEvent.VK_W) {
@@ -250,23 +256,79 @@ public class KeyHandler implements KeyListener {
             if (gp.ui.commandNum < 0) {
                 gp.ui.commandNum = maxCommandNum;
             }
+            gp.playSE(5);
         }
         if (code == KeyEvent.VK_S) {
             gp.ui.commandNum++;
             if (gp.ui.commandNum > maxCommandNum) {
                 gp.ui.commandNum = 0;
             }
+            gp.playSE(5);
         }
         if (code == KeyEvent.VK_UP) {
             gp.ui.commandNum--;
             if (gp.ui.commandNum < 0) {
-                gp.ui.commandNum = 5;
+                gp.ui.commandNum = maxCommandNum;
             }
+            gp.playSE(5);
         }
         if (code == KeyEvent.VK_DOWN) {
             gp.ui.commandNum++;
-            if (gp.ui.commandNum > 5) {
+            if (gp.ui.commandNum > maxCommandNum) {
                 gp.ui.commandNum = 0;
+            }
+            gp.playSE(5);
+        }
+        if (code == KeyEvent.VK_A) {
+            if (gp.ui.subState == 0) {
+                if (gp.ui.commandNum == 1 && gp.music.volumeScale > 0) {
+                    gp.music.volumeScale--;
+                    gp.music.checkVolume();
+                }
+            }
+            if (gp.ui.subState == 0) {
+                if (gp.ui.commandNum == 2 && gp.se.volumeScale > 0) {
+                    gp.se.volumeScale--;
+                }
+            }
+        }
+        if (code == KeyEvent.VK_D) {
+            if (gp.ui.subState == 0) {
+                if (gp.ui.commandNum == 1 && gp.music.volumeScale < 5) {
+                    gp.music.volumeScale++;
+                    gp.music.checkVolume();
+                }
+            }
+            if (gp.ui.subState == 0) {
+                if (gp.ui.commandNum == 2 && gp.se.volumeScale < 5) {
+                    gp.se.volumeScale++;
+                }
+            }
+        }
+        if (code == KeyEvent.VK_LEFT) {
+            if (gp.ui.subState == 0) {
+                if (gp.ui.commandNum == 1 && gp.music.volumeScale > 0) {
+                    gp.music.volumeScale--;
+                    gp.music.checkVolume();
+                }
+            }
+            if (gp.ui.subState == 0) {
+                if (gp.ui.commandNum == 2 && gp.se.volumeScale > 0) {
+                    gp.se.volumeScale--;
+                }
+            }
+        }
+        if (code == KeyEvent.VK_RIGHT) {
+            if (gp.ui.subState == 0) {
+                if (gp.ui.commandNum == 1 && gp.music.volumeScale < 5) {
+                    gp.music.volumeScale++;
+                    gp.music.checkVolume();
+                }
+            }
+            if (gp.ui.subState == 0) {
+                if (gp.ui.commandNum == 2 && gp.se.volumeScale < 5) {
+                    gp.se.volumeScale++;
+                }
             }
         }
     }
