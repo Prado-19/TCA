@@ -1,6 +1,5 @@
 package main;
 
-
 public class EventHandler {
 
     GamePanel gp;

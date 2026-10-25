@@ -1,7 +1,5 @@
 package main;
 
-import entity.Entity;
-import entity.Player;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -10,25 +8,27 @@ import java.awt.Graphics2D;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.image.BufferedImage;
+import javax.swing.JPanel;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-import javax.swing.JPanel;
 import tile.TileManager;
 import tile_interactive.InteractiveTile;
+import entity.Entity;
+import entity.Player;
 
-public class GamePanel extends JPanel implements Runnable{
+public class GamePanel extends JPanel implements Runnable { // herda os atributos/métodos do JPanel e define uma tarefa para ser executada em paralelo
 
-    // SCREEN SETTINGS
-    final int originalTileSize = 32; // 32x32 blocos
-    final int scale = 2;
+    // CONFIGURAÇÕES DA TELA
+    final int originalTileSize = 32; // tamanho original dos blocos do jogo 32x32
+    final int scale = 2; // escala do jogo 2
 
-    public final int tileSize = originalTileSize * scale; // 64 blocos
-    public final int maxScreenCol = 20;
-    public final int maxScreenRow = 16;
-    public final int screenWidth = tileSize * maxScreenCol; // 1280 pixels
-    public final int screenHeight = tileSize * maxScreenRow; // 576 pixels
+    public final int tileSize = originalTileSize * scale; // tamanho final do jogo 64x64
+    public final int maxScreenCol = 20; // colunas máximas da tela 20
+    public final int maxScreenRow = 15; // linhas máximas da tela 15
+    public final int screenWidth = tileSize * maxScreenCol; // largura máxima da tela 1280 pixels
+    public final int screenHeight = tileSize * maxScreenRow; // altura máxima da tela 960 pixels
 
     // WORLD SETTINGS
     public final int maxWorldCol = 64;
@@ -73,10 +73,9 @@ public class GamePanel extends JPanel implements Runnable{
     public final int optionsState = 5;
 
     public GamePanel() {
-
-        this.setPreferredSize(new Dimension(screenWidth, screenHeight));
-        this.setBackground(Color.black);
-        this.setDoubleBuffered(true);
+        this.setPreferredSize(new Dimension(screenWidth, screenHeight)); // tamanho sugerido da janela
+        this.setBackground(Color.BLACK); // cor de fundo da tela do jogo
+        this.setDoubleBuffered(true); // remove as piscadas na tela
         this.addKeyListener(keyH);
         this.setFocusable(true);
     }
@@ -100,21 +99,19 @@ public class GamePanel extends JPanel implements Runnable{
         // GET LOCAL SCREEN DEVICE
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
-        gd.setFullScreenWindow(App.window);
+        gd.setFullScreenWindow(Main.window);
 
         // GET FULL SCREEN WIDTH AND HEIGHT
-        screenWidth2 = App.window.getWidth();
-        screenHeight2 = App.window.getHeight(); 
+        screenWidth2 = Main.window.getWidth();
+        screenHeight2 = Main.window.getHeight(); 
     }
 
     public void starGameThread() {
-
         gameThread = new Thread(this);
         gameThread.start();
     }
 
     public void run() {
-
         double drawInterval = 1000000000 / FPS;
         double delta = 0;
         long lastTime = System.nanoTime();

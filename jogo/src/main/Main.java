@@ -1,15 +1,14 @@
 package main;
 import javax.swing.JFrame;
 
-public class App {
+public class Main {
 
     public static JFrame window; 
     public static void main(String[] args) throws Exception {
-
         window = new JFrame();
-        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        window.setResizable(false); // não conseguir redimencionar a janela
-        window.setTitle("WORLD MYSTERY");
+        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // fecha completamente a janela
+        window.setResizable(false); // janela não redimencionável
+        window.setTitle("WORLD MYSTERY"); // define o título da janela 
 
         GamePanel gamePanel = new GamePanel();
         window.add(gamePanel);
@@ -19,10 +18,10 @@ public class App {
             window.setUndecorated(true);
         }
 
-        window.pack();
+        window.pack(); // redimenciona automaticamente a janela
 
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        window.setLocationRelativeTo(null); // centraliza a janela
+        window.setVisible(true); // define a janela com visível
 
         gamePanel.setupGame();
         gamePanel.starGameThread();
