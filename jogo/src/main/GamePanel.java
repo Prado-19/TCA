@@ -45,14 +45,14 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     int FPS = 60;
 
     // SYSTEM
-    TileManager tileM = new TileManager(this);
     public KeyHandler keyH = new KeyHandler(this);
-    Sound music = new Sound();
-    Sound se = new Sound();
     public CollisionChecker cChecker = new CollisionChecker(this);
     public AssetSetter aSetter = new AssetSetter(this);
     public UI ui = new UI(this);
     public EventHandler eHandler = new EventHandler(this);
+    TileManager tileM = new TileManager(this);
+    Sound music = new Sound();
+    Sound se = new Sound();
     Config config = new Config(this);
     Thread gameThread;
 
@@ -76,8 +76,8 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         this.setPreferredSize(new Dimension(screenWidth, screenHeight)); // tamanho sugerido da janela
         this.setBackground(Color.BLACK); // cor de fundo da tela do jogo
         this.setDoubleBuffered(true); // remove as piscadas na tela
-        this.addKeyListener(keyH);
-        this.setFocusable(true);
+        this.addKeyListener(keyH); // reconhece a entrada de teclas
+        this.setFocusable(true); // coloca a janela como selecionada pelo usuário
     }
 
     public void setupGame() {
@@ -111,34 +111,25 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         gameThread.start();
     }
 
+    // LOOP DO JOGO
+    @Override
     public void run() {
         double drawInterval = 1000000000 / FPS;
         double delta = 0;
         long lastTime = System.nanoTime();
         long currentTime;
-        long timer = 0;
-        int drawCount = 0;
 
         while (gameThread != null) {
-            
             currentTime = System.nanoTime();
-
             delta += (currentTime - lastTime) / drawInterval;
-            timer += (currentTime - lastTime);
             lastTime = currentTime;
-
+            
             if (delta >= 1) {
                 update();
                 drawToTempScreen();
                 drawToScreen();
                 // repaint();
                 delta--;
-                drawCount++;
-            }
-
-            if (timer >= 1000000000) {
-                drawCount = 0;
-                timer = 0;
             }
         }
     }
@@ -161,7 +152,6 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             }
         }
         if (gameState == pauseState) {
-            
         }
     }
 

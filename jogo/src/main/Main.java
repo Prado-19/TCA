@@ -24,7 +24,7 @@ public class Main {
         window.setVisible(true); // define a janela com visível
 
         gamePanel.setupGame();
-        gamePanel.starGameThread();
+        gamePanel.starGameThread(); // inicia a Thread do jogo
 
     }
 }

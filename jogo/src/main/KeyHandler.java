@@ -7,10 +7,14 @@ import java.util.Collections;
 public class KeyHandler implements KeyListener {
 
     GamePanel gp;
+
+    // TECLAS PRESSIONADAS
     public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed;
+
+    // INVENTÁRIO
     int selectedSlotIndex = -1;
     int currentSlotIndex;
-    
+
     // DEBUG
     Boolean showDebugText = false;
 
@@ -24,7 +28,6 @@ public class KeyHandler implements KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
-
         int code = e.getKeyCode();
 
         // TITLE STATE
@@ -50,6 +53,38 @@ public class KeyHandler implements KeyListener {
         // OPTIONS STATE
         else if (gp.gameState == gp.optionsState) {
             optionsState(code);
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        int code = e.getKeyCode();
+        if (code == KeyEvent.VK_W) {
+            upPressed = false;
+        }
+        if (code == KeyEvent.VK_S) {
+            downPressed = false;
+        }
+        if (code == KeyEvent.VK_A) {
+            leftPressed = false;
+        }
+        if (code == KeyEvent.VK_D) {
+            rightPressed = false;
+        }
+        if (code == KeyEvent.VK_UP) {
+            upPressed = false;
+        }
+        if (code == KeyEvent.VK_DOWN) {
+            downPressed = false;
+        }
+        if (code == KeyEvent.VK_LEFT) {
+            leftPressed = false;
+        }
+        if (code == KeyEvent.VK_RIGHT) {
+            rightPressed = false;
+        }
+        if (code == KeyEvent.VK_E) {
+            ePressed = false;
         }
     }
 
@@ -88,10 +123,8 @@ public class KeyHandler implements KeyListener {
                 gp.gameState = gp.playState;
             }
             if (gp.ui.commandNum == 1) {
-                
             }
             if (gp.ui.commandNum == 2) {
-                
             }
             if (gp.ui.commandNum == 3) {
                 System.exit(0);
@@ -100,7 +133,7 @@ public class KeyHandler implements KeyListener {
     }
 
     public void playState(int code) {
-        // MOVE
+        // MOVIMENTAÇÃO
         if (code == KeyEvent.VK_W) {
             upPressed = true;
         }
@@ -113,38 +146,30 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_D) {
             rightPressed = true;
         }
+        // PAUSAR
         if (code == KeyEvent.VK_P) {
             gp.stopMusic();
             gp.gameState = gp.pauseState;
         }
+        // STATUS DO PLAYER - INVETÁRIO
         if (code == KeyEvent.VK_C) {
             gp.stopMusic();
             gp.gameState = gp.characterState;
             gp.ui.slotCol = 0;
             gp.ui.slotRow = 0;
         }
+        // CONFIRMAR - INTERAÇÃO COM OS NPC
         if (code == KeyEvent.VK_SPACE) {
             spacePressed = true;
         }
+        // INTERÇÃO COM OS BLOCOS
         if (code == KeyEvent.VK_E) {
             ePressed = true;
         }
+        // CONFIGURAÇÕES
         if (code == KeyEvent.VK_ESCAPE) {
             gp.gameState = gp.optionsState;
         }
-
-        // INVENTORY
-        // if (code == KeyEvent.VK_LEFT) {
-        //     if (gp.ui.slotCol != 0) {
-        //         gp.ui.slotCol--;
-        //     }
-        // }
-        // if (code == KeyEvent.VK_RIGHT) {
-        //     if (gp.ui.slotCol != 4) {
-        //         gp.ui.slotCol++;
-        //     }
-        // }
-
         // DEBUG
         if (code == KeyEvent.VK_T) {
             if (showDebugText == false) {
@@ -153,7 +178,7 @@ public class KeyHandler implements KeyListener {
                 showDebugText = false;
             }
         }
-
+        // CARREGAR MAPA
         if (code == KeyEvent.VK_R) {
             gp.tileM.loadMap("/res/maps/map-mundi.txt");
         }
@@ -332,39 +357,4 @@ public class KeyHandler implements KeyListener {
             }
         }
     }
-
-    @Override
-    public void keyReleased(KeyEvent e) {
-
-        int code = e.getKeyCode();
-
-        if (code == KeyEvent.VK_W) {
-            upPressed = false;
-        }
-        if (code == KeyEvent.VK_S) {
-            downPressed = false;
-        }
-        if (code == KeyEvent.VK_A) {
-            leftPressed = false;
-        }
-        if (code == KeyEvent.VK_D) {
-            rightPressed = false;
-        }
-        if (code == KeyEvent.VK_UP) {
-            upPressed = false;
-        }
-        if (code == KeyEvent.VK_DOWN) {
-            downPressed = false;
-        }
-        if (code == KeyEvent.VK_LEFT) {
-            leftPressed = false;
-        }
-        if (code == KeyEvent.VK_RIGHT) {
-            rightPressed = false;
-        }
-        if (code == KeyEvent.VK_E) {
-            ePressed = false;
-        }
-    }
-
 }
