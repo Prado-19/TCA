@@ -32,7 +32,6 @@ public class UI {
         C059_60 = new Font("C059", Font.PLAIN, 60);
         C059_40 = new Font("C059", Font.PLAIN, 40);
         C059_20 = new Font("C059", Font.PLAIN, 20);
-        // freeMono = new Font("Gentium", Font.PLAIN, 80);
     }
 
     public void addMessage(String text) {
@@ -120,6 +119,7 @@ public class UI {
             if (gp.keyH.spacePressed == true) {
                 subState = 0;
                 gp.gameState = gp.titleState;
+                gp.stopMusic();
             }
         }
 
@@ -168,7 +168,7 @@ public class UI {
 
         // MUSIC
         textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawString("Musice", textX, textY);
+        g2.drawString("Music", textX, textY);
         if (commandNum == 1) {
             g2.drawString("→", textX - 40, textY);
         }
@@ -233,6 +233,8 @@ public class UI {
         g2.drawRect(textX, textY, 120, gp.tileSize / 2);
         volumeWidth = 24 * gp.se.volumeScale;
         g2.fillRect(textX, textY, volumeWidth, gp.tileSize / 2);
+
+        gp.config.saveConfig();
     }
 
     // public void drawInventorySmall() {

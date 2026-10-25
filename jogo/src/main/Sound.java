@@ -16,7 +16,7 @@ public class Sound {
 
     public Sound() {
 
-        soundURL[0] = getClass().getResource("/res/sound/musica.wav");
+        soundURL[0] = getClass().getResource("/res/sound/music.wav");
         soundURL[1] = getClass().getResource("/res/sound/coin.wav");
         soundURL[2] = getClass().getResource("/res/sound/powerup.wav");
         soundURL[3] = getClass().getResource("/res/sound/unlock.wav");
