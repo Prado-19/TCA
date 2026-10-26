@@ -443,22 +443,27 @@ public class UI {
 
     public void drawCharacterScreen() {
         // CREATE A FRAME 
-        final int frameX = gp.tileSize * 13;
-        final int frameY = gp.tileSize;
+        final int frameX = gp.tileSize / 2;
+        final int frameY = gp.tileSize / 2;
         final int frameWidth = gp.tileSize * 6;
-        final int frameHeight = gp.tileSize * 6;
+        final int frameHeight = gp.tileSize * 14;
 
         drawSubWindow(frameX, frameY, frameWidth, frameHeight);
 
-        // TEXTE
+        // TEXT
         g2.setColor(Color.WHITE);
         g2.setFont(C059_40);
-
-        int textX = frameX + gp.tileSize / 2;
+        int textX = frameX + gp.tileSize * 2;
         int textY = frameY + gp.tileSize;
         final int lineHeight = gp.tileSize;
+        
+        // PLAYER
+        g2.drawString("Player", textX, textY);
+        textX = frameX + gp.tileSize / 2;
+        textY += lineHeight;
 
         // NAMES
+        g2.setFont(C059_20);
         g2.drawString("Level", textX, textY);
         textY += lineHeight;
         g2.drawString("Attack", textX, textY);
@@ -468,7 +473,7 @@ public class UI {
         g2.drawString("Next Level", textX, textY);
         textY += lineHeight;
         g2.drawImage(gp.player.coin.down1, textX, textY - 32, null);
-        textY = frameY + gp.tileSize;
+        textY = frameY + gp.tileSize * 2;
 
         // VALUES
         int tailX = (frameX + frameWidth) - gp.tileSize / 2;
