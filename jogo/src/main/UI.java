@@ -4,6 +4,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
+import java.awt.Stroke;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import javax.imageio.ImageIO;
@@ -325,8 +326,8 @@ public class UI {
 
     public void drawInventory() {
         // FRAME
-        int frameX = gp.tileSize * 13;
-        int frameY = gp.tileSize * 8;
+        int frameX = gp.tileSize * 10;
+        int frameY = gp.tileSize * 3;
         int frameWidth = gp.tileSize * 6;
         int frameHeight = gp.tileSize * 6;
 
@@ -441,38 +442,61 @@ public class UI {
         }
     }
 
+    public void drawWindowStatusInventory(int x, int y, int width, int height) {
+        Color c = new Color(180, 118, 79);
+        g2.setColor(c);
+        g2.fillRect(x, y, width, height);
+
+        c = new Color(91, 31, 0);
+        g2.setColor(c);
+        g2.setStroke(new BasicStroke(3));
+        g2.drawRect(x, y, width, height);
+        g2.drawRoundRect(x + 15, y + 15, width - 30, height - 30, 20, 20);
+    }
+
     public void drawCharacterScreen() {
         // CREATE A FRAME 
-        final int frameX = gp.tileSize / 2;
-        final int frameY = gp.tileSize / 2;
+        final int frameX = gp.tileSize * 4;
+        final int frameY = gp.tileSize * 3;
         final int frameWidth = gp.tileSize * 6;
-        final int frameHeight = gp.tileSize * 14;
+        final int frameHeight = gp.tileSize * 6;
 
-        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+        drawWindowStatusInventory(frameX, frameY, frameWidth, frameHeight);
 
         // TEXT
-        g2.setColor(Color.WHITE);
+        Color c = new Color(91, 31, 0);
+        g2.setColor(c);
         g2.setFont(C059_40);
         int textX = frameX + gp.tileSize * 2;
         int textY = frameY + gp.tileSize;
-        final int lineHeight = gp.tileSize;
+        final int lineHeight = gp.tileSize / 2;
         
         // PLAYER
         g2.drawString("Player", textX, textY);
         textX = frameX + gp.tileSize / 2;
-        textY += lineHeight;
+        textY += lineHeight * 2;
 
         // NAMES
         g2.setFont(C059_20);
+        g2.setStroke(new BasicStroke(3));
         g2.drawString("Level", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
         textY += lineHeight;
+
         g2.drawString("Attack", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
         textY += lineHeight;
+
         g2.drawString("Defense", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
         textY += lineHeight;
+
         g2.drawString("Next Level", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
         textY += lineHeight;
-        g2.drawImage(gp.player.coin.down1, textX, textY - 32, null);
+
+        g2.drawString("Coin", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
         textY = frameY + gp.tileSize * 2;
 
         // VALUES
@@ -501,7 +525,7 @@ public class UI {
 
         value = String.valueOf(gp.player.numCoin);
         textX = getXforAlignToRightText(value, tailX);
-        g2.drawString(value, textX, textY + 10);
+        g2.drawString(value, textX, textY);
     }
 
     public void drawTitleScreen() {
@@ -612,15 +636,15 @@ public class UI {
     }
 
     public void drawSubWindow(int x, int y, int width, int height) {
-        Color c = new Color(0, 0, 0,200);
+        Color c = new Color(180, 118, 79);
         g2.setColor(c);
-        g2.fillRoundRect(x, y, width, height, 30, 30);
+        g2.fillRect(x, y, width, height);
 
-        c = new Color(255, 255, 255);
+        c = new Color(91, 31, 0);
         g2.setColor(c);
-        g2.setStroke(new BasicStroke(5));
-        g2.drawRoundRect(x + 5, y + 5, width - 10, height - 10, 20, 20);
-
+        g2.setStroke(new BasicStroke(3));
+        g2.drawRect(x, y, width, height);
+        g2.drawRoundRect(x + 15, y + 15, width - 30, height - 30, 20, 20);
     }
 
     public void drawPauseScreen() {
