@@ -4,7 +4,6 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
-import java.awt.Stroke;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import javax.imageio.ImageIO;
@@ -331,7 +330,7 @@ public class UI {
         int frameWidth = gp.tileSize * 6;
         int frameHeight = gp.tileSize * 6;
 
-        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+        drawWindowStatusInventory(frameX, frameY, frameWidth, frameHeight);
 
         // SLOT 
         final int slotXstart = frameX + 30;
@@ -449,9 +448,21 @@ public class UI {
 
         c = new Color(91, 31, 0);
         g2.setColor(c);
-        g2.setStroke(new BasicStroke(3));
-        g2.drawRect(x, y, width, height);
-        g2.drawRoundRect(x + 15, y + 15, width - 30, height - 30, 20, 20);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRect(gp.tileSize * 4, y, width * 2, height);
+        g2.drawRect(x + 10, y + 15, width - 20, height - 30);
+
+        g2.setColor(Color.CYAN);
+        int[] xPoints1 = {x + 15, x + 20, x + 15};
+        int[] yPoints1 = {y + 20, y + 20, y + 25};
+        int nPoints1 = 3;
+        g2.drawPolygon(xPoints1, yPoints1, nPoints1);
+
+        g2.setColor(Color.GREEN);
+        int[] xPoints2 = {x + 15, x + 20, x + 15};
+        int[] yPoints2 = {y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 25};
+        int nPoints2 = 3;
+        g2.drawPolygon(xPoints2, yPoints2, nPoints2);
     }
 
     public void drawCharacterScreen() {
