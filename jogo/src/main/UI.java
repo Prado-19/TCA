@@ -330,21 +330,24 @@ public class UI {
         int frameWidth = gp.tileSize * 6;
         int frameHeight = gp.tileSize * 6;
 
-        drawWindowStatusInventory(frameX, frameY, frameWidth, frameHeight);
-
         // SLOT 
-        final int slotXstart = frameX + 30;
-        final int slotYStart = frameY + 30;
+        final int slotXstart = frameX + 35;
+        final int slotYStart = frameY + 35;
         int slotX = slotXstart;
         int slotY = slotYStart;
+
+        drawSubWindowInventory(frameX, frameY, frameWidth, frameHeight, slotX, slotY, slotXstart, slotYStart);
+
+        slotX = slotXstart;
+        slotY = slotYStart;
 
         // DRAW PLAYER'S ITEMS
         for (int i = 0; i < gp.player.inventory.size(); i++) {
             if (i == gp.keyH.selectedSlotIndex) {
                 g2.setColor(new Color(240, 190, 90));
-                g2.fillRoundRect(slotX, slotY, gp.tileSize, gp.tileSize, 10, 10);
+                g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
             }
-            g2.drawImage(gp.player.inventory.get(i).down1, slotX, slotY, null);
+            g2.drawImage(gp.player.inventory.get(i).down1, slotX + 3, slotY - 1, gp.tileSize - 10, gp.tileSize - 10, null);
 
             slotX += gp.tileSize;
 
@@ -352,7 +355,6 @@ public class UI {
                 slotX = slotXstart;
                 slotY += gp.tileSize;
             }
-
         }
 
         // CURSOR
@@ -364,7 +366,7 @@ public class UI {
         // DRAW CURSOR
         g2.setColor(Color.WHITE);
         g2.setStroke(new BasicStroke(3));
-        g2.drawRoundRect(cursorX, cursorY, cursorWidth, cursorHeight, 10, 10);
+        g2.drawRoundRect(cursorX, cursorY, cursorWidth - 5, cursorHeight - 5, 20, 20);
 
         // DESCRIPTION FRAME
         int dFrameX = frameX;
@@ -381,12 +383,25 @@ public class UI {
         int itemIndex = getItemIndexOnSlot();
 
         if (itemIndex < gp.player.inventory.size()) {
-            drawSubWindow(dFrameX, dFrameY, dFrameWidth, dFrameHeight);
+            drawSubWindowDescription(dFrameX, dFrameY, dFrameWidth, dFrameHeight);
             for (String line : gp.player.inventory.get(itemIndex).description.split("\n")) {
-                g2.drawString(line, textX, textY);
+                g2.drawString(line, textX, textY + gp.tileSize / 2);
                 textY += 20;
             }
         }
+    }
+
+    public void drawSubWindowDescription(int x, int y, int width, int height) {
+        Color c = new Color(180, 118, 79);
+        g2.setColor(c);
+        g2.fillRect(x, y, width, height * 2);
+
+        c = new Color(91, 31, 0);
+        g2.setColor(c);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRect(x, y, width, height * 2);
+        g2.drawRect(x + 10, y + 10, width - 20, height * 2 - 20);
+        g2.drawString("Description", x + gp.tileSize * 2 + gp.tileSize / 5, y + gp.tileSize / 2 + gp.tileSize / 10);
     }
 
     public void optionsFullScreenNotification(int frameX, int frameY) {
@@ -441,7 +456,7 @@ public class UI {
         }
     }
 
-    public void drawWindowStatusInventory(int x, int y, int width, int height) {
+    public void drawSubWindowStatus(int x, int y, int width, int height) {
         Color c = new Color(180, 118, 79);
         g2.setColor(c);
         g2.fillRect(x, y, width, height);
@@ -449,20 +464,86 @@ public class UI {
         c = new Color(91, 31, 0);
         g2.setColor(c);
         g2.setStroke(new BasicStroke(5));
-        g2.drawRect(gp.tileSize * 4, y, width * 2, height);
-        g2.drawRect(x + 10, y + 15, width - 20, height - 30);
+        g2.drawRect(x, y, width, height);
+        g2.drawRect(x + 13, y + 15, width - 26, height - 30); 
 
         g2.setColor(Color.CYAN);
-        int[] xPoints1 = {x + 15, x + 20, x + 15};
+        int[] xPoints1 = {x + 18, x + 23, x + 18};
+        int[] yPoints1 = {y + 20, y + 20, y + 25};
+        int nPoints1 = 3;
+        g2.drawPolygon(xPoints1, yPoints1, nPoints1);
+        g2.setColor(c);
+
+        g2.setColor(Color.GREEN);
+        int[] xPoints2 = {x + 18, x + 23, x + 18};
+        int[] yPoints2 = {y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 25};
+        int nPoints2 = 3;
+        g2.drawPolygon(xPoints2, yPoints2, nPoints2);
+
+        g2.setColor(Color.GREEN);
+        int[] xPoints3 = {x + gp.tileSize * 6 - 18, x + gp.tileSize * 6 - 23, x + gp.tileSize * 6 - 18};
+        int[] yPoints3 = {y + 20, y + 20, y + 25};
+        int nPoints3 = 3;
+        g2.drawPolygon(xPoints3, yPoints3, nPoints3);
+
+        g2.setColor(Color.CYAN);
+        int[] xPoints4 = {x + gp.tileSize * 6 - 23, x + gp.tileSize * 6 - 18, x + gp.tileSize * 6 - 18};
+        int[] yPoints4 = {y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 25};
+        int nPoints4 = 3;
+        g2.drawPolygon(xPoints4, yPoints4, nPoints4);
+    }
+
+    public void drawSubWindowInventory(int x, int y, int width, int height, int slotX, int slotY, int slotXstart, int slotYstart) {
+        Color c = new Color(180, 118, 79);
+        g2.setColor(c);
+        g2.fillRect(x, y, width, height);
+
+        c = new Color(91, 31, 0);
+        g2.setColor(c);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRect(x, y, width, height);
+        g2.drawRect(x + 13, y + 15, width - 26, height - 30); 
+
+        g2.setColor(Color.RED);
+        int[] xPoints1 = {x + 18, x + 23, x + 18};
         int[] yPoints1 = {y + 20, y + 20, y + 25};
         int nPoints1 = 3;
         g2.drawPolygon(xPoints1, yPoints1, nPoints1);
 
-        g2.setColor(Color.GREEN);
-        int[] xPoints2 = {x + 15, x + 20, x + 15};
+        g2.setColor(Color.PINK);
+        int[] xPoints2 = {x + 18, x + 23, x + 18};
         int[] yPoints2 = {y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 25};
         int nPoints2 = 3;
         g2.drawPolygon(xPoints2, yPoints2, nPoints2);
+
+        g2.setColor(Color.PINK);
+        int[] xPoints3 = {x + gp.tileSize * 6 - 18, x + gp.tileSize * 6 - 23, x + gp.tileSize * 6 - 18};
+        int[] yPoints3 = {y + 20, y + 20, y + 25};
+        int nPoints3 = 3;
+        g2.drawPolygon(xPoints3, yPoints3, nPoints3);
+
+        g2.setColor(Color.RED);
+        int[] xPoints4 = {x + gp.tileSize * 6 - 23, x + gp.tileSize * 6 - 18, x + gp.tileSize * 6 - 18};
+        int[] yPoints4 = {y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 20, y + gp.tileSize * 6 - 25};
+        int nPoints4 = 3;
+        g2.drawPolygon(xPoints4, yPoints4, nPoints4);
+
+        for (int i = 0; i < gp.player.maxInventorySize; i++) {
+            c = new Color(91, 31, 0);
+            g2.setColor(c);
+            g2.setStroke(new BasicStroke(5));
+            g2.drawRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
+            c = new Color(230,182,139);
+            g2.setColor(c);
+            g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
+
+            slotX += gp.tileSize;
+
+            if (i == 4 || i == 9 || i == 14 || i == 19) {
+                slotX = slotXstart;
+                slotY += gp.tileSize;
+            }
+        }
     }
 
     public void drawCharacterScreen() {
@@ -472,7 +553,7 @@ public class UI {
         final int frameWidth = gp.tileSize * 6;
         final int frameHeight = gp.tileSize * 6;
 
-        drawWindowStatusInventory(frameX, frameY, frameWidth, frameHeight);
+        drawSubWindowStatus(frameX, frameY, frameWidth, frameHeight);
 
         // TEXT
         Color c = new Color(91, 31, 0);

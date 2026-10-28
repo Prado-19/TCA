@@ -20,6 +20,8 @@ public class Player extends Entity {
     int standCounter = 0;
     public ArrayList<Entity> inventory = new ArrayList<>();
     public final int maxInventorySize = 25;
+    public ArrayList<Entity> inventorySmall = new ArrayList<>();
+    public final int maxInventorySmallSize = 5;
 
     public Player(GamePanel gp, KeyHandler keyH) {
         super(gp);
