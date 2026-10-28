@@ -8,7 +8,7 @@ public class OBJ_Chest extends Entity {
     public OBJ_Chest(GamePanel gp) {
         super(gp);
 
-        type = type_pickUpOnly;
+        type = type_excisable;
         name = "Chest";
         down1 = setup("/objects/chest");
         collision = true;

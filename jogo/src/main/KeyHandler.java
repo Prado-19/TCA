@@ -14,6 +14,7 @@ public class KeyHandler implements KeyListener {
     // INVENTÁRIO
     int selectedSlotIndex = -1;
     int currentSlotIndex;
+    public boolean inventoryOn = true;
 
     // DEBUG
     Boolean showDebugText = false;
@@ -47,8 +48,8 @@ public class KeyHandler implements KeyListener {
             dialogueState(code);
         }
         // CHARACTER STATE
-        else if (gp.gameState == gp.characterState) {
-            characterState(code);
+        else if (gp.gameState == gp.characterInventoryState) {
+            characterInventoryState(code);
         }
         // OPTIONS STATE
         else if (gp.gameState == gp.optionsState) {
@@ -146,6 +147,30 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_D) {
             rightPressed = true;
         }
+        // INVENTÁRIO PEQUENO
+        if (inventoryOn == true) {
+            if (code == KeyEvent.VK_LEFT) {
+                if (gp.ui.slotCol != 0) {
+                    gp.ui.slotCol--;
+                }
+            }
+            if (code == KeyEvent.VK_RIGHT) {
+                if (gp.ui.slotCol != 4) {
+                    gp.ui.slotCol++;
+                }
+            }
+            currentSlotIndex = gp.ui.getItemIndexOnSlot();
+            if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
+                gp.playSE(5);
+                if (selectedSlotIndex == -1) {
+                    selectedSlotIndex = currentSlotIndex;
+                } else {
+                    Collections.swap(gp.player.inventory, selectedSlotIndex, currentSlotIndex);
+                    selectedSlotIndex = -1;
+                    spacePressed = false;
+                }
+            }
+        }
         // PAUSAR
         if (code == KeyEvent.VK_P) {
             gp.stopMusic();
@@ -153,8 +178,11 @@ public class KeyHandler implements KeyListener {
         }
         // STATUS DO PLAYER - INVETÁRIO
         if (code == KeyEvent.VK_C) {
+            if (inventoryOn == true) {
+                inventoryOn = false;
+            }
             gp.stopMusic();
-            gp.gameState = gp.characterState;
+            gp.gameState = gp.characterInventoryState;
             gp.ui.slotCol = 0;
             gp.ui.slotRow = 0;
         }
@@ -197,9 +225,12 @@ public class KeyHandler implements KeyListener {
         }
     }
 
-    public void characterState(int code) {
+    public void characterInventoryState(int code) {
         if (code == KeyEvent.VK_C) {
             gp.playMusic(code);
+            if (inventoryOn == false) {
+                inventoryOn = true;
+            }
             gp.gameState = gp.playState;
             gp.ui.slotCol = 0;
             gp.ui.slotRow = 0;
@@ -254,7 +285,6 @@ public class KeyHandler implements KeyListener {
                 selectedSlotIndex = -1;
                 spacePressed = false;
             }
-            gp.ui.drawInventory();
         }
     }
 

@@ -8,7 +8,7 @@ public class OBJ_Door extends Entity {
     public OBJ_Door(GamePanel gp) {
         super(gp);
 
-        type = type_pickUpOnly;
+        type = type_excisable;
         name = "Door";
         down1 = setup("/objects/door");
         collision = true;

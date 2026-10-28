@@ -61,7 +61,7 @@ public class UI {
             drawDialogueScreen();
         }
         // CHARACTER STATE
-        if (gp.gameState == gp.characterState) {
+        if (gp.gameState == gp.characterInventoryState) {
             drawCharacterScreen();
             drawInventory();
         }
@@ -237,40 +237,73 @@ public class UI {
         gp.config.saveConfig();
     }
 
-    // public void drawInventorySmall() {
-    //     // FRAME
-    //     int frameX = (gp.screenWidth / 2) - (gp.tileSize * 3);
-    //     int frameY = gp.screenHeight - (gp.tileSize * 3);
-    //     int frameWidth = gp.tileSize * 6 - (gp.tileSize / 2);
-    //     int frameHeight = gp.tileSize + (gp.tileSize / 2);
+    public void drawInventorySmall() {
+        // FRAME
+        int frameX = gp.screenWidth / 2 - gp.tileSize * 3;
+        int frameY = gp.screenHeight - (gp.tileSize * 2);
+        int frameWidth = gp.tileSize * 6 - (gp.tileSize / 2);
+        int frameHeight = gp.tileSize + (gp.tileSize / 2);
 
-    //     drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+        // SLOT 
+        final int slotXstart = frameX + 18;
+        final int slotYStart = frameY + 18;
+        int slotX = slotXstart;
+        int slotY = slotYStart;
 
-    //     // SLOT 
-    //     final int slotXstart = frameX + 15;
-    //     final int slotYStart = frameY + 15;
-    //     int slotX = slotXstart;
-    //     int slotY = slotYStart;
+        drawSubWindowInventorySmall(frameX, frameY, frameWidth, frameHeight, slotX, slotY);
 
-    //     // DRAW PLAYER'S ITEMS SMALL
-    //     // for (int i = 0; i < gp.player.inventorySmall.size(); i++) {
-    //     //     g2.drawImage(gp.player.inventorySmall.get(i).down1, slotX, slotY, null);
+        slotX = slotXstart;
+        slotY = slotYStart;
 
-    //     //     slotX += gp.tileSize;
+        // DRAW PLAYER'S ITEMS SMALL
+        for (int i = 0; i < gp.player.inventory.size(); i++) {
+            if (i == gp.keyH.selectedSlotIndex && i < 5) {
+                g2.setColor(new Color(240, 190, 90));
+                g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
+            }
+            if (i < 5) {
+                g2.drawImage(gp.player.inventory.get(i).down1, slotX + 3, slotY - 1, gp.tileSize - 10, gp.tileSize - 10, null);
+            }
+            
 
-    //     // }
+            slotX += gp.tileSize;
+        }
 
-    //     // CURSOR
-    //     int cursorX = slotXstart + (gp.tileSize * slotCol);
-    //     int cursorY = slotYStart + (gp.tileSize * slotRow);
-    //     int cursorWidth = gp.tileSize;
-    //     int cursorHeight = gp.tileSize;
+        // CURSOR
+        int cursorX = slotXstart + (gp.tileSize * slotCol);
+        int cursorY = slotYStart + (gp.tileSize * slotRow);
+        int cursorWidth = gp.tileSize;
+        int cursorHeight = gp.tileSize;
 
-    //     // DRAW CURSOR
-    //     g2.setColor(Color.WHITE);
-    //     g2.setStroke(new BasicStroke(3));
-    //     g2.drawRoundRect(cursorX, cursorY, cursorWidth, cursorHeight, 10, 10);
-    // }
+        // DRAW CURSOR
+        g2.setColor(Color.WHITE);
+        g2.setStroke(new BasicStroke(3));
+        g2.drawRoundRect(cursorX, cursorY, cursorWidth - 5, cursorHeight - 5, 20, 20);
+    }
+
+    public void drawSubWindowInventorySmall(int x, int y, int width, int height, int slotX, int slotY) {
+        Color c = new Color(180, 118, 79);
+        g2.setColor(c);
+        g2.fillRect(x, y, width, height);
+
+        c = new Color(91, 31, 0);
+        g2.setColor(c);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRect(x, y, width, height);
+        g2.drawRect(x + 10, y + 10, width - 20, height - 20); 
+
+        for (int i = 0; i < 5; i++) {
+            c = new Color(91, 31, 0);
+            g2.setColor(c);
+            g2.setStroke(new BasicStroke(5));
+            g2.drawRoundRect(slotX , slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
+            c = new Color(230,182,139);
+            g2.setColor(c);
+            g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
+
+            slotX += gp.tileSize;
+        }
+    }
 
     public void optionsControl(int frameX, int frameY) {
         int textX;

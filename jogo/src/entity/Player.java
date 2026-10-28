@@ -7,10 +7,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import main.GamePanel;
 import main.KeyHandler;
-import object.OBJ_Boots;
-import object.OBJ_Chest;
 import object.OBJ_Coin_Bronze;
-import object.OBJ_Key;
 
 public class Player extends Entity {
 
@@ -20,8 +17,6 @@ public class Player extends Entity {
     int standCounter = 0;
     public ArrayList<Entity> inventory = new ArrayList<>();
     public final int maxInventorySize = 25;
-    public ArrayList<Entity> inventorySmall = new ArrayList<>();
-    public final int maxInventorySmallSize = 5;
 
     public Player(GamePanel gp, KeyHandler keyH) {
         super(gp);
@@ -44,7 +39,7 @@ public class Player extends Entity {
     }
 
     public void setDefaultValues() {
-        worldX = gp.tileSize * 10;
+        worldX = gp.tileSize * 18;
         worldY = gp.tileSize * 10;
         speed = 4;
         direction = "down";
@@ -57,11 +52,8 @@ public class Player extends Entity {
     }
 
     public void setItems() {
-        inventory.add(new OBJ_Boots(gp));
-        inventory.add(new OBJ_Key(gp));
-        inventory.add(new OBJ_Chest(gp));
     }
-
+ 
     public int getAttack() {
         return attack = 5;
 
@@ -112,7 +104,6 @@ public class Player extends Entity {
             // CHECK INTERACTIVE TILE COLLISION
             int iTileIndex = gp.cChecker.checkEntity(this, gp.iTile);
             damageInteractiveTile(iTileIndex);
-
 
             // CHECK EVENT
             gp.eHandler.checkEvent();
@@ -165,14 +156,13 @@ public class Player extends Entity {
 
     public void pickUpObject(int i) {
         if (i != 999) {
-
             if (gp.obj[i].type == type_pickUpOnly) {
                 gp.obj[i].use(this);
                 gp.obj[i] = null;
-            } else {
+            } else if (gp.obj[i].type == type_excisable) {
                 String text;
 
-                if (inventory.size() != maxInventorySize) {
+                if (inventory.size() != maxInventorySize) {      
                     inventory.add(gp.obj[i]);
                     text = "Got a " + gp.obj[i].name + "!";
                     gp.obj[i] = null;
@@ -208,15 +198,6 @@ public class Player extends Entity {
     }
 
     public void selectItem() {
-        int itemIndex = gp.ui.getItemIndexOnSlot();
-        
-        if (itemIndex < inventory.size()) {
-            Entity selectedItem = inventory.get(itemIndex);
-
-            if (selectedItem.type == type_pickUpOnly ) {
-                gp.ui.drawInventory();
-            }
-        }
     }
 
     public void draw(Graphics2D g2) {

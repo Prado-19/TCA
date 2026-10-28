@@ -8,7 +8,7 @@ public class OBJ_Key extends Entity {
     public OBJ_Key(GamePanel gp) {
         super(gp);
 
-        type = type_pickUpOnly;
+        type = type_excisable;
         name = "Key";
         down1 = setup("/objects/key");
         collision = true;

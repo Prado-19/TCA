@@ -1,7 +1,10 @@
 package main;
 
 import entity.NPC_OldMan;
+import object.OBJ_Boots;
+import object.OBJ_Chest;
 import object.OBJ_Coin_Bronze;
+import object.OBJ_Door;
 import object.OBJ_Key;
 import tile_interactive.IT_DryTree;
 
@@ -16,8 +19,33 @@ public class AssetSetter {
         int i = 0;
 
         gp.obj[i] = new OBJ_Key(gp);
-        gp.obj[i].worldX = gp.tileSize * 1;
-        gp.obj[i].worldY = gp.tileSize * 1;
+        gp.obj[i].worldX = gp.tileSize * 10;
+        gp.obj[i].worldY = gp.tileSize * 10;
+        i++;
+
+        gp.obj[i] = new OBJ_Boots(gp);
+        gp.obj[i].worldX = gp.tileSize * 10;
+        gp.obj[i].worldY = gp.tileSize * 11;
+        i++;
+
+        gp.obj[i] = new OBJ_Chest(gp);
+        gp.obj[i].worldX = gp.tileSize * 10;
+        gp.obj[i].worldY = gp.tileSize * 12;
+        i++;
+
+        gp.obj[i] = new OBJ_Door(gp);
+        gp.obj[i].worldX = gp.tileSize * 10;
+        gp.obj[i].worldY = gp.tileSize * 13;
+        i++;
+
+        gp.obj[i] = new OBJ_Key(gp);
+        gp.obj[i].worldX = gp.tileSize * 10;
+        gp.obj[i].worldY = gp.tileSize * 14;
+        i++;
+
+        gp.obj[i] = new OBJ_Key(gp);
+        gp.obj[i].worldX = gp.tileSize * 10;
+        gp.obj[i].worldY = gp.tileSize * 15;
         i++;
 
         gp.obj[i] = new OBJ_Coin_Bronze(gp);
@@ -35,7 +63,7 @@ public class AssetSetter {
         int i = 0;
 
         gp.npc[i] = new NPC_OldMan(gp);
-        gp.npc[i].worldX = gp.tileSize * 10;
+        gp.npc[i].worldX = gp.tileSize * 15;
         gp.npc[i].worldY = gp.tileSize * 12;
         i++;
 
