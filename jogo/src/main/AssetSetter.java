@@ -3,9 +3,11 @@ package main;
 import entity.NPC_OldMan;
 import object.OBJ_Boots;
 import object.OBJ_Chest;
-import object.OBJ_Coin_Bronze;
+import object.OBJ_Coin_Gold;
+import object.OBJ_Coin_Silver;
 import object.OBJ_Door;
 import object.OBJ_Key;
+import object.OBJ_Magnifier;
 import tile_interactive.IT_DryTree;
 
 public class AssetSetter {
@@ -15,6 +17,7 @@ public class AssetSetter {
     public AssetSetter(GamePanel gp) {
         this.gp = gp;
     }
+
     public void setObject () {
         int i = 0;
 
@@ -48,14 +51,19 @@ public class AssetSetter {
         gp.obj[i].worldY = gp.tileSize * 15;
         i++;
 
-        gp.obj[i] = new OBJ_Coin_Bronze(gp);
+        gp.obj[i] = new OBJ_Coin_Silver(gp);
         gp.obj[i].worldX = gp.tileSize * 15;
         gp.obj[i].worldY = gp.tileSize * 12;
         i++;
 
-        gp.obj[i] = new OBJ_Coin_Bronze(gp);
+        gp.obj[i] = new OBJ_Coin_Gold(gp);
         gp.obj[i].worldX = gp.tileSize * 13;
         gp.obj[i].worldY = gp.tileSize * 11;
+        i++;
+
+        gp.obj[i] = new OBJ_Magnifier(gp);
+        gp.obj[i].worldX = gp.tileSize * 20;
+        gp.obj[i].worldY = gp.tileSize * 16;
         i++;
     }
 

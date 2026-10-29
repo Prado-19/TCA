@@ -148,27 +148,25 @@ public class KeyHandler implements KeyListener {
             rightPressed = true;
         }
         // INVENTÁRIO PEQUENO
-        if (inventoryOn == true) {
-            if (code == KeyEvent.VK_LEFT) {
-                if (gp.ui.slotCol != 0) {
-                    gp.ui.slotCol--;
-                }
+        if (code == KeyEvent.VK_LEFT) {
+            if (gp.ui.slotCol != 0) {
+                gp.ui.slotCol--;
             }
-            if (code == KeyEvent.VK_RIGHT) {
-                if (gp.ui.slotCol != 4) {
-                    gp.ui.slotCol++;
-                }
+        }
+        if (code == KeyEvent.VK_RIGHT) {
+            if (gp.ui.slotCol != 4) {
+                gp.ui.slotCol++;
             }
-            currentSlotIndex = gp.ui.getItemIndexOnSlot();
-            if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
-                gp.playSE(5);
-                if (selectedSlotIndex == -1) {
-                    selectedSlotIndex = currentSlotIndex;
-                } else {
-                    Collections.swap(gp.player.inventory, selectedSlotIndex, currentSlotIndex);
-                    selectedSlotIndex = -1;
-                    spacePressed = false;
-                }
+        }
+        currentSlotIndex = gp.ui.getItemIndexOnSlot();
+        if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
+            gp.playSE(5);
+            if (selectedSlotIndex == -1) {
+                selectedSlotIndex = currentSlotIndex;
+            } else {
+                Collections.swap(gp.player.inventory, selectedSlotIndex, currentSlotIndex);
+                selectedSlotIndex = -1;
+                spacePressed = false;
             }
         }
         // PAUSAR
@@ -228,9 +226,6 @@ public class KeyHandler implements KeyListener {
     public void characterInventoryState(int code) {
         if (code == KeyEvent.VK_C) {
             gp.playMusic(code);
-            if (inventoryOn == false) {
-                inventoryOn = true;
-            }
             gp.gameState = gp.playState;
             gp.ui.slotCol = 0;
             gp.ui.slotRow = 0;

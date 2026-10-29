@@ -12,7 +12,7 @@ public class Entity {
 
     GamePanel gp;
 
-    public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
+    public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2; // imagens das entidades
     public BufferedImage image;
     public Rectangle solidArea = new Rectangle(0, 0, 64, 64);
     public int solidAreaDefaultX, solidAreaDefaultY;
@@ -21,14 +21,14 @@ public class Entity {
     
     // STATE
     public int worldX, worldY;
-    public int spriteNum = 1;
-    public String direction = "down";
+    public String direction = "down"; // direção inicial das entidades
     int dialogueIndex = 0;
     public boolean collisionOn = false;
 
-    // COUNTER
+    // CONTADOR SPRITE
     public int actionLockCounter = 0;
     public int spriteCounter = 0;
+    public int spriteNum = 1;
 
     // CHARACTER ATTRIBUTES mudas depois
     public String name;
@@ -36,8 +36,8 @@ public class Entity {
     public int level;
     public int attack;
     public int defense;
-    public Entity coin;
-    public int numCoin;
+    public int numGoldCoin;
+    public int numSilverCoin;
     public int nextLevelExp;
     public int exp;
 
@@ -80,7 +80,6 @@ public class Entity {
     }
 
     public void use(Entity entity) {
-
     }
 
     public void setAction() {

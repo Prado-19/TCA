@@ -7,7 +7,6 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import main.GamePanel;
 import main.KeyHandler;
-import object.OBJ_Coin_Bronze;
 
 public class Player extends Entity {
 
@@ -39,28 +38,16 @@ public class Player extends Entity {
     }
 
     public void setDefaultValues() {
-        worldX = gp.tileSize * 18;
-        worldY = gp.tileSize * 10;
-        speed = 4;
-        direction = "down";
+        worldX = gp.tileSize * 18; // posição inicial X do player
+        worldY = gp.tileSize * 10; // posição inicial Y do player
+        speed = 4; // velocidade do player
+        direction = "down"; // direção inicial do player
         level = 1;
         nextLevelExp = 5;
         attack = getAttack();
         defense = getDefense();
-        coin = new OBJ_Coin_Bronze(gp);
-        numCoin = 0;
-    }
-
-    public void setItems() {
-    }
- 
-    public int getAttack() {
-        return attack = 5;
-
-    }
-    
-    public int getDefense() {
-        return   defense = 5;
+        numGoldCoin = 0;
+        numSilverCoin = 0;
     }
 
     public void getPlayerImage() {
@@ -75,7 +62,7 @@ public class Player extends Entity {
     }
 
     public void update() {
-        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true || keyH.spacePressed == true ) {
+        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true || keyH.spacePressed == true) {
             if (keyH.upPressed == true) {
                 direction = "up";
             }
@@ -129,8 +116,9 @@ public class Player extends Entity {
 
             gp.keyH.spacePressed = false;
 
+            // TROCADOR SPRITE
             spriteCounter++;
-            if (spriteCounter > 6) {
+            if (spriteCounter > 12) {
                 if (spriteNum == 1) {
                     spriteNum = 2;
                 } else if (spriteNum == 2) {
@@ -146,6 +134,62 @@ public class Player extends Entity {
                 standCounter = 0;
             }
         }
+    }
+
+    public void draw(Graphics2D g2) {
+        BufferedImage image = null;
+
+        switch (direction) {
+            case "up":
+                if (spriteNum == 1) {
+                    image = up1;
+                }
+                if (spriteNum == 2) {
+                    image = up2;
+                }
+                break;
+            case "down":
+                if (spriteNum == 1) {
+                    image = down1;
+                }
+                if (spriteNum == 2) {
+                    image = down2;
+                }
+                break;
+            case "left":
+                if (spriteNum == 1) {
+                    image = left1;
+                }
+                if (spriteNum == 2) {
+                    image = left2;
+                }
+                break;
+            case "right":
+                if (spriteNum == 1) {
+                    image = right1;
+                }
+                if (spriteNum == 2) {
+                    image = right2;
+                }
+                break;
+        }
+        g2.drawImage(image, screenX, screenY, null);
+
+        // COLLISION AREA
+        g2.setColor(Color.RED);
+        g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
+    }
+
+    public void setItems() {
+    }
+ 
+    public int getAttack() {
+        return attack = 5;
+
+    }
+    
+    public int getDefense() {
+        return   defense = 5;
     }
 
     public void damageInteractiveTile(int i) {
@@ -198,49 +242,5 @@ public class Player extends Entity {
     }
 
     public void selectItem() {
-    }
-
-    public void draw(Graphics2D g2) {
-        BufferedImage image = null;
-
-        switch (direction) {
-            case "up":
-                if (spriteNum == 1) {
-                    image = up1;
-                }
-                if (spriteNum == 2) {
-                    image = up2;
-                }
-                break;
-            case "down":
-                if (spriteNum == 1) {
-                    image = down1;
-                }
-                if (spriteNum == 2) {
-                    image = down2;
-                }
-                break;
-            case "left":
-                if (spriteNum == 1) {
-                    image = left1;
-                }
-                if (spriteNum == 2) {
-                    image = left2;
-                }
-                break;
-            case "right":
-                if (spriteNum == 1) {
-                    image = right1;
-                }
-                if (spriteNum == 2) {
-                    image = right2;
-                }
-                break;
-        }
-        g2.drawImage(image, screenX, screenY, null);
-
-        // COLLISION AREA
-        g2.setColor(Color.RED);
-        // g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
     }
 }

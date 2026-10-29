@@ -46,11 +46,10 @@ public class UI {
         if (gp.gameState == gp.titleState) {
             drawTitleScreen();
         }
-
         // PLAY STATE
         if (gp.gameState == gp.playState) {
             drawMessage();
-            // drawInventorySmall();
+            drawInventorySmall();
         }
         // PAUSE STATE
         if (gp.gameState == gp.pauseState) {
@@ -262,7 +261,7 @@ public class UI {
                 g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
             }
             if (i < 5) {
-                g2.drawImage(gp.player.inventory.get(i).down1, slotX + 3, slotY - 1, gp.tileSize - 10, gp.tileSize - 10, null);
+                g2.drawImage(gp.player.inventory.get(i).down1, slotX + 3, slotY + 2, gp.tileSize - 10, gp.tileSize - 10, null);
             }
             
 
@@ -380,7 +379,7 @@ public class UI {
                 g2.setColor(new Color(240, 190, 90));
                 g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
             }
-            g2.drawImage(gp.player.inventory.get(i).down1, slotX + 3, slotY - 1, gp.tileSize - 10, gp.tileSize - 10, null);
+            g2.drawImage(gp.player.inventory.get(i).down1, slotX + 3, slotY + 2, gp.tileSize - 10, gp.tileSize - 10, null);
 
             slotX += gp.tileSize;
 
@@ -620,8 +619,13 @@ public class UI {
         g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
         textY += lineHeight;
 
-        g2.drawString("Coin", textX, textY);
+        g2.drawString("Gold Coin", textX, textY);
         g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
+        textY += lineHeight;
+
+        g2.drawString("Silver Coin", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
+        textY = frameY + gp.tileSize * 2;
         textY = frameY + gp.tileSize * 2;
 
         // VALUES
@@ -648,7 +652,12 @@ public class UI {
         g2.drawString(value, textX, textY);
         textY += lineHeight;
 
-        value = String.valueOf(gp.player.numCoin);
+        value = String.valueOf(gp.player.numGoldCoin);
+        textX = getXforAlignToRightText(value, tailX);
+        g2.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gp.player.numSilverCoin);
         textX = getXforAlignToRightText(value, tailX);
         g2.drawString(value, textX, textY);
     }

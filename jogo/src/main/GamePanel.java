@@ -1,5 +1,7 @@
 package main;
 
+import entity.Entity;
+import entity.Player;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -8,23 +10,20 @@ import java.awt.Graphics2D;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.image.BufferedImage;
-import javax.swing.JPanel;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-
+import javax.swing.JPanel;
 import tile.TileManager;
 import tile_interactive.InteractiveTile;
-import entity.Entity;
-import entity.Player;
 
 public class GamePanel extends JPanel implements Runnable { // herda os atributos/métodos do JPanel e define uma tarefa para ser executada em paralelo
 
-    // CONFIGURAÇÕES DA TELA
+    // CONFIGURAÇÕES TELA
     final int originalTileSize = 32; // tamanho original dos blocos do jogo 32x32
     final int scale = 2; // escala do jogo 2
 
-    public final int tileSize = originalTileSize * scale; // tamanho final do jogo 64x64
+    public final int tileSize = originalTileSize * scale; // tamanho final do bloco do jogo 64x64
     public final int maxScreenCol = 20; // colunas máximas da tela 20
     public final int maxScreenRow = 15; // linhas máximas da tela 15
     public final int screenWidth = tileSize * maxScreenCol; // largura máxima da tela 1280 pixels
@@ -57,7 +56,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     Thread gameThread;
 
     // ENTITY AND OBJECT
-    public Player player = new Player(this,keyH);
+    public Player player = new Player(this, keyH);
     public Entity obj[] = new Entity[10];
     public Entity npc[] = new Entity[10];
     public InteractiveTile iTile[] = new InteractiveTile[10];
@@ -126,9 +125,9 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             
             if (delta >= 1) {
                 update();
-                drawToTempScreen();
-                drawToScreen();
-                // repaint();
+                // drawToTempScreen();
+                // drawToScreen();
+                repaint();
                 delta--;
             }
         }
@@ -155,95 +154,95 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         }
     }
 
-    // public void paintComponent(Graphics g) {
-    //     super.paintComponent(g);
-    //     Graphics2D g2 = (Graphics2D)g;
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D)g;
 
-    //     // DEBUG
-    //     long drawStart = 0;
-    //     if (keyH.showDebugText == true) {
-    //         drawStart = System.nanoTime();
-    //     }
+        // DEBUG
+        long drawStart = 0;
+        if (keyH.showDebugText == true) {
+            drawStart = System.nanoTime();
+        }
 
-    //     // TITLE SCREEN
-    //     if (gameState == titleState) {
-    //         ui.draw(g2);
-    //     }
-    //     // OTHERS
-    //     else {
-    //         // TILE
-    //         tileM.draw(g2);
+        // TITLE SCREEN
+        if (gameState == titleState) {
+            ui.draw(g2);
+        }
+        // OTHERS
+        else {
+            // TILE
+            tileM.draw(g2);
 
-    //         // INTERACTIVE TILE
-    //         for (int i = 0; i < iTile.length; i++) {
-    //             if (iTile[i] != null) {
-    //                 iTile[i].draw(g2);
-    //             }
-    //         }
+            // INTERACTIVE TILE
+            for (int i = 0; i < iTile.length; i++) {
+                if (iTile[i] != null) {
+                    iTile[i].draw(g2);
+                }
+            }
 
-    //         // ADD ENTITIES TO THE LIST
-    //         entityList.add(player);
+            // ADD ENTITIES TO THE LIST
+            entityList.add(player);
 
-    //         for (int i = 0; i < npc.length; i++) {
-    //             if (npc[i] != null) {
-    //                 entityList.add(npc[i]);
-    //             }
-    //         }
+            for (int i = 0; i < npc.length; i++) {
+                if (npc[i] != null) {
+                    entityList.add(npc[i]);
+                }
+            }
 
-    //         for (int i = 0; i < obj.length; i++) {
-    //             if (obj[i] != null) {
-    //                 entityList.add(obj[i]);
-    //             }
-    //         }
+            for (int i = 0; i < obj.length; i++) {
+                if (obj[i] != null) {
+                    entityList.add(obj[i]);
+                }
+            }
 
-    //         // SORT
-    //         Collections.sort(entityList, new Comparator<Entity>(){
+            // SORT
+            Collections.sort(entityList, new Comparator<Entity>(){
 
-    //             @Override
-    //             public int compare(Entity e1, Entity e2) {
+                @Override
+                public int compare(Entity e1, Entity e2) {
 
-    //                 int result = Integer.compare(e1.worldY, e2.worldY);
-    //                 return result;
-    //             }
-    //         });
+                    int result = Integer.compare(e1.worldY, e2.worldY);
+                    return result;
+                }
+            });
 
-    //         // DRAW ENTITIES
-    //         for (int i = 0; i < entityList.size(); i++) {
-    //             entityList.get(i).draw(g2);
-    //         }
+            // DRAW ENTITIES
+            for (int i = 0; i < entityList.size(); i++) {
+                entityList.get(i).draw(g2);
+            }
 
-    //         // EMPTY ENTITY LIST
-    //         entityList.clear();
+            // EMPTY ENTITY LIST
+            entityList.clear();
 
-    //         // UI
-    //         ui.draw(g2);
-    //     }
+            // UI
+            ui.draw(g2);
+        }
 
 
-    //     // DEBUG
-    //     if (keyH.showDebugText == true) {
-    //         long drawEnd = System.nanoTime();
-    //         long passed = drawEnd - drawStart;
+        // DEBUG
+        if (keyH.showDebugText == true) {
+            long drawEnd = System.nanoTime();
+            long passed = drawEnd - drawStart;
 
-    //         g2.setFont(new Font("Arial", Font.PLAIN, 20));
-    //         g2.setColor(Color.WHITE);
-    //         int x = 10;
-    //         int y = 400;
-    //         int lineHeight = 20;
+            g2.setFont(new Font("Arial", Font.PLAIN, 20));
+            g2.setColor(Color.WHITE);
+            int x = 10;
+            int y = 400;
+            int lineHeight = 20;
 
-    //         g2.drawString("WorldX: " + player.worldX, x, y);
-    //         y += lineHeight;
-    //         g2.drawString("WorldY: " + player.worldY, x, y);
-    //         y += lineHeight;
-    //         g2.drawString("Col: " + (player.worldX + player.solidArea.x) / tileSize, x, y);
-    //         y += lineHeight;
-    //         g2.drawString("Row: " + (player.worldY + player.solidArea.y) / tileSize, x, y);
-    //         y += lineHeight;
-    //         g2.drawString("Draw Time: " + passed, x, y);
-    //     }
+            g2.drawString("WorldX: " + player.worldX, x, y);
+            y += lineHeight;
+            g2.drawString("WorldY: " + player.worldY, x, y);
+            y += lineHeight;
+            g2.drawString("Col: " + (player.worldX + player.solidArea.x) / tileSize, x, y);
+            y += lineHeight;
+            g2.drawString("Row: " + (player.worldY + player.solidArea.y) / tileSize, x, y);
+            y += lineHeight;
+            g2.drawString("Draw Time: " + passed, x, y);
+        }
 
-    //     g2.dispose();
-    // }
+        g2.dispose();
+    }
 
     public void drawToTempScreen() {
         // DEBUG
@@ -304,9 +303,6 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
 
             // UI
             ui.draw(g2);
-            if (keyH.inventoryOn == true) {
-                ui.drawInventorySmall();
-            }
         }
 
 

@@ -25,6 +25,5 @@ public class Main {
 
         gamePanel.setupGame();
         gamePanel.starGameThread(); // inicia a Thread do jogo
-
     }
 }
