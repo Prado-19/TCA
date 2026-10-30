@@ -1,13 +1,15 @@
 package main;
 
 import entity.NPC_OldMan;
-import object.OBJ_Boots;
-import object.OBJ_Chest;
 import object.OBJ_Coin_Gold;
 import object.OBJ_Coin_Silver;
-import object.OBJ_Door;
-import object.OBJ_Key;
+import object.OBJ_Key_Blue;
+import object.OBJ_Key_Gray;
+import object.OBJ_Key_Green;
+import object.OBJ_Key_Yellow;
+import object.OBJ_Large_Newspaper;
 import object.OBJ_Magnifier;
+import object.OBJ_NewsPaper;
 import tile_interactive.IT_DryTree;
 
 public class AssetSetter {
@@ -21,32 +23,37 @@ public class AssetSetter {
     public void setObject () {
         int i = 0;
 
-        gp.obj[i] = new OBJ_Key(gp);
+        gp.obj[i] = new OBJ_Key_Yellow(gp);
         gp.obj[i].worldX = gp.tileSize * 10;
         gp.obj[i].worldY = gp.tileSize * 10;
         i++;
 
-        gp.obj[i] = new OBJ_Boots(gp);
-        gp.obj[i].worldX = gp.tileSize * 10;
-        gp.obj[i].worldY = gp.tileSize * 11;
+        gp.obj[i] = new OBJ_NewsPaper(gp);
+        gp.obj[i].worldX = gp.tileSize * 15;
+        gp.obj[i].worldY = gp.tileSize * 15;
         i++;
 
-        gp.obj[i] = new OBJ_Chest(gp);
-        gp.obj[i].worldX = gp.tileSize * 10;
-        gp.obj[i].worldY = gp.tileSize * 12;
+        gp.obj[i] = new OBJ_Large_Newspaper(gp);
+        gp.obj[i].worldX = gp.tileSize * 15;
+        gp.obj[i].worldY = gp.tileSize * 19;
         i++;
 
-        gp.obj[i] = new OBJ_Door(gp);
-        gp.obj[i].worldX = gp.tileSize * 10;
-        gp.obj[i].worldY = gp.tileSize * 13;
+        gp.obj[i] = new OBJ_Key_Blue(gp);
+        gp.obj[i].worldX = gp.tileSize * 15;
+        gp.obj[i].worldY = gp.tileSize * 19;
         i++;
 
-        gp.obj[i] = new OBJ_Key(gp);
-        gp.obj[i].worldX = gp.tileSize * 10;
-        gp.obj[i].worldY = gp.tileSize * 14;
+        gp.obj[i] = new OBJ_Key_Gray(gp);
+        gp.obj[i].worldX = gp.tileSize * 20;
+        gp.obj[i].worldY = gp.tileSize * 19;
         i++;
 
-        gp.obj[i] = new OBJ_Key(gp);
+        gp.obj[i] = new OBJ_Key_Green(gp);
+        gp.obj[i].worldX = gp.tileSize * 22;
+        gp.obj[i].worldY = gp.tileSize * 19;
+        i++;
+
+        gp.obj[i] = new OBJ_Key_Yellow(gp);
         gp.obj[i].worldX = gp.tileSize * 10;
         gp.obj[i].worldY = gp.tileSize * 15;
         i++;
