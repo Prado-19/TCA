@@ -92,7 +92,6 @@ public class EventHandler {
 
     public void teleport(int map, int col, int row) {
         gp.currentMap = map;
-        gp.tileM.selectMapDimensions(map);
         gp.player.worldX = gp.tileSize * col;
         gp.player.worldY = gp.tileSize * row;
         previousEventX = gp.player.worldX;

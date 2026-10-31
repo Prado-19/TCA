@@ -23,7 +23,6 @@ public class TileManager {
         getTileImage();
         loadMap("/res/maps/world-map.txt", 0);
         loadMap("/res/maps/world-1.txt", 1);
-        selectMapDimensions(0);
     }
 
     public void getTileImage() {
@@ -125,25 +124,6 @@ public class TileManager {
             }
             br.close();
         } catch (Exception e) {
-        }
-    }
-
-    public void selectMapDimensions(int mapID) {
-    switch (mapID) {
-        case 0:
-            gp.maxWorldCol = 64;
-            gp.maxWorldRow = 64;
-            break;
-            
-        case 1:
-            gp.maxWorldCol = 5;
-            gp.maxWorldRow = 5;
-            break;
-            
-        default:
-            gp.maxWorldCol = 64;
-            gp.maxWorldRow = 64;
-            break;
         }
     }
 
