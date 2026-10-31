@@ -17,7 +17,7 @@ public class TileManager {
 
     public TileManager(GamePanel gp) {
         this.gp = gp;
-        tile = new Tile[250];
+        tile = new Tile[100];
         mapTileNum = new int[gp.maxMap][gp.maxWorldCol][gp.maxWorldRow];
 
         getTileImage();
@@ -83,7 +83,20 @@ public class TileManager {
             setup(54, "water-10", true);
             setup(55, "trunk", true);
             setup(56, "hut", false);
-
+            setup(57, "b", false);
+            setup(58, "a", false);
+            setup(59, "a1", false);
+            setup(60, "a2", false);
+            setup(61, "a3", false);
+            setup(62, "a4", false);
+            setup(63, "a5", false);
+            setup(64, "a6", false);
+            setup(65, "a7", false);
+            setup(66, "a8", false);
+            setup(67, "a9", false);
+            setup(68, "c1", false);
+            setup(69, "c2", false);
+            setup(70, "c3", false);
     }
 
     public void setup(int index, String imageName, boolean collision) {
