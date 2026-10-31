@@ -29,9 +29,11 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int screenWidth = tileSize * maxScreenCol; // largura máxima da tela 1280 pixels
     public final int screenHeight = tileSize * maxScreenRow; // altura máxima da tela 960 pixels
 
-    // WORLD SETTINGS
-    public final int maxWorldCol = 64;
-    public final int maxWorldRow = 64;
+    // CONFIGURAÇÕES WORLD
+    public final int maxWorldCol = 64; // quantidade de blocos na coluna
+    public final int maxWorldRow = 64; // quantidade de blocos na linha
+    public final int maxMap = 10;
+    public int currentMap = 0;
 
     // FOR FULL SCREEN
     int screenWidth2 =  screenWidth;
@@ -57,9 +59,9 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
 
     // ENTITY AND OBJECT
     public Player player = new Player(this, keyH);
-    public Entity obj[] = new Entity[10];
-    public Entity npc[] = new Entity[10];
-    public InteractiveTile iTile[] = new InteractiveTile[10];
+    public Entity obj[][] = new Entity[maxMap][10];
+    public Entity npc[][] = new Entity[maxMap][10];
+    public InteractiveTile iTile[][] = new InteractiveTile[maxMap][10];
     ArrayList<Entity> entityList = new ArrayList<>();
 
     // GAME STATE
@@ -139,14 +141,14 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             player.update();
 
             // NPC
-            for (int i = 0; i < npc.length; i++) {
-                if (npc[i] != null) {
-                    npc[i].update();
+            for (int i = 0; i < npc[1].length; i++) {
+                if (npc[currentMap][i] != null) {
+                    npc[currentMap][i].update();
                 }
             }
-            for (int i = 0; i < iTile.length; i++) {
-                if (iTile[i] != null) {
-                    iTile[i].update();
+            for (int i = 0; i < iTile[1].length; i++) {
+                if (iTile[currentMap][i] != null) {
+                    iTile[currentMap][i].update();
                 }
             }
         }
@@ -174,24 +176,24 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             tileM.draw(g2);
 
             // INTERACTIVE TILE
-            for (int i = 0; i < iTile.length; i++) {
-                if (iTile[i] != null) {
-                    iTile[i].draw(g2);
+            for (int i = 0; i < iTile[1].length; i++) {
+                if (iTile[currentMap][i] != null) {
+                    iTile[currentMap][i].draw(g2);
                 }
             }
 
             // ADD ENTITIES TO THE LIST
             entityList.add(player);
 
-            for (int i = 0; i < npc.length; i++) {
-                if (npc[i] != null) {
-                    entityList.add(npc[i]);
+            for (int i = 0; i < npc[1].length; i++) {
+                if (npc[currentMap][i] != null) {
+                    entityList.add(npc[currentMap][i]);
                 }
             }
 
-            for (int i = 0; i < obj.length; i++) {
-                if (obj[i] != null) {
-                    entityList.add(obj[i]);
+            for (int i = 0; i < obj[1].length; i++) {
+                if (obj[currentMap][i] != null) {
+                    entityList.add(obj[currentMap][i]);
                 }
             }
 
@@ -261,24 +263,24 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             tileM.draw(g2);
 
             // INTERACTIVE TILE
-            for (int i = 0; i < iTile.length; i++) {
-                if (iTile[i] != null) {
-                    iTile[i].draw(g2);
+            for (int i = 0; i < iTile[1].length; i++) {
+                if (iTile[currentMap][i] != null) {
+                    iTile[currentMap][i].draw(g2);
                 }
             }
 
             // ADD ENTITIES TO THE LIST
             entityList.add(player);
 
-            for (int i = 0; i < npc.length; i++) {
-                if (npc[i] != null) {
-                    entityList.add(npc[i]);
+            for (int i = 0; i < npc[1].length; i++) {
+                if (npc[currentMap][i] != null) {
+                    entityList.add(npc[currentMap][i]);
                 }
             }
 
-            for (int i = 0; i < obj.length; i++) {
-                if (obj[i] != null) {
-                    entityList.add(obj[i]);
+            for (int i = 0; i < obj[1].length; i++) {
+                if (obj[currentMap][i] != null) {
+                    entityList.add(obj[currentMap][i]);
                 }
             }
 

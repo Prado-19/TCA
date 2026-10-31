@@ -206,7 +206,15 @@ public class KeyHandler implements KeyListener {
         }
         // CARREGAR MAPA
         if (code == KeyEvent.VK_R) {
-            gp.tileM.loadMap("/res/maps/map-mundi.txt");
+            switch (gp.currentMap) {
+                case 0:
+                    gp.tileM.loadMap("/res/maps/world-mundi.txt", 0);
+                    break;
+                case 1:
+                    gp.tileM.loadMap("/res/maps/world-1.txt", 0);
+                    break;
+            }
+            
         }
     }
 

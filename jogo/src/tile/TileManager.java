@@ -13,17 +13,18 @@ public class TileManager {
 
     GamePanel gp;
     public Tile[] tile;
-    public int mapTileNum[][];
+    public int mapTileNum[][][];
 
     public TileManager(GamePanel gp) {
-
         this.gp = gp;
         tile = new Tile[250];
-        mapTileNum = new int[gp.maxWorldCol][gp.maxWorldRow];
+        mapTileNum = new int[gp.maxMap][gp.maxWorldCol][gp.maxWorldRow];
 
         getTileImage();
-        loadMap("/res/maps/map-mundi.txt");
+        loadMap("/res/maps/world-map.txt", 0);
+        loadMap("/res/maps/world-1.txt", 1);
     }
+
     public void getTileImage() {
             setup(0, "grass", false);
             setup(1, "grass-flower-white", false);
@@ -81,6 +82,7 @@ public class TileManager {
             setup(53, "water-9", true);
             setup(54, "water-10", true);
             setup(55, "trunk", true);
+            setup(56, "hut", false);
 
     }
 
@@ -97,48 +99,41 @@ public class TileManager {
         }
     }
 
-    public void loadMap(String filePath) {
-
+    public void loadMap(String filePath, int map) {
         try {
-            InputStream is = getClass().getResourceAsStream(filePath);
-            BufferedReader br = new BufferedReader(new InputStreamReader(is));
+            InputStream is = getClass().getResourceAsStream(filePath); // procura e torna legível um arquivo dentro do projeto
+            BufferedReader br = new BufferedReader(new InputStreamReader(is)); // le o arquivo anterior
 
             int col = 0;
             int row = 0;
 
             while (col < gp.maxWorldCol && row < gp.maxWorldRow) {
-                
                 String line = br.readLine();
 
-                if (line != null) {
+                while (col < gp.maxWorldCol) {
                     String numbers[] = line.split(" ");
+                    int num = Integer.parseInt(numbers[col]);
+                    mapTileNum[map][col][row] = num;
+                    col++;
+                }
 
-                    while (col < gp.maxWorldCol) {
-
-                        int num = Integer.parseInt(numbers[col]);
-
-                        mapTileNum[col][row] = num;
-                        col++;
-                    }
-                    if (col == gp.maxWorldCol) {
-                        col = 0;
-                        row++;
-                    }
+                if (col == gp.maxWorldCol) {
+                    col = 0;
+                    row++;
                 }
             }
             br.close();
         } catch (Exception e) {
-            e.printStackTrace();
         }
     }
-    public void draw(Graphics2D g2) {
 
+    public void draw(Graphics2D g2) {
         int worldCol = 0;
         int worldRow = 0;
 
         while (worldCol < gp.maxWorldCol && worldRow < gp.maxWorldRow) {
 
-            int tileNum = mapTileNum[worldCol][worldRow];
+            int tileNum = mapTileNum[gp.currentMap][worldCol][worldRow];
 
             int worldX = worldCol * gp.tileSize;
             int worldY = worldRow * gp.tileSize;

@@ -193,23 +193,23 @@ public class Player extends Entity {
     }
 
     public void damageInteractiveTile(int i) {
-        if (i != 999 && gp.iTile[i].destructible == true && gp.keyH.ePressed) {
-            gp.iTile[i] = gp.iTile[i].getDestroyedForm();
+        if (i != 999 && gp.iTile[gp.currentMap][i].destructible == true && gp.keyH.ePressed) {
+            gp.iTile[gp.currentMap][i] = gp.iTile[gp.currentMap][i].getDestroyedForm();
         }
     }
 
     public void pickUpObject(int i) {
         if (i != 999) {
-            if (gp.obj[i].type == type_pickUpOnly) {
-                gp.obj[i].use(this);
-                gp.obj[i] = null;
-            } else if (gp.obj[i].type == type_excisable) {
+            if (gp.obj[gp.currentMap][i].type == type_pickUpOnly) {
+                gp.obj[gp.currentMap][i].use(this);
+                gp.obj[gp.currentMap][i] = null;
+            } else if (gp.obj[gp.currentMap][i].type == type_excisable) {
                 String text;
 
                 if (inventory.size() != maxInventorySize) {      
-                    inventory.add(gp.obj[i]);
-                    text = "Got a " + gp.obj[i].name + "!";
-                    gp.obj[i] = null;
+                    inventory.add(gp.obj[gp.currentMap][i]);
+                    text = "Got a " + gp.obj[gp.currentMap][i].name + "!";
+                    gp.obj[gp.currentMap][i] = null;
                 } else {
                     text = "You cannot carry any more!";
                 }
@@ -222,7 +222,7 @@ public class Player extends Entity {
         if (i != 999) {
             if (gp.keyH.spacePressed == true) {
                 gp.gameState = gp.dialogueState;
-                gp.npc[i].speak();
+                gp.npc[gp.currentMap][i].speak();
                 gp.ui.addMessage("NPC");
                 // gp.ui.addMessage("Exp + " + gp.npc[i].exp);
                 // exp += gp.npc[i].exp;

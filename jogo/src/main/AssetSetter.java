@@ -21,86 +21,89 @@ public class AssetSetter {
     }
 
     public void setObject () {
+        int mapNum = 0;
         int i = 0;
 
-        gp.obj[i] = new OBJ_Key_Yellow(gp);
-        gp.obj[i].worldX = gp.tileSize * 10;
-        gp.obj[i].worldY = gp.tileSize * 10;
+        gp.obj[mapNum][i] = new OBJ_Key_Yellow(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 10;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 10;
         i++;
 
-        gp.obj[i] = new OBJ_NewsPaper(gp);
-        gp.obj[i].worldX = gp.tileSize * 15;
-        gp.obj[i].worldY = gp.tileSize * 15;
+        gp.obj[mapNum][i] = new OBJ_NewsPaper(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 15;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 15;
         i++;
 
-        gp.obj[i] = new OBJ_Large_Newspaper(gp);
-        gp.obj[i].worldX = gp.tileSize * 15;
-        gp.obj[i].worldY = gp.tileSize * 19;
+        gp.obj[mapNum][i] = new OBJ_Large_Newspaper(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 15;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 19;
         i++;
 
-        gp.obj[i] = new OBJ_Key_Blue(gp);
-        gp.obj[i].worldX = gp.tileSize * 15;
-        gp.obj[i].worldY = gp.tileSize * 19;
+        gp.obj[mapNum][i] = new OBJ_Key_Blue(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 15;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 19;
         i++;
 
-        gp.obj[i] = new OBJ_Key_Gray(gp);
-        gp.obj[i].worldX = gp.tileSize * 20;
-        gp.obj[i].worldY = gp.tileSize * 19;
+        gp.obj[mapNum][i] = new OBJ_Key_Gray(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 20;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 19;
         i++;
 
-        gp.obj[i] = new OBJ_Key_Green(gp);
-        gp.obj[i].worldX = gp.tileSize * 22;
-        gp.obj[i].worldY = gp.tileSize * 19;
+        gp.obj[mapNum][i] = new OBJ_Key_Green(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 22;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 19;
         i++;
 
-        gp.obj[i] = new OBJ_Key_Yellow(gp);
-        gp.obj[i].worldX = gp.tileSize * 10;
-        gp.obj[i].worldY = gp.tileSize * 15;
+        gp.obj[mapNum][i] = new OBJ_Key_Yellow(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 10;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 15;
         i++;
 
-        gp.obj[i] = new OBJ_Coin_Silver(gp);
-        gp.obj[i].worldX = gp.tileSize * 15;
-        gp.obj[i].worldY = gp.tileSize * 12;
+        gp.obj[mapNum][i] = new OBJ_Coin_Silver(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 15;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 12;
         i++;
 
-        gp.obj[i] = new OBJ_Coin_Gold(gp);
-        gp.obj[i].worldX = gp.tileSize * 13;
-        gp.obj[i].worldY = gp.tileSize * 11;
+        gp.obj[mapNum][i] = new OBJ_Coin_Gold(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 13;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 11;
         i++;
 
-        gp.obj[i] = new OBJ_Magnifier(gp);
-        gp.obj[i].worldX = gp.tileSize * 20;
-        gp.obj[i].worldY = gp.tileSize * 16;
+        gp.obj[mapNum][i] = new OBJ_Magnifier(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 20;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 16;
         i++;
     }
 
     public void setNPC() {
+        int mapNum = 0;
         int i = 0;
 
-        gp.npc[i] = new NPC_OldMan(gp);
-        gp.npc[i].worldX = gp.tileSize * 15;
-        gp.npc[i].worldY = gp.tileSize * 12;
+        gp.npc[mapNum][i] = new NPC_OldMan(gp);
+        gp.npc[mapNum][i].worldX = gp.tileSize * 15;
+        gp.npc[mapNum][i].worldY = gp.tileSize * 12;
         i++;
 
-        gp.npc[i] = new NPC_OldMan(gp);
-        gp.npc[i].worldX = gp.tileSize * 9;
-        gp.npc[i].worldY = gp.tileSize * 9;
+        gp.npc[mapNum][i] = new NPC_OldMan(gp);
+        gp.npc[mapNum][i].worldX = gp.tileSize * 9;
+        gp.npc[mapNum][i].worldY = gp.tileSize * 9;
         i++;
     }
 
     public void setInteractiveTile() {
+        int mapNum = 0;
         int i = 0;
 
-        gp.iTile[i] = new IT_DryTree(gp, 4, 4);
+        gp.iTile[mapNum][i] = new IT_DryTree(gp, 4, 4);
         i++;
 
-        gp.iTile[i] = new IT_DryTree(gp, 5, 4);
+        gp.iTile[mapNum][i] = new IT_DryTree(gp, 5, 4);
         i++;
 
-        gp.iTile[i] = new IT_DryTree(gp, 6, 4);
+        gp.iTile[mapNum][i] = new IT_DryTree(gp, 6, 4);
         i++;
 
-        gp.iTile[i] = new IT_DryTree(gp, 7, 4);
+        gp.iTile[mapNum][i] = new IT_DryTree(gp, 7, 4);
         i++;
     }
 }
