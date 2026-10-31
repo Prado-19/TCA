@@ -211,7 +211,7 @@ public class KeyHandler implements KeyListener {
                     gp.tileM.loadMap("/res/maps/world-mundi.txt", 0);
                     break;
                 case 1:
-                    gp.tileM.loadMap("/res/maps/world-1.txt", 0);
+                    gp.tileM.loadMap("/res/maps/world-1.txt", 1);
                     break;
             }
             

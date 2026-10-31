@@ -30,8 +30,8 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int screenHeight = tileSize * maxScreenRow; // altura máxima da tela 960 pixels
 
     // CONFIGURAÇÕES WORLD
-    public final int maxWorldCol = 64; // quantidade de blocos na coluna
-    public final int maxWorldRow = 64; // quantidade de blocos na linha
+    public int maxWorldCol = 64; // quantidade de blocos na coluna
+    public int maxWorldRow = 64; // quantidade de blocos na linha
     public final int maxMap = 10;
     public int currentMap = 0;
 
