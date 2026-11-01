@@ -38,8 +38,8 @@ public class Player extends Entity {
     }
 
     public void setDefaultValues() {
-        worldX = gp.tileSize * 18; // posição inicial X do player
-        worldY = gp.tileSize * 10; // posição inicial Y do player
+        worldX = gp.tileSize * 5; // posição inicial X do player
+        worldY = gp.tileSize * 4; // posição inicial Y do player
         speed = 4; // velocidade do player
         direction = "down"; // direção inicial do player
         level = 1;

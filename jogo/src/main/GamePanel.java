@@ -33,7 +33,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int maxWorldCol = 64; // quantidade de blocos na coluna
     public final int maxWorldRow = 64; // quantidade de blocos na linha
     public final int maxMap = 10;
-    public int currentMap = 0;
+    public int currentMap = 1;
 
     // FOR FULL SCREEN
     int screenWidth2 =  screenWidth;

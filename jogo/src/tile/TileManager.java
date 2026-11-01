@@ -83,9 +83,9 @@ public class TileManager {
             setup(54, "water-10", true);
             setup(55, "trunk", true);
             setup(56, "hut", false);
-            setup(57, "b", false);
-            setup(58, "a", false);
-            setup(59, "a1", false);
+            setup(57, "floor-wood-1", false);
+            setup(58, "floor-wood-2", false);
+            setup(59, "floor-kitchen", false);
             setup(60, "a2", false);
             setup(61, "a3", false);
             setup(62, "a4", false);
@@ -97,6 +97,31 @@ public class TileManager {
             setup(68, "c1", false);
             setup(69, "c2", false);
             setup(70, "c3", false);
+            setup(71, "a1", false);
+            setup(72, "background", false);
+            setup(73, "c4", false);
+            setup(74, "c5", false);
+            setup(75, "c6", false);
+            setup(76, "c7", false);
+            setup(77, "c8", false);
+            setup(78, "c9", false);
+            setup(79, "d1", false);
+            setup(80, "d2", false);
+            setup(81, "d3", false);
+            setup(82, "e1", false);
+            setup(83, "e2", false);
+            setup(84, "e3", false);
+            setup(85, "e4", false);
+            setup(86, "e5", false);
+            setup(87, "e6", false);
+            setup(88, "e7", false);
+            setup(89, "e8", false);
+            setup(90, "e9", false);
+            setup(91, "e10", false);
+            setup(92, "e11", false);
+            setup(93, "e12", false);
+            setup(94, "e13", false);
+            setup(95, "e14", false);
     }
 
     public void setup(int index, String imageName, boolean collision) {
