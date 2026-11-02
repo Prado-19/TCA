@@ -33,7 +33,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int maxWorldCol = 64; // quantidade de blocos na coluna
     public final int maxWorldRow = 64; // quantidade de blocos na linha
     public final int maxMap = 10;
-    public int currentMap = 1;
+    public int currentMap = 0;
 
     // FOR FULL SCREEN
     int screenWidth2 =  screenWidth;
@@ -72,6 +72,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int dialogueState = 3;
     public final int characterInventoryState = 4;
     public final int optionsState = 5;
+    public final int transitionState = 6;
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight)); // tamanho sugerido da janela

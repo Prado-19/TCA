@@ -11,9 +11,9 @@ import main.KeyHandler;
 public class Player extends Entity {
 
     KeyHandler keyH;
+    int standCounter = 0;
     public final int screenX;
     public final int screenY;
-    int standCounter = 0;
     public ArrayList<Entity> inventory = new ArrayList<>();
     public final int maxInventorySize = 25;
 
@@ -21,9 +21,11 @@ public class Player extends Entity {
         super(gp);
         this.keyH = keyH;
 
+        // CAMPO DE VISÃO
         screenX = gp.screenWidth / 2 - (gp.tileSize / 2);
         screenY = gp.screenHeight / 2 - (gp.tileSize / 2);
 
+        // ÁREA DE COLISÃO
         solidArea = new Rectangle();
         solidArea.x = 6;
         solidArea.y = 20;
@@ -39,11 +41,11 @@ public class Player extends Entity {
 
     public void setDefaultValues() {
         worldX = gp.tileSize * 5; // posição inicial X do player
-        worldY = gp.tileSize * 4; // posição inicial Y do player
+        worldY = gp.tileSize * 5; // posição inicial Y do player
         speed = 4; // velocidade do player
         direction = "down"; // direção inicial do player
-        level = 1;
-        nextLevelExp = 5;
+        level = 1; // nível base do player
+        nextLevelExp = 5; // quantidade de exp para o nível 2
         attack = getAttack();
         defense = getDefense();
         numGoldCoin = 0;
@@ -59,81 +61,6 @@ public class Player extends Entity {
         left2 = setup("/player/boy_left_2");
         right1 = setup("/player/boy_right_1");
         right2 = setup("/player/boy_right_2");
-    }
-
-    public void update() {
-        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true || keyH.spacePressed == true) {
-            if (keyH.upPressed == true) {
-                direction = "up";
-            }
-            else if (keyH.downPressed == true) {
-                direction = "down";
-            }
-            else if (keyH.leftPressed == true) {
-                direction = "left";
-            }
-            else if (keyH.rightPressed == true) {
-                direction = "right";
-            }
-
-            // CHECK TILE COLLISION
-            collisionOn = false;
-            gp.cChecker.checkTile(this);
-
-            // CHECK OBJECT COLLISION
-            int objIndex = gp.cChecker.checkObject(this, true);
-            pickUpObject(objIndex);
-
-            // CHECK NPC COLLISION
-            int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
-            interactNPC(npcIndex);
-
-            // CHECK INTERACTIVE TILE COLLISION
-            int iTileIndex = gp.cChecker.checkEntity(this, gp.iTile);
-            damageInteractiveTile(iTileIndex);
-
-            // CHECK EVENT
-            gp.eHandler.checkEvent();
-
-            // IF COLLISION IS FLASE, PLAYER CAN MOVE
-            if (collisionOn == false && keyH.spacePressed == false) {
-                
-                switch (direction) {
-                    case "up":
-                        worldY -= speed;
-                        break;
-                    case "down":
-                        worldY += speed;
-                        break;
-                    case "left":
-                        worldX -= speed;
-                        break;
-                    case "right":
-                        worldX += speed;
-                        break;
-                }
-            }
-
-            gp.keyH.spacePressed = false;
-
-            // TROCADOR SPRITE
-            spriteCounter++;
-            if (spriteCounter > 12) {
-                if (spriteNum == 1) {
-                    spriteNum = 2;
-                } else if (spriteNum == 2) {
-                    spriteNum = 1;
-                }
-                spriteCounter = 0;
-            }
-        } else {
-            standCounter++;
-
-            if (standCounter == 20) {
-                spriteNum = 1;
-                standCounter = 0;
-            }
-        }
     }
 
     public void draw(Graphics2D g2) {
@@ -175,10 +102,86 @@ public class Player extends Entity {
         }
         g2.drawImage(image, screenX, screenY, null);
 
-        // COLLISION AREA
+        // ÁREA DE COLISÃO VISÍVEL
         g2.setColor(Color.RED);
         g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
     }
+
+    public void update() {
+        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true || keyH.spacePressed == true) {
+            if (keyH.upPressed == true) {
+                direction = "up";
+            }
+            else if (keyH.downPressed == true) {
+                direction = "down";
+            }
+            else if (keyH.leftPressed == true) {
+                direction = "left";
+            }
+            else if (keyH.rightPressed == true) {
+                direction = "right";
+            }
+
+            collisionOn = false;
+
+            // CHECAR COLISÃO COM O BLOCO
+            gp.cChecker.checkTile(this);
+
+            // CHECK OBJECT COLLISION
+            int objIndex = gp.cChecker.checkObject(this, true);
+            pickUpObject(objIndex);
+
+            // CHECK NPC COLLISION
+            int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
+            interactNPC(npcIndex);
+
+            // CHECK INTERACTIVE TILE COLLISION
+            int iTileIndex = gp.cChecker.checkEntity(this, gp.iTile);
+            damageInteractiveTile(iTileIndex);
+
+            // CHECK EVENT
+            gp.eHandler.checkEvent();
+
+            // SE A COLISÃO FOR FALSA, O JOGADOR PODE SE MOVER
+            if (collisionOn == false && keyH.spacePressed == false) {
+                switch (direction) {
+                    case "up":
+                        worldY -= speed;
+                        break;
+                    case "down":
+                        worldY += speed;
+                        break;
+                    case "left":
+                        worldX -= speed;
+                        break;
+                    case "right":
+                        worldX += speed;
+                        break;
+                }
+            }
+
+            gp.keyH.spacePressed = false;
+
+            // TROCADOR DE SPRITES
+            spriteCounter++;
+            if (spriteCounter > 12) {
+                if (spriteNum == 1) {
+                    spriteNum = 2;
+                } else if (spriteNum == 2) {
+                    spriteNum = 1;
+                }
+                spriteCounter = 0;
+            }
+        } else {
+            standCounter++;
+
+            if (standCounter == 20) {
+                spriteNum = 1;
+                standCounter = 0;
+            }
+        }
+    }
+
 
     public void setItems() {
     }
