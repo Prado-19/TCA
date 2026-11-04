@@ -22,7 +22,6 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     // CONFIGURAÇÕES TELA
     final int originalTileSize = 32; // tamanho original dos blocos do jogo 32x32
     final int scale = 2; // escala do jogo 2
-
     public final int tileSize = originalTileSize * scale; // tamanho final do bloco do jogo 64x64
     public final int maxScreenCol = 20; // colunas máximas da tela 20
     public final int maxScreenRow = 15; // linhas máximas da tela 15
@@ -32,8 +31,8 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     // CONFIGURAÇÕES WORLD
     public final int maxWorldCol = 64; // quantidade de blocos na coluna
     public final int maxWorldRow = 64; // quantidade de blocos na linha
-    public final int maxMap = 10;
-    public int currentMap = 0;
+    public final int maxMap = 10; // quantidade de mapas 
+    public int currentMap = 0; // mapa atual
 
     // FOR FULL SCREEN
     int screenWidth2 =  screenWidth;
@@ -83,11 +82,10 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     }
 
     public void setupGame() {
-
-        aSetter.setObject();
-        aSetter.setNPC();
-        aSetter.setInteractiveTile();
-        gameState = titleState;
+        aSetter.setObject(); // chama o método para declarar e definir a posição dos objetos do jogo
+        aSetter.setNPC(); // chama o método para declarar e definir a posição inicial dos NPCs do jogo
+        aSetter.setInteractiveTile(); // chama o método para declarar e definir a posição dos blocos com interação do jogo
+        gameState = titleState; // define o estado inicial do jogo
 
         tempScreen = new BufferedImage(screenWidth, screenHeight, BufferedImage.TYPE_INT_ARGB);
         g2 = (Graphics2D)tempScreen.getGraphics();
@@ -339,19 +337,16 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     }
 
     public void playMusic(int i) {
-
         music.setFile(i);
         music.play();
         music.loop();
     }
 
     public void stopMusic() {
-
         music.stop();
     }
 
     public void playSE(int i) {
-
         se.setFile(i);
         se.play();
     }

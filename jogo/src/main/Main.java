@@ -23,7 +23,7 @@ public class Main {
         window.setLocationRelativeTo(null); // centraliza a janela
         window.setVisible(true); // define a janela com visível
 
-        gamePanel.setupGame();
+        gamePanel.setupGame(); // chama o método para deifinir algumas coisas no jogo
         gamePanel.starGameThread(); // inicia a Thread do jogo
     }
 }
