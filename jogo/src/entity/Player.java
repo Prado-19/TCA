@@ -6,6 +6,8 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import main.GamePanel;
 import main.KeyHandler;
+import object.OBJ_Key_Blue;
+import object.OBJ_Key_Yellow;
 
 public class Player extends Entity {
 
@@ -46,8 +48,7 @@ public class Player extends Entity {
         nextLevelExp = 5; // quantidade de exp para o nível 2
         attack = getAttack();
         defense = getDefense();
-        numGoldCoin = 0;
-        numSilverCoin = 0;
+        coin = 30;
         gp.currentMap = 1;
     }
 
@@ -182,6 +183,8 @@ public class Player extends Entity {
     }
 
     public void setItems() {
+        inventory.add(new OBJ_Key_Blue(gp));
+        inventory.add(new OBJ_Key_Yellow(gp));
     }
  
     public int getAttack() {

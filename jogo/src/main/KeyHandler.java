@@ -9,7 +9,7 @@ public class KeyHandler implements KeyListener {
     GamePanel gp;
 
     // TECLAS PRESSIONADAS
-    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed, enterPressed;
 
     // INVENTÁRIO
     int selectedSlotIndex = -1;
@@ -163,14 +163,14 @@ public class KeyHandler implements KeyListener {
             }
         }
         currentSlotIndex = gp.ui.getItemIndexOnSlot(gp.ui.playerSlotCol, gp.ui.playerSlotRow);
-        if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
+        if (code == KeyEvent.VK_ENTER && currentSlotIndex < gp.player.inventory.size()) {
             gp.playSE(5);
             if (selectedSlotIndex == -1) {
                 selectedSlotIndex = currentSlotIndex;
             } else {
                 Collections.swap(gp.player.inventory, selectedSlotIndex, currentSlotIndex);
                 selectedSlotIndex = -1;
-                spacePressed = false;
+                enterPressed = false;
             }
         }
         // PAUSAR
@@ -188,9 +188,13 @@ public class KeyHandler implements KeyListener {
             gp.ui.playerSlotCol = 0;
             gp.ui.playerSlotRow = 0;
         }
-        // CONFIRMAR - INTERAÇÃO COM OS NPC
+        // INTERAÇÃO COM OS NPC
         if (code == KeyEvent.VK_SPACE) {
             spacePressed = true;
+        }
+        // CONFIRMAR
+        if (code == KeyEvent.VK_ENTER) {
+            enterPressed = true;
         }
         // INTERÇÃO COM OS BLOCOS
         if (code == KeyEvent.VK_E) {
@@ -264,6 +268,12 @@ public class KeyHandler implements KeyListener {
                 gp.ui.subState = 0;
             }
         }
+        if (gp.ui.subState == 2) {
+            playerInventory(code);
+            if (code == KeyEvent.VK_ESCAPE) {
+                gp.ui.subState = 0;
+            }
+        }
     }
 
     public void pauseState(int code) {
@@ -288,14 +298,14 @@ public class KeyHandler implements KeyListener {
         }
         playerInventory(code);
         currentSlotIndex = gp.ui.getItemIndexOnSlot(gp.ui.playerSlotCol, gp.ui.playerSlotRow);
-        if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
+        if (code == KeyEvent.VK_ENTER && currentSlotIndex < gp.player.inventory.size()) {
             gp.playSE(5);
             if (selectedSlotIndex == -1) {
                 selectedSlotIndex = currentSlotIndex;
             } else {
                 Collections.swap(gp.player.inventory, selectedSlotIndex, currentSlotIndex);
                 selectedSlotIndex = -1;
-                spacePressed = false;
+                enterPressed = false;
             }
         }
     }

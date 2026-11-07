@@ -19,6 +19,6 @@ public class OBJ_Coin_Gold extends Entity{
 
     public void use(Entity entity) {
         gp.ui.addMessage("Gold Coin + " + value);
-        gp.player.numGoldCoin += value;
+        gp.player.coin += value;
     }
 }

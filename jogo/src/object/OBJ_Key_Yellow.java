@@ -11,5 +11,6 @@ public class OBJ_Key_Yellow extends Entity {
         type = type_excisable;
         name = "Key";
         down1 = setup("/objects/key_yellow");
+        price = 3;
     }
 }

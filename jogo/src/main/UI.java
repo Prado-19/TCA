@@ -152,6 +152,7 @@ public class UI {
         int width = gp.tileSize * 6;
         int height = gp.tileSize * 2;
         drawSubWindow(x, y, width, height);
+        g2.drawString("[ESC] Back", x + gp.tileSize / 2, y + gp.tileSize);
 
         // DESENHAR JANELA DE MOEDAS DO JOGADOR
         x = gp.tileSize * 10;
@@ -159,10 +160,88 @@ public class UI {
         width = gp.tileSize * 6;
         height = gp.tileSize * 2;
         drawSubWindow(x, y, width, height);
+        g2.drawString("You Coin: " + gp.player.coin, x + gp.tileSize / 2, y + gp.tileSize);
+
+        // DESENHAR JANELA DE PREÇO
+        int itemIndex = getItemIndexOnSlot(npcSlotCol, npcSlotRow);
+        if (itemIndex < npc.inventory.size()) {
+            x = (int) (gp.tileSize * 5.5);
+            y = (int) (gp.tileSize * 5.5);
+            width = (int) (gp.tileSize * 2.5);
+            height = gp.tileSize;
+            drawSubWindow(x, y, width, height);
+            g2.drawString("Price", x + 10, y + gp.tileSize / 2);
+            
+            int price = npc.inventory.get(itemIndex).price;
+            String text = "" + price;
+            x = getXforAlignToRightText(text, gp.tileSize * 8);
+            g2.drawString(text, x, y + gp.tileSize / 2);
+
+            // COMPRAR ITEM
+            if (gp.keyH.spacePressed == true) {
+                if (npc.inventory.get(itemIndex).price > gp.player.coin) {
+                    subState = 0;
+                    gp.gameState = gp.dialogueState;
+                    currentDialogue = "You need more coin to buy that!";
+                    drawDialogueScreen();
+                } else if (gp.player.inventory.size() == gp.player.maxInventorySize) {
+                    subState = 0;
+                    gp.gameState = gp.dialogueState;
+                    currentDialogue = "You cannot carry any more!";
+                } else {
+                    gp.player.coin -= npc.inventory.get(itemIndex).price;
+                    gp.player.inventory.add(npc.inventory.get(itemIndex));
+                }
+            }
+        }
     }
 
     public void tradeSell() {
+        // DESENHAR INVENTÁRIO DO PLAYER
+        drawInventory(gp.player, true);
 
+        int x;
+        int y;
+        int width;
+        int height;
+        
+        // DESENHAR JANELA DE DICAS
+        x = gp.tileSize * 4;
+        y = gp.tileSize * 12;
+        width = gp.tileSize * 6;
+        height = gp.tileSize * 2;
+        drawSubWindow(x, y, width, height);
+        g2.drawString("[ESC] Back", x + gp.tileSize / 2, y + gp.tileSize);
+
+        // DESENHAR JANELA DE MOEDAS DO JOGADOR
+        x = gp.tileSize * 10;
+        y = gp.tileSize * 12;
+        width = gp.tileSize * 6;
+        height = gp.tileSize * 2;
+        drawSubWindow(x, y, width, height);
+        g2.drawString("You Coin: " + gp.player.coin, x + gp.tileSize / 2, y + gp.tileSize);
+
+        // DESENHAR JANELA DE PREÇO
+        int itemIndex = getItemIndexOnSlot(playerSlotCol, playerSlotRow);
+        if (itemIndex < gp.player.inventory.size()) {
+            x = (int) (gp.tileSize * 15.5);
+            y = (int) (gp.tileSize * 5.5);
+            width = (int) (gp.tileSize * 2.5);
+            height = gp.tileSize;
+            drawSubWindow(x, y, width, height);
+            g2.drawString("Price", x + 10, y + gp.tileSize / 2);
+            
+            int price = gp.player.inventory.get(itemIndex).price;
+            String text = "" + price;
+            x = getXforAlignToRightText(text, gp.tileSize * 18);
+            g2.drawString(text, x, y + gp.tileSize / 2);
+
+            // VENDER ITEM
+            if (gp.keyH.spacePressed == true) {
+                gp.player.inventory.remove(itemIndex);
+                gp.player.coin += price;
+            }
+        }
     }
 
     public void drawTransition() {
@@ -751,18 +830,14 @@ public class UI {
         g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
         textY += lineHeight;
 
-        g2.drawString("Gold Coin", textX, textY);
+        g2.drawString("Coin", textX, textY);
         g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
-        textY += lineHeight;
-
-        g2.drawString("Silver Coin", textX, textY);
-        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
-        textY = frameY + gp.tileSize * 2;
-        textY = frameY + gp.tileSize * 2;
 
         // VALUES
         int tailX = (frameX + frameWidth) - gp.tileSize / 2;
         String value;
+
+        textY = frameY + gp.tileSize + lineHeight * 2;
 
         value = String.valueOf(gp.player.level);
         textX = getXforAlignToRightText(value, tailX);
@@ -784,12 +859,7 @@ public class UI {
         g2.drawString(value, textX, textY);
         textY += lineHeight;
 
-        value = String.valueOf(gp.player.numGoldCoin);
-        textX = getXforAlignToRightText(value, tailX);
-        g2.drawString(value, textX, textY);
-        textY += lineHeight;
-
-        value = String.valueOf(gp.player.numSilverCoin);
+        value = String.valueOf(gp.player.coin);
         textX = getXforAlignToRightText(value, tailX);
         g2.drawString(value, textX, textY);
     }

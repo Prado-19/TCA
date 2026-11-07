@@ -37,8 +37,7 @@ public class Entity {
     public int level;
     public int attack;
     public int defense;
-    public int numGoldCoin;
-    public int numSilverCoin;
+    public int coin;
     public int nextLevelExp;
     public int exp;
 
@@ -47,6 +46,7 @@ public class Entity {
     public int value;
     public ArrayList<Entity> inventory = new ArrayList<>();
     public final int maxInventorySize = 25;
+    public int price;
 
     //TYPE
     public int type;
