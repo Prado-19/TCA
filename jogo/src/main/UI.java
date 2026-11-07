@@ -1,5 +1,6 @@
 package main;
 
+import entity.Entity;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
@@ -20,10 +21,13 @@ public class UI {
     public String currentDialogue = "";
     public int commandNum = 0;
     public BufferedImage screenTiTle;
-    public int slotCol = 0;
-    public int slotRow = 0;
+    public int playerSlotCol = 0;
+    public int playerSlotRow = 0;
+    public int npcSlotCol = 0;
+    public int npcSlotRow = 0;
     int subState = 0;
     int counter = 0;
+    public Entity npc;
 
 
     public UI(GamePanel gp) {
@@ -63,16 +67,102 @@ public class UI {
         // CHARACTER STATE
         if (gp.gameState == gp.characterInventoryState) {
             drawCharacterScreen();
-            drawInventory();
+            drawInventory(gp.player, true);
         }
         // OPTIONS STATE
         if (gp.gameState == gp.optionsState) {
             drawOptionsScreen();
         }
-        // OPTIONS STATE
+        // TRANSITION STATE
         if (gp.gameState == gp.transitionState) {
             drawTransition();
-        } 
+        }
+        // TRADE STATE
+        if (gp.gameState == gp.tradeState) {
+            drawTradeScreen();
+        }
+    }
+
+    public void drawTradeScreen() {
+        switch (subState) {
+            case 0:
+                tradeSelect();
+                break;
+            case 1:
+                tradeBuy();
+                break;
+            case 2:
+                tradeSell();
+                break;
+        }
+        gp.keyH.spacePressed = false;
+    }
+
+    public void tradeSelect() {
+        drawDialogueScreen();
+
+        // DESENHAR JANELA
+        int x = gp.tileSize * 15;
+        int y = gp.tileSize * 4;
+        int width = gp.tileSize * 3;
+        int height = (int) (gp.tileSize * 3.5);
+        drawSubWindow(x, y, width, height);
+
+        // DESENHAR TEXTOS
+        g2.setFont(C059_40);
+        x += gp.tileSize;
+        y += gp.tileSize;
+        g2.drawString("Buy", x, y);
+        if (commandNum == 0) {
+            g2.drawString("→", x - gp.tileSize / 2, y);
+            if (gp.keyH.spacePressed == true) {
+                subState = 1;
+            }
+        }
+        y += gp.tileSize;
+        g2.drawString("Sell", x, y);
+        if (commandNum == 1) {
+            g2.drawString("→", x - gp.tileSize / 2, y);
+            if (gp.keyH.spacePressed == true) {
+                subState = 2;
+            }
+        }
+        y += gp.tileSize;
+        g2.drawString("Leave", x, y);
+        if (commandNum == 2) {
+            g2.drawString("→", x - gp.tileSize / 2, y);
+            if (gp.keyH.spacePressed == true) {
+                commandNum = 0;
+                gp.gameState = gp.dialogueState;
+                currentDialogue = "Come again.";
+            }
+        }
+    }
+
+    public void tradeBuy() {
+        // DESENHAR INVENTÁRIO DO PLAYER
+        drawInventory(gp.player, false);
+
+        // DESENHAR INVENTÁRIO DO NPC
+        drawInventory(npc, true);
+
+        // DESENHAR JANELA DE DICAS
+        int x = gp.tileSize * 4;
+        int y = gp.tileSize * 12;
+        int width = gp.tileSize * 6;
+        int height = gp.tileSize * 2;
+        drawSubWindow(x, y, width, height);
+
+        // DESENHAR JANELA DE MOEDAS DO JOGADOR
+        x = gp.tileSize * 10;
+        y = gp.tileSize * 12;
+        width = gp.tileSize * 6;
+        height = gp.tileSize * 2;
+        drawSubWindow(x, y, width, height);
+    }
+
+    public void tradeSell() {
+
     }
 
     public void drawTransition() {
@@ -290,8 +380,8 @@ public class UI {
         }
 
         // CURSOR
-        int cursorX = slotXstart + (gp.tileSize * slotCol);
-        int cursorY = slotYStart + (gp.tileSize * slotRow);
+        int cursorX = slotXstart + (gp.tileSize * playerSlotCol);
+        int cursorY = slotYStart + (gp.tileSize * playerSlotRow);
         int cursorWidth = gp.tileSize;
         int cursorHeight = gp.tileSize;
 
@@ -376,12 +466,30 @@ public class UI {
         }
     }
 
-    public void drawInventory() {
-        // FRAME
-        int frameX = gp.tileSize * 10;
-        int frameY = gp.tileSize * 3;
-        int frameWidth = gp.tileSize * 6;
-        int frameHeight = gp.tileSize * 6;
+    public void drawInventory(Entity entity, boolean cursor) {
+        int frameX = 0;
+        int frameY = 0;
+        int frameWidth = 0;
+        int frameHeight = 0;
+        int slotCol = 0;
+        int slotRow = 0;
+
+        if (entity == gp.player) {
+            // FRAME
+            frameX = gp.tileSize * 10;
+            frameY = gp.tileSize * 3;
+            frameWidth = gp.tileSize * 6;
+            frameHeight = gp.tileSize * 6;
+            slotCol = playerSlotCol;
+            slotRow = playerSlotRow;
+        } else {
+            frameX = gp.tileSize * 4;
+            frameY = gp.tileSize * 3;
+            frameWidth = gp.tileSize * 6;
+            frameHeight = gp.tileSize * 6;
+            slotCol = npcSlotCol;
+            slotRow = npcSlotRow;
+        }
 
         // SLOT 
         final int slotXstart = frameX + 35;
@@ -395,12 +503,12 @@ public class UI {
         slotY = slotYStart;
 
         // DRAW PLAYER'S ITEMS
-        for (int i = 0; i < gp.player.inventory.size(); i++) {
+        for (int i = 0; i < entity.inventory.size(); i++) {
             if (i == gp.keyH.selectedSlotIndex) {
                 g2.setColor(new Color(240, 190, 90));
                 g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
             }
-            g2.drawImage(gp.player.inventory.get(i).down1, slotX + 3, slotY + 2, gp.tileSize - 10, gp.tileSize - 10, null);
+            g2.drawImage(entity.inventory.get(i).down1, slotX + 3, slotY + 2, gp.tileSize - 10, gp.tileSize - 10, null);
 
             slotX += gp.tileSize;
 
@@ -411,37 +519,40 @@ public class UI {
         }
 
         // CURSOR
-        int cursorX = slotXstart + (gp.tileSize * slotCol);
-        int cursorY = slotYStart + (gp.tileSize * slotRow);
-        int cursorWidth = gp.tileSize;
-        int cursorHeight = gp.tileSize;
+        if (cursor == true) {
+            int cursorX = slotXstart + (gp.tileSize * slotCol);
+            int cursorY = slotYStart + (gp.tileSize * slotRow);
+            int cursorWidth = gp.tileSize;
+            int cursorHeight = gp.tileSize;
 
-        // DRAW CURSOR
-        g2.setColor(Color.WHITE);
-        g2.setStroke(new BasicStroke(3));
-        g2.drawRoundRect(cursorX, cursorY, cursorWidth - 5, cursorHeight - 5, 20, 20);
+            // DRAW CURSOR
+            g2.setColor(Color.WHITE);
+            g2.setStroke(new BasicStroke(3));
+            g2.drawRoundRect(cursorX, cursorY, cursorWidth - 5, cursorHeight - 5, 20, 20);
 
-        // DESCRIPTION FRAME
-        int dFrameX = frameX;
-        int dFrameY = frameY + frameHeight + (gp.tileSize / 2);
-        int dFrameWidth = frameWidth;
-        int dFrameHeight = gp.tileSize;
-        
-        // DRAW DESCRIPTION TEXT
-        int textX = dFrameX + 20;
-        int textY = dFrameY + 40;
+            // DESCRIPTION FRAME
+            int dFrameX = frameX;
+            int dFrameY = frameY + frameHeight + (gp.tileSize / 2);
+            int dFrameWidth = frameWidth;
+            int dFrameHeight = gp.tileSize;
+            
+            // DRAW DESCRIPTION TEXT
+            int textX = dFrameX + 20;
+            int textY = dFrameY + 40;
 
-        g2.setFont(C059_20);
+            g2.setFont(C059_20);
 
-        int itemIndex = getItemIndexOnSlot();
+            int itemIndex = getItemIndexOnSlot(slotCol, slotRow);
 
-        if (itemIndex < gp.player.inventory.size()) {
-            drawSubWindowDescription(dFrameX, dFrameY, dFrameWidth, dFrameHeight);
-            for (String line : gp.player.inventory.get(itemIndex).description.split("\n")) {
-                g2.drawString(line, textX, textY + gp.tileSize / 2);
-                textY += 20;
+            if (itemIndex < entity.inventory.size()) {
+                drawSubWindowDescription(dFrameX, dFrameY, dFrameWidth, dFrameHeight);
+                for (String line : entity.inventory.get(itemIndex).description.split("\n")) {
+                    g2.drawString(line, textX, textY + gp.tileSize / 2);
+                    textY += 20;
+                }
             }
         }
+        
     }
 
     public void drawSubWindowDescription(int x, int y, int width, int height) {
@@ -479,7 +590,7 @@ public class UI {
         }
     }
 
-    public int getItemIndexOnSlot() {
+    public int getItemIndexOnSlot(int slotCol, int slotRow) {
         int itemIndex = slotCol + (slotRow * 5);
         return itemIndex;
     }
@@ -711,12 +822,6 @@ public class UI {
 
         // MAIN COLOR
         g2.setColor(Color.WHITE);
-
-        // IMAGE PLAYER
-        // x = gp.screenWidth / 2 - (gp.tileSize * 2) / 2;
-        // y += gp.tileSize * 2;
-        // g2.drawImage(gp.player.down1, x, y, gp.tileSize * 2, gp.tileSize * 2, null);
-
 
         // MENU
         g2.setFont(C059_40);

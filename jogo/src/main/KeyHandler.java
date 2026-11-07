@@ -55,6 +55,10 @@ public class KeyHandler implements KeyListener {
         else if (gp.gameState == gp.optionsState) {
             optionsState(code);
         }
+        // TRADE STATE
+        else if (gp.gameState == gp.tradeState) {
+            tradeState(code);
+        }
     }
 
     @Override
@@ -149,16 +153,16 @@ public class KeyHandler implements KeyListener {
         }
         // INVENTÁRIO PEQUENO
         if (code == KeyEvent.VK_LEFT) {
-            if (gp.ui.slotCol != 0) {
-                gp.ui.slotCol--;
+            if (gp.ui.playerSlotCol != 0) {
+                gp.ui.playerSlotCol--;
             }
         }
         if (code == KeyEvent.VK_RIGHT) {
-            if (gp.ui.slotCol != 4) {
-                gp.ui.slotCol++;
+            if (gp.ui.playerSlotCol != 4) {
+                gp.ui.playerSlotCol++;
             }
         }
-        currentSlotIndex = gp.ui.getItemIndexOnSlot();
+        currentSlotIndex = gp.ui.getItemIndexOnSlot(gp.ui.playerSlotCol, gp.ui.playerSlotRow);
         if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
             gp.playSE(5);
             if (selectedSlotIndex == -1) {
@@ -181,8 +185,8 @@ public class KeyHandler implements KeyListener {
             }
             gp.stopMusic();
             gp.gameState = gp.characterInventoryState;
-            gp.ui.slotCol = 0;
-            gp.ui.slotRow = 0;
+            gp.ui.playerSlotCol = 0;
+            gp.ui.playerSlotRow = 0;
         }
         // CONFIRMAR - INTERAÇÃO COM OS NPC
         if (code == KeyEvent.VK_SPACE) {
@@ -218,6 +222,50 @@ public class KeyHandler implements KeyListener {
         }
     }
 
+    public void tradeState(int code) {
+        if (code == KeyEvent.VK_SPACE) {
+            spacePressed = true;
+        }
+        
+        if (gp.ui.subState == 0) {
+            if (code == KeyEvent.VK_W) {
+                gp.ui.commandNum--;
+                if (gp.ui.commandNum < 0) {
+                    gp.ui.commandNum = 2;
+                }
+                gp.playSE(5);
+            }
+            if (code == KeyEvent.VK_S) {
+                gp.ui.commandNum++;
+                if (gp.ui.commandNum > 2) {
+                    gp.ui.commandNum = 0;
+                }
+                gp.playSE(5);
+            }
+                if (code == KeyEvent.VK_UP) {
+                gp.ui.commandNum--;
+                if (gp.ui.commandNum < 0) {
+                    gp.ui.commandNum = 2;
+                }
+                gp.playSE(5);
+            }
+            if (code == KeyEvent.VK_DOWN) {
+                gp.ui.commandNum++;
+                if (gp.ui.commandNum > 2) {
+                    gp.ui.commandNum = 0;
+                }
+                gp.playSE(5);
+            }
+        }
+
+        if (gp.ui.subState == 1) {
+            npcInventory(code);
+            if (code == KeyEvent.VK_ESCAPE) {
+                gp.ui.subState = 0;
+            }
+        }
+    }
+
     public void pauseState(int code) {
         if (code == KeyEvent.VK_P) {
             gp.playMusic(code);
@@ -235,50 +283,11 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_C) {
             gp.playMusic(code);
             gp.gameState = gp.playState;
-            gp.ui.slotCol = 0;
-            gp.ui.slotRow = 0;
+            gp.ui.playerSlotCol = 0;
+            gp.ui.playerSlotRow = 0;
         }
-        if (code == KeyEvent.VK_W) {
-            if (gp.ui.slotRow != 0) {
-                gp.ui.slotRow--;
-            }
-        }
-        if (code == KeyEvent.VK_S) {
-            if (gp.ui.slotRow != 4) {
-                gp.ui.slotRow++;
-            }
-        }
-        if (code == KeyEvent.VK_A) {
-            if (gp.ui.slotCol != 0) {
-                gp.ui.slotCol--;
-            }
-        }
-        if (code == KeyEvent.VK_D) {
-            if (gp.ui.slotCol != 4) {
-                gp.ui.slotCol++;
-            }
-        }
-        if (code == KeyEvent.VK_UP) {
-            if (gp.ui.slotRow != 0) {
-                gp.ui.slotRow--;
-            }
-        }
-        if (code == KeyEvent.VK_DOWN) {
-            if (gp.ui.slotRow != 4) {
-                gp.ui.slotRow++;
-            }
-        }
-        if (code == KeyEvent.VK_LEFT) {
-            if (gp.ui.slotCol != 0) {
-                gp.ui.slotCol--;
-            }
-        }
-        if (code == KeyEvent.VK_RIGHT) {
-            if (gp.ui.slotCol != 4) {
-                gp.ui.slotCol++;
-            }
-        }
-        currentSlotIndex = gp.ui.getItemIndexOnSlot();
+        playerInventory(code);
+        currentSlotIndex = gp.ui.getItemIndexOnSlot(gp.ui.playerSlotCol, gp.ui.playerSlotRow);
         if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
             gp.playSE(5);
             if (selectedSlotIndex == -1) {
@@ -287,6 +296,92 @@ public class KeyHandler implements KeyListener {
                 Collections.swap(gp.player.inventory, selectedSlotIndex, currentSlotIndex);
                 selectedSlotIndex = -1;
                 spacePressed = false;
+            }
+        }
+    }
+
+    public void playerInventory(int code) {
+        if (code == KeyEvent.VK_W) {
+            if (gp.ui.playerSlotRow != 0) {
+                gp.ui.playerSlotRow--;
+            }
+        }
+        if (code == KeyEvent.VK_S) {
+            if (gp.ui.playerSlotRow != 4) {
+                gp.ui.playerSlotRow++;
+            }
+        }
+        if (code == KeyEvent.VK_A) {
+            if (gp.ui.playerSlotCol != 0) {
+                gp.ui.playerSlotCol--;
+            }
+        }
+        if (code == KeyEvent.VK_D) {
+            if (gp.ui.playerSlotCol != 4) {
+                gp.ui.playerSlotCol++;
+            }
+        }
+        if (code == KeyEvent.VK_UP) {
+            if (gp.ui.playerSlotRow != 0) {
+                gp.ui.playerSlotRow--;
+            }
+        }
+        if (code == KeyEvent.VK_DOWN) {
+            if (gp.ui.playerSlotRow != 4) {
+                gp.ui.playerSlotRow++;
+            }
+        }
+        if (code == KeyEvent.VK_LEFT) {
+            if (gp.ui.playerSlotCol != 0) {
+                gp.ui.playerSlotCol--;
+            }
+        }
+        if (code == KeyEvent.VK_RIGHT) {
+            if (gp.ui.playerSlotCol != 4) {
+                gp.ui.playerSlotCol++;
+            }
+        }
+    }
+
+    public void npcInventory(int code) {
+        if (code == KeyEvent.VK_W) {
+            if (gp.ui.npcSlotRow != 0) {
+                gp.ui.npcSlotRow--;
+            }
+        }
+        if (code == KeyEvent.VK_S) {
+            if (gp.ui.npcSlotRow != 4) {
+                gp.ui.npcSlotRow++;
+            }
+        }
+        if (code == KeyEvent.VK_A) {
+            if (gp.ui.npcSlotCol != 0) {
+                gp.ui.npcSlotCol--;
+            }
+        }
+        if (code == KeyEvent.VK_D) {
+            if (gp.ui.npcSlotCol != 4) {
+                gp.ui.npcSlotCol++;
+            }
+        }
+        if (code == KeyEvent.VK_UP) {
+            if (gp.ui.npcSlotRow != 0) {
+                gp.ui.npcSlotRow--;
+            }
+        }
+        if (code == KeyEvent.VK_DOWN) {
+            if (gp.ui.npcSlotRow != 4) {
+                gp.ui.npcSlotRow++;
+            }
+        }
+        if (code == KeyEvent.VK_LEFT) {
+            if (gp.ui.npcSlotCol != 0) {
+                gp.ui.npcSlotCol--;
+            }
+        }
+        if (code == KeyEvent.VK_RIGHT) {
+            if (gp.ui.npcSlotCol != 4) {
+                gp.ui.npcSlotCol++;
             }
         }
     }

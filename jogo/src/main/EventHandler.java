@@ -53,7 +53,7 @@ public class EventHandler {
             else if (hit(0, 6, 20, "any") == true) {
                 teleport(1, 5, 4);
             }
-            else if (hit(1, 3, 1, "any") == true) {
+            else if (hit(1, 3, 3, "any") == true) {
                 teleport(0, 6, 20);
             }
         }

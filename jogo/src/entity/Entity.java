@@ -4,6 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.ArrayList;
 import javax.imageio.ImageIO;
 import main.GamePanel;
 import main.UtilityTool;
@@ -44,6 +45,8 @@ public class Entity {
     // ITEM ATTRIBUTES
     public String description = "";
     public int value;
+    public ArrayList<Entity> inventory = new ArrayList<>();
+    public final int maxInventorySize = 25;
 
     //TYPE
     public int type;
@@ -114,7 +117,7 @@ public class Entity {
         }
 
         spriteCounter++;
-        if (spriteCounter > 6) {
+        if (spriteCounter > 12) {
             if (spriteNum == 1) {
                 spriteNum = 2;
             } else if (spriteNum == 2) {

@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 import main.GamePanel;
 import main.KeyHandler;
 
@@ -14,8 +13,7 @@ public class Player extends Entity {
     int standCounter = 0;
     public final int screenX;
     public final int screenY;
-    public ArrayList<Entity> inventory = new ArrayList<>();
-    public final int maxInventorySize = 25;
+    
 
     public Player(GamePanel gp, KeyHandler keyH) {
         super(gp);
@@ -41,7 +39,7 @@ public class Player extends Entity {
 
     public void setDefaultValues() {
         worldX = gp.tileSize * 5; // posição inicial X do player
-        worldY = gp.tileSize * 5; // posição inicial Y do player
+        worldY = gp.tileSize * 7; // posição inicial Y do player
         speed = 4; // velocidade do player
         direction = "down"; // direção inicial do player
         level = 1; // nível base do player
@@ -50,6 +48,7 @@ public class Player extends Entity {
         defense = getDefense();
         numGoldCoin = 0;
         numSilverCoin = 0;
+        gp.currentMap = 1;
     }
 
     public void getPlayerImage() {
@@ -181,7 +180,6 @@ public class Player extends Entity {
             }
         }
     }
-
 
     public void setItems() {
     }

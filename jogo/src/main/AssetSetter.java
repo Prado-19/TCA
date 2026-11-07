@@ -1,5 +1,6 @@
 package main;
 
+import entity.NPC_Merchant;
 import entity.NPC_OldMan;
 import object.OBJ_Bed_1;
 import object.OBJ_Bed_2;
@@ -94,6 +95,7 @@ public class AssetSetter {
         int mapNum = 0;
         int i = 0;
 
+        // MAPA 0
         gp.npc[mapNum][i] = new NPC_OldMan(gp);
         gp.npc[mapNum][i].worldX = gp.tileSize * 15;
         gp.npc[mapNum][i].worldY = gp.tileSize * 12;
@@ -103,12 +105,21 @@ public class AssetSetter {
         gp.npc[mapNum][i].worldX = gp.tileSize * 9;
         gp.npc[mapNum][i].worldY = gp.tileSize * 9;
         i++;
+
+        // MAPA 1
+        i = 0;
+        mapNum++;
+        gp.npc[mapNum][i] = new NPC_Merchant(gp);
+        gp.npc[mapNum][i].worldX = gp.tileSize * 5;
+        gp.npc[mapNum][i].worldY = gp.tileSize * 5;
+        i++;
     }
 
     public void setInteractiveTile() {
         int mapNum = 0;
         int i = 0;
 
+        // MAPA 0
         gp.iTile[mapNum][i] = new IT_DryTree(gp, 4, 4);
         i++;
 
