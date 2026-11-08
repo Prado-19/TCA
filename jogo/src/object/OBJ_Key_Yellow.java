@@ -8,7 +8,7 @@ public class OBJ_Key_Yellow extends Entity {
     public OBJ_Key_Yellow(GamePanel gp) {
         super(gp);
 
-        type = type_excisable;
+        type = type_usable;
         name = "Key";
         down1 = setup("/objects/key_yellow");
         price = 3;

@@ -8,6 +8,7 @@ import main.GamePanel;
 import main.KeyHandler;
 import object.OBJ_Key_Blue;
 import object.OBJ_Key_Yellow;
+import object.OBJ_MagnifyingGlass;
 
 public class Player extends Entity {
 
@@ -48,7 +49,7 @@ public class Player extends Entity {
         nextLevelExp = 5; // quantidade de exp para o nível 2
         attack = getAttack();
         defense = getDefense();
-        coin = 30;
+        coin = 0;
     }
 
     public void getPlayerImage() {
@@ -184,6 +185,7 @@ public class Player extends Entity {
     public void setItems() {
         inventory.add(new OBJ_Key_Blue(gp));
         inventory.add(new OBJ_Key_Yellow(gp));
+        inventory.add(new OBJ_MagnifyingGlass(gp));
     }
  
     public int getAttack() {
@@ -206,7 +208,7 @@ public class Player extends Entity {
             if (gp.obj[gp.currentMap][i].type == type_pickUpOnly) {
                 gp.obj[gp.currentMap][i].use(this);
                 gp.obj[gp.currentMap][i] = null;
-            } else if (gp.obj[gp.currentMap][i].type == type_excisable) {
+            } else if (gp.obj[gp.currentMap][i].type == type_usable) {
                 String text;
 
                 if (inventory.size() != maxInventorySize) {      

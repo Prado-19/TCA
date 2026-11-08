@@ -52,8 +52,8 @@ public class Entity {
     public int type;
     public final int type_player = 0;
     public final int type_npc = 1;
-    public final int type_pickUpOnly = 2;
-    public final int type_excisable = 3;
+    public final int type_usable = 2;
+    public final int type_pickUpOnly = 3;
     
     public Entity(GamePanel gp){
         this.gp = gp;

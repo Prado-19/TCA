@@ -12,13 +12,13 @@ public class OBJ_Coin_Silver extends Entity{
         this.gp = gp;
 
         type = type_pickUpOnly;
-        name = "Silver Coin";
-        value = 1;
+        name = "Moeda de Prata";
         down1 = setup("/objects/coin_silver");
+        value = 1;
     }
 
     public void use(Entity entity) {
-        gp.ui.addMessage("Silver Coin + " + value);
+        gp.ui.addMessage("Moeda de Prata + " + value);
         gp.player.coin += value;
     }
 }

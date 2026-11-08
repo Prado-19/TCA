@@ -14,6 +14,7 @@ public class UI {
     GamePanel gp;
     Graphics2D g2;
     Font C059_20, C059_40, C059_60, C059_80;
+    Color sombra, c1, c2, c3, c4;
     public boolean messageOn = false;
     ArrayList<String> message = new ArrayList<>();
     ArrayList<Integer> messageCounter = new ArrayList<>();
@@ -33,67 +34,421 @@ public class UI {
     public UI(GamePanel gp) {
         this.gp = gp;
 
-        C059_80 = new Font("C059", Font.PLAIN, 80);
-        C059_60 = new Font("C059", Font.PLAIN, 60);
-        C059_40 = new Font("C059", Font.PLAIN, 40);
-        C059_20 = new Font("C059", Font.PLAIN, 20);
-    }
-
-    public void addMessage(String text) {
-        message.add(text);
-        messageCounter.add(0);
+        C059_80 = new Font("C059", Font.BOLD, 80);
+        C059_60 = new Font("C059", Font.BOLD, 60);
+        C059_40 = new Font("C059", Font.BOLD, 40);
+        C059_20 = new Font("C059", Font.BOLD, 20);
+        sombra = new Color(45, 45, 45);
+        c1 = new Color(91, 31, 0);
+        c2 = new Color(180, 118, 79);
+        c3 = new Color(230,182,139);
+        c4 = new Color(240, 190, 90);
     }
 
     public void draw(Graphics2D g2) {
         this.g2 = g2;
 
-        // TITLE STATE
+        // ESTADO DO TÍTULO
         if (gp.gameState == gp.titleState) {
             drawTitleScreen();
         }
-        // PLAY STATE
+        // ESTADO DE REPRODUÇÃO
         if (gp.gameState == gp.playState) {
             drawMessage();
             drawInventorySmall();
         }
-        // PAUSE STATE
+        // ESTADO DE PAUSA
         if (gp.gameState == gp.pauseState) {
             drawPauseScreen();
         }
-        // DIALOGUE STATE
+        // ESTADO DO DIÁLOGO
         if (gp.gameState == gp.dialogueState) {
             drawDialogueScreen();
         }
-        // CHARACTER STATE
+        // ESTADO DO PERSONAGEM
         if (gp.gameState == gp.characterInventoryState) {
             drawCharacterScreen();
             drawInventory(gp.player, true);
         }
-        // OPTIONS STATE
+        // ESTADO DAS OPÇÕES
         if (gp.gameState == gp.optionsState) {
             drawOptionsScreen();
         }
-        // TRANSITION STATE
+        // ESTADO DE TRANSIÇÃO
         if (gp.gameState == gp.transitionState) {
             drawTransition();
         }
-        // TRADE STATE
+        // ESTADO DE TROCAS
         if (gp.gameState == gp.tradeState) {
             drawTradeScreen();
         }
     }
 
+    public void drawTitleScreen() {
+        g2.setColor(Color.BLACK);
+        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+
+        // IMAGEM DA TELA
+        try {
+            screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
+
+        // TÍTULO
+        g2.setFont(C059_80);
+        String text = "WORLD MYSTERY";
+        int x = getXforCenteredText(text);
+        int y = gp.tileSize * 6;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+
+        // MENU
+        g2.setFont(C059_40);
+        text = "NOVO JOGO";
+        x = getXforCenteredText(text);
+        y += gp.tileSize * 3;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+        if (commandNum == 0) {
+            g2.drawString("→", x - gp.tileSize, y);
+        }
+
+        text = "CARREGAR JOGO";
+        x = getXforCenteredText(text);
+        y += gp.tileSize;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+        if (commandNum == 1) {
+            g2.drawString("→", x - gp.tileSize, y);
+        }
+
+        text = "OPÇÕES";
+        x = getXforCenteredText(text);
+        y += gp.tileSize;
+        g2.setColor(sombra); // sombra
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+        if (commandNum == 2) {
+            g2.drawString("→", x - gp.tileSize, y);
+        }
+
+        text = "SAIR";
+        x = getXforCenteredText(text);
+        y += gp.tileSize;
+        g2.setColor(sombra); // sombra
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+        if (commandNum == 3) {
+            g2.drawString("→", x - gp.tileSize, y);
+        }
+    }
+
+    public void drawMessage() {
+        int messageX = gp.tileSize;
+        int messageY = gp.tileSize * 4;
+
+        g2.setFont(C059_40);
+
+        for (int i = 0; i < message.size(); i++) {
+            if (message.get(i) != null) {
+                g2.setColor(sombra); // sombra
+                g2.drawString(message.get(i), messageX + 3, messageY + 3);
+                g2.setColor(Color.WHITE); // texto
+                g2.drawString(message.get(i), messageX, messageY);
+
+                int counter = messageCounter.get(i) + 1;
+                messageCounter.set(i, counter);
+                messageY += gp.tileSize;
+
+                if (messageCounter.get(i) > 180) {
+                    message.remove(i);
+                    messageCounter.remove(i);
+                }
+            }
+        }
+    }
+
+    public void drawInventorySmall() {
+        // FRAME
+        int frameX = gp.screenWidth / 2 - gp.tileSize * 3;
+        int frameY = gp.screenHeight - (gp.tileSize * 2);
+        int frameWidth = gp.tileSize * 6 - (gp.tileSize / 2);
+        int frameHeight = gp.tileSize + (gp.tileSize / 2);
+
+        // SLOT 
+        final int slotXstart = frameX + 18;
+        final int slotYStart = frameY + 18;
+        int slotX = slotXstart;
+        int slotY = slotYStart;
+
+        drawSubWindowInventorySmall(frameX, frameY, frameWidth, frameHeight, slotX, slotY);
+
+        slotX = slotXstart;
+        slotY = slotYStart;
+
+        // DRAW PLAYER'S ITEMS SMALL
+        for (int i = 0; i < gp.player.inventory.size(); i++) {
+            if (i == gp.keyH.selectedSlotIndex && i < 5) {
+                g2.setColor(c4);
+                g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
+            }
+            if (i < 5) {
+                g2.drawImage(gp.player.inventory.get(i).down1, slotX + 3, slotY + 2, gp.tileSize - 10, gp.tileSize - 10, null);
+            }
+            
+
+            slotX += gp.tileSize;
+        }
+
+        // CURSOR
+        int cursorX = slotXstart + (gp.tileSize * playerSlotCol);
+        int cursorY = slotYStart + (gp.tileSize * playerSlotRow);
+        int cursorWidth = gp.tileSize;
+        int cursorHeight = gp.tileSize;
+
+        // DRAW CURSOR
+        g2.setColor(Color.WHITE);
+        g2.setStroke(new BasicStroke(3));
+        g2.drawRoundRect(cursorX, cursorY, cursorWidth - 5, cursorHeight - 5, 20, 20);
+    }
+
+    public void drawPauseScreen() {
+        g2.setFont(C059_80);
+        String text = "PAUSED";
+        int x = getXforCenteredText(text);
+        int y = gp.screenHeight / 2;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sobra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+    }
+
+    public void drawDialogueScreen() {
+        // JANELA DE DIALOGO
+        int x = gp.tileSize * 3;
+        int y = gp.tileSize;
+        int width = gp.screenWidth - (gp.tileSize * 6);
+        int height = gp.tileSize * 3;
+
+        drawSubWindow(x, y, width, height);
+
+        g2.setFont(C059_40);
+        g2.setColor(c1);
+        x += gp.tileSize;
+        y += gp.tileSize;
+
+        for(String line : currentDialogue.split("\n")) {
+            g2.drawString(line, x, y);
+            y += 40;
+        }
+    }
+
+    public void drawCharacterScreen() {
+        // CREATE A FRAME 
+        final int frameX = gp.tileSize * 4;
+        final int frameY = gp.tileSize * 3;
+        final int frameWidth = gp.tileSize * 6;
+        final int frameHeight = gp.tileSize * 6;
+
+        drawSubWindowStatus(frameX, frameY, frameWidth, frameHeight);
+
+        // TEXT
+        g2.setColor(c1);
+        g2.setFont(C059_40);
+        int textX = frameX + gp.tileSize * 2;
+        int textY = frameY + gp.tileSize;
+        final int lineHeight = gp.tileSize / 2;
+        
+        // PLAYER
+        g2.drawString("Player", textX, textY);
+        textX = frameX + gp.tileSize / 2;
+        textY += lineHeight * 2;
+
+        // NAMES
+        g2.setFont(C059_20);
+        g2.setStroke(new BasicStroke(3));
+        g2.drawString("Level", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
+        textY += lineHeight;
+
+        g2.drawString("Attack", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
+        textY += lineHeight;
+
+        g2.drawString("Defense", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
+        textY += lineHeight;
+
+        g2.drawString("Next Level", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
+        textY += lineHeight;
+
+        g2.drawString("Moedas", textX, textY);
+        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
+
+        // VALUES
+        int tailX = (frameX + frameWidth) - gp.tileSize / 2;
+        String value;
+
+        textY = frameY + gp.tileSize + lineHeight * 2;
+
+        value = String.valueOf(gp.player.level);
+        textX = getXforAlignToRightText(value, tailX);
+        g2.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gp.player.attack);
+        textX = getXforAlignToRightText(value, tailX);
+        g2.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gp.player.defense);
+        textX = getXforAlignToRightText(value, tailX);
+        g2.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gp.player.nextLevelExp);
+        textX = getXforAlignToRightText(value, tailX);
+        g2.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gp.player.coin);
+        textX = getXforAlignToRightText(value, tailX);
+        g2.drawString(value, textX, textY);
+    }
+
+    public void drawInventory(Entity entity, boolean cursor) {
+        // FRAME
+        int frameX = 0;
+        int frameY = 0;
+        int frameWidth = 0;
+        int frameHeight = 0;
+        int slotCol = 0;
+        int slotRow = 0;
+
+        if (entity == gp.player) {
+            frameX = gp.tileSize * 10;
+            frameY = gp.tileSize * 3;
+            frameWidth = gp.tileSize * 6;
+            frameHeight = gp.tileSize * 6;
+            slotCol = playerSlotCol;
+            slotRow = playerSlotRow;
+        } else {
+            frameX = gp.tileSize * 4;
+            frameY = gp.tileSize * 3;
+            frameWidth = gp.tileSize * 6;
+            frameHeight = gp.tileSize * 6;
+            slotCol = npcSlotCol;
+            slotRow = npcSlotRow;
+        }
+
+        // SLOT 
+        final int slotXstart = frameX + 35;
+        final int slotYStart = frameY + 35;
+        int slotX = slotXstart;
+        int slotY = slotYStart;
+
+        drawSubWindowInventory(frameX, frameY, frameWidth, frameHeight, slotX, slotY, slotXstart, slotYStart);
+
+        slotX = slotXstart;
+        slotY = slotYStart;
+
+        // DRAW PLAYER'S ITEMS
+        for (int i = 0; i < entity.inventory.size(); i++) {
+            if (i == gp.keyH.selectedSlotIndex) {
+                g2.setColor(c4);
+                g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
+            }
+            g2.drawImage(entity.inventory.get(i).down1, slotX + 3, slotY + 2, gp.tileSize - 10, gp.tileSize - 10, null);
+
+            slotX += gp.tileSize;
+
+            if (i == 4 || i == 9 || i == 14 || i == 19) {
+                slotX = slotXstart;
+                slotY += gp.tileSize;
+            }
+        }
+
+        // CURSOR
+        if (cursor == true) {
+            int cursorX = slotXstart + (gp.tileSize * slotCol);
+            int cursorY = slotYStart + (gp.tileSize * slotRow);
+            int cursorWidth = gp.tileSize;
+            int cursorHeight = gp.tileSize;
+
+            // DRAW CURSOR
+            g2.setColor(Color.WHITE);
+            g2.setStroke(new BasicStroke(3));
+            g2.drawRoundRect(cursorX, cursorY, cursorWidth - 5, cursorHeight - 5, 20, 20);
+
+            // DESCRIPTION FRAME
+            int dFrameX = frameX;
+            int dFrameY = frameY + frameHeight + (gp.tileSize / 2);
+            int dFrameWidth = frameWidth;
+            int dFrameHeight = gp.tileSize;
+            
+            // DRAW DESCRIPTION TEXT
+            int textX = dFrameX + 20;
+            int textY = dFrameY + 40;
+
+            int itemIndex = getItemIndexOnSlot(slotCol, slotRow);
+
+            g2.setFont(C059_20);
+            if (itemIndex < entity.inventory.size()) {
+                drawSubWindowDescription(dFrameX, dFrameY, dFrameWidth, dFrameHeight);
+                g2.setColor(c1);
+                for (String line : entity.inventory.get(itemIndex).description.split("\n")) {
+                    g2.drawString(line, textX, textY + gp.tileSize / 2);
+                    textY += 30;
+                }
+            }
+        }
+        
+    }
+
+
+
+    public void drawTransition() {
+        counter++;
+        g2.setColor(new Color(0, 0, 0, counter * 5));
+        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+
+        if (counter == 50) {
+            counter = 0;
+            gp.gameState = gp.playState;
+            gp.currentMap = gp.eHandler.tempMap;
+            gp.player.worldX = gp.tileSize * gp.eHandler.tempCol;
+            gp.player.worldY = gp.tileSize * gp.eHandler.tempRow;
+            gp.eHandler.previousEventX = gp.player.worldX;
+            gp.eHandler.previousEventY = gp.player.worldY;
+        }
+    }
+
     public void drawTradeScreen() {
         switch (subState) {
-            case 0:
-                tradeSelect();
-                break;
-            case 1:
-                tradeBuy();
-                break;
-            case 2:
-                tradeSell();
-                break;
+            case 0 -> tradeSelect();
+            case 1 -> tradeBuy();
+            case 2 -> tradeSell();
         }
         gp.keyH.spacePressed = false;
     }
@@ -241,22 +596,6 @@ public class UI {
                 gp.player.inventory.remove(itemIndex);
                 gp.player.coin += price;
             }
-        }
-    }
-
-    public void drawTransition() {
-        counter++;
-        g2.setColor(new Color(0, 0, 0, counter * 5));
-        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
-
-        if (counter == 50) {
-            counter = 0;
-            gp.gameState = gp.playState;
-            gp.currentMap = gp.eHandler.tempMap;
-            gp.player.worldX = gp.tileSize * gp.eHandler.tempCol;
-            gp.player.worldY = gp.tileSize * gp.eHandler.tempRow;
-            gp.eHandler.previousEventX = gp.player.worldX;
-            gp.eHandler.previousEventY = gp.player.worldY;
         }
     }
 
@@ -426,74 +765,6 @@ public class UI {
         gp.config.saveConfig();
     }
 
-    public void drawInventorySmall() {
-        // FRAME
-        int frameX = gp.screenWidth / 2 - gp.tileSize * 3;
-        int frameY = gp.screenHeight - (gp.tileSize * 2);
-        int frameWidth = gp.tileSize * 6 - (gp.tileSize / 2);
-        int frameHeight = gp.tileSize + (gp.tileSize / 2);
-
-        // SLOT 
-        final int slotXstart = frameX + 18;
-        final int slotYStart = frameY + 18;
-        int slotX = slotXstart;
-        int slotY = slotYStart;
-
-        drawSubWindowInventorySmall(frameX, frameY, frameWidth, frameHeight, slotX, slotY);
-
-        slotX = slotXstart;
-        slotY = slotYStart;
-
-        // DRAW PLAYER'S ITEMS SMALL
-        for (int i = 0; i < gp.player.inventory.size(); i++) {
-            if (i == gp.keyH.selectedSlotIndex && i < 5) {
-                g2.setColor(new Color(240, 190, 90));
-                g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
-            }
-            if (i < 5) {
-                g2.drawImage(gp.player.inventory.get(i).down1, slotX + 3, slotY + 2, gp.tileSize - 10, gp.tileSize - 10, null);
-            }
-            
-
-            slotX += gp.tileSize;
-        }
-
-        // CURSOR
-        int cursorX = slotXstart + (gp.tileSize * playerSlotCol);
-        int cursorY = slotYStart + (gp.tileSize * playerSlotRow);
-        int cursorWidth = gp.tileSize;
-        int cursorHeight = gp.tileSize;
-
-        // DRAW CURSOR
-        g2.setColor(Color.WHITE);
-        g2.setStroke(new BasicStroke(3));
-        g2.drawRoundRect(cursorX, cursorY, cursorWidth - 5, cursorHeight - 5, 20, 20);
-    }
-
-    public void drawSubWindowInventorySmall(int x, int y, int width, int height, int slotX, int slotY) {
-        Color c = new Color(180, 118, 79);
-        g2.setColor(c);
-        g2.fillRect(x, y, width, height);
-
-        c = new Color(91, 31, 0);
-        g2.setColor(c);
-        g2.setStroke(new BasicStroke(5));
-        g2.drawRect(x, y, width, height);
-        g2.drawRect(x + 10, y + 10, width - 20, height - 20); 
-
-        for (int i = 0; i < 5; i++) {
-            c = new Color(91, 31, 0);
-            g2.setColor(c);
-            g2.setStroke(new BasicStroke(5));
-            g2.drawRoundRect(slotX , slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
-            c = new Color(230,182,139);
-            g2.setColor(c);
-            g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
-
-            slotX += gp.tileSize;
-        }
-    }
-
     public void optionsControl(int frameX, int frameY) {
         int textX;
         int textY;
@@ -545,108 +816,6 @@ public class UI {
         }
     }
 
-    public void drawInventory(Entity entity, boolean cursor) {
-        int frameX = 0;
-        int frameY = 0;
-        int frameWidth = 0;
-        int frameHeight = 0;
-        int slotCol = 0;
-        int slotRow = 0;
-
-        if (entity == gp.player) {
-            // FRAME
-            frameX = gp.tileSize * 10;
-            frameY = gp.tileSize * 3;
-            frameWidth = gp.tileSize * 6;
-            frameHeight = gp.tileSize * 6;
-            slotCol = playerSlotCol;
-            slotRow = playerSlotRow;
-        } else {
-            frameX = gp.tileSize * 4;
-            frameY = gp.tileSize * 3;
-            frameWidth = gp.tileSize * 6;
-            frameHeight = gp.tileSize * 6;
-            slotCol = npcSlotCol;
-            slotRow = npcSlotRow;
-        }
-
-        // SLOT 
-        final int slotXstart = frameX + 35;
-        final int slotYStart = frameY + 35;
-        int slotX = slotXstart;
-        int slotY = slotYStart;
-
-        drawSubWindowInventory(frameX, frameY, frameWidth, frameHeight, slotX, slotY, slotXstart, slotYStart);
-
-        slotX = slotXstart;
-        slotY = slotYStart;
-
-        // DRAW PLAYER'S ITEMS
-        for (int i = 0; i < entity.inventory.size(); i++) {
-            if (i == gp.keyH.selectedSlotIndex) {
-                g2.setColor(new Color(240, 190, 90));
-                g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
-            }
-            g2.drawImage(entity.inventory.get(i).down1, slotX + 3, slotY + 2, gp.tileSize - 10, gp.tileSize - 10, null);
-
-            slotX += gp.tileSize;
-
-            if (i == 4 || i == 9 || i == 14 || i == 19) {
-                slotX = slotXstart;
-                slotY += gp.tileSize;
-            }
-        }
-
-        // CURSOR
-        if (cursor == true) {
-            int cursorX = slotXstart + (gp.tileSize * slotCol);
-            int cursorY = slotYStart + (gp.tileSize * slotRow);
-            int cursorWidth = gp.tileSize;
-            int cursorHeight = gp.tileSize;
-
-            // DRAW CURSOR
-            g2.setColor(Color.WHITE);
-            g2.setStroke(new BasicStroke(3));
-            g2.drawRoundRect(cursorX, cursorY, cursorWidth - 5, cursorHeight - 5, 20, 20);
-
-            // DESCRIPTION FRAME
-            int dFrameX = frameX;
-            int dFrameY = frameY + frameHeight + (gp.tileSize / 2);
-            int dFrameWidth = frameWidth;
-            int dFrameHeight = gp.tileSize;
-            
-            // DRAW DESCRIPTION TEXT
-            int textX = dFrameX + 20;
-            int textY = dFrameY + 40;
-
-            g2.setFont(C059_20);
-
-            int itemIndex = getItemIndexOnSlot(slotCol, slotRow);
-
-            if (itemIndex < entity.inventory.size()) {
-                drawSubWindowDescription(dFrameX, dFrameY, dFrameWidth, dFrameHeight);
-                for (String line : entity.inventory.get(itemIndex).description.split("\n")) {
-                    g2.drawString(line, textX, textY + gp.tileSize / 2);
-                    textY += 20;
-                }
-            }
-        }
-        
-    }
-
-    public void drawSubWindowDescription(int x, int y, int width, int height) {
-        Color c = new Color(180, 118, 79);
-        g2.setColor(c);
-        g2.fillRect(x, y, width, height * 2);
-
-        c = new Color(91, 31, 0);
-        g2.setColor(c);
-        g2.setStroke(new BasicStroke(5));
-        g2.drawRect(x, y, width, height * 2);
-        g2.drawRect(x + 10, y + 10, width - 20, height * 2 - 20);
-        g2.drawString("Description", x + gp.tileSize * 2 + gp.tileSize / 5, y + gp.tileSize / 2 + gp.tileSize / 10);
-    }
-
     public void optionsFullScreenNotification(int frameX, int frameY) {
         int textX = frameX + gp.tileSize;
         int textY = frameY + gp.tileSize * 3;
@@ -669,43 +838,23 @@ public class UI {
         }
     }
 
-    public int getItemIndexOnSlot(int slotCol, int slotRow) {
-        int itemIndex = slotCol + (slotRow * 5);
-        return itemIndex;
-    }
 
-    public void drawMessage() {
-        int messageX = gp.tileSize;
-        int messageY = gp.tileSize * 4;
 
-        g2.setFont(C059_40);
+    public void drawSubWindow(int x, int y, int width, int height) {
+        g2.setColor(c2);
+        g2.fillRect(x, y, width, height);
 
-        for (int i = 0; i < message.size(); i++) {
-            if (message.get(i) != null) {
-                g2.setColor(Color.BLACK);
-                g2.drawString(message.get(i), messageX + 2, messageY + 2);
-                g2.setColor(Color.WHITE);
-                g2.drawString(message.get(i), messageX, messageY);
-
-                int counter = messageCounter.get(i) + 1;
-                messageCounter.set(i, counter);
-                messageY += gp.tileSize;
-
-                if (messageCounter.get(i) > 180) {
-                    message.remove(i);
-                    messageCounter.remove(i);
-                }
-            }
-        }
+        g2.setColor(c1);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRect(x, y, width, height);
+        g2.drawRect(x + 13, y + 15, width - 26, height - 30); 
     }
 
     public void drawSubWindowStatus(int x, int y, int width, int height) {
-        Color c = new Color(180, 118, 79);
-        g2.setColor(c);
+        g2.setColor(c2);
         g2.fillRect(x, y, width, height);
 
-        c = new Color(91, 31, 0);
-        g2.setColor(c);
+        g2.setColor(c1);
         g2.setStroke(new BasicStroke(5));
         g2.drawRect(x, y, width, height);
         g2.drawRect(x + 13, y + 15, width - 26, height - 30); 
@@ -715,7 +864,6 @@ public class UI {
         int[] yPoints1 = {y + 20, y + 20, y + 25};
         int nPoints1 = 3;
         g2.drawPolygon(xPoints1, yPoints1, nPoints1);
-        g2.setColor(c);
 
         g2.setColor(Color.GREEN);
         int[] xPoints2 = {x + 18, x + 23, x + 18};
@@ -737,12 +885,10 @@ public class UI {
     }
 
     public void drawSubWindowInventory(int x, int y, int width, int height, int slotX, int slotY, int slotXstart, int slotYstart) {
-        Color c = new Color(180, 118, 79);
-        g2.setColor(c);
+        g2.setColor(c2);
         g2.fillRect(x, y, width, height);
 
-        c = new Color(91, 31, 0);
-        g2.setColor(c);
+        g2.setColor(c1);
         g2.setStroke(new BasicStroke(5));
         g2.drawRect(x, y, width, height);
         g2.drawRect(x + 13, y + 15, width - 26, height - 30); 
@@ -772,12 +918,10 @@ public class UI {
         g2.drawPolygon(xPoints4, yPoints4, nPoints4);
 
         for (int i = 0; i < gp.player.maxInventorySize; i++) {
-            c = new Color(91, 31, 0);
-            g2.setColor(c);
+            g2.setColor(c1);
             g2.setStroke(new BasicStroke(5));
             g2.drawRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
-            c = new Color(230,182,139);
-            g2.setColor(c);
+            g2.setColor(c3);
             g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
 
             slotX += gp.tileSize;
@@ -789,214 +933,57 @@ public class UI {
         }
     }
 
-    public void drawCharacterScreen() {
-        // CREATE A FRAME 
-        final int frameX = gp.tileSize * 4;
-        final int frameY = gp.tileSize * 3;
-        final int frameWidth = gp.tileSize * 6;
-        final int frameHeight = gp.tileSize * 6;
-
-        drawSubWindowStatus(frameX, frameY, frameWidth, frameHeight);
-
-        // TEXT
-        Color c = new Color(91, 31, 0);
-        g2.setColor(c);
-        g2.setFont(C059_40);
-        int textX = frameX + gp.tileSize * 2;
-        int textY = frameY + gp.tileSize;
-        final int lineHeight = gp.tileSize / 2;
-        
-        // PLAYER
-        g2.drawString("Player", textX, textY);
-        textX = frameX + gp.tileSize / 2;
-        textY += lineHeight * 2;
-
-        // NAMES
-        g2.setFont(C059_20);
-        g2.setStroke(new BasicStroke(3));
-        g2.drawString("Level", textX, textY);
-        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
-        textY += lineHeight;
-
-        g2.drawString("Attack", textX, textY);
-        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
-        textY += lineHeight;
-
-        g2.drawString("Defense", textX, textY);
-        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
-        textY += lineHeight;
-
-        g2.drawString("Next Level", textX, textY);
-        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
-        textY += lineHeight;
-
-        g2.drawString("Coin", textX, textY);
-        g2.drawLine(textX, textY + 5, textX + gp.tileSize * 5, textY + 5);
-
-        // VALUES
-        int tailX = (frameX + frameWidth) - gp.tileSize / 2;
-        String value;
-
-        textY = frameY + gp.tileSize + lineHeight * 2;
-
-        value = String.valueOf(gp.player.level);
-        textX = getXforAlignToRightText(value, tailX);
-        g2.drawString(value, textX, textY);
-        textY += lineHeight;
-
-        value = String.valueOf(gp.player.attack);
-        textX = getXforAlignToRightText(value, tailX);
-        g2.drawString(value, textX, textY);
-        textY += lineHeight;
-
-        value = String.valueOf(gp.player.defense);
-        textX = getXforAlignToRightText(value, tailX);
-        g2.drawString(value, textX, textY);
-        textY += lineHeight;
-
-        value = String.valueOf(gp.player.nextLevelExp);
-        textX = getXforAlignToRightText(value, tailX);
-        g2.drawString(value, textX, textY);
-        textY += lineHeight;
-
-        value = String.valueOf(gp.player.coin);
-        textX = getXforAlignToRightText(value, tailX);
-        g2.drawString(value, textX, textY);
-    }
-
-    public void drawTitleScreen() {
-        g2.setColor(Color.BLACK);
-        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
-
-        // IMAGEM DA TELA
-        try {
-            screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
-
-        // NOME DO TÍTULO
-        g2.setFont(C059_80);
-        String text = "WORLD MYSTERY";
-        int x = getXforCenteredText(text);
-        int y = gp.tileSize * 6;
-
-        // SOMBRA
-        g2.setColor(new Color(45, 45, 45));
-        g2.drawString(text, x + 3, y + 3);
-
-        g2.setColor(Color.WHITE);
-        g2.drawString(text, x - 2, y - 2);
-
-        // MAIN COLOR
-        g2.setColor(Color.WHITE);
-
-        // MENU
-        g2.setFont(C059_40);
-
-        text = "NEW GAME";
-        x = getXforCenteredText(text);
-        y += gp.tileSize * 3;
-
-        g2.setColor(new Color(45, 45, 45));
-        g2.drawString(text, x + 3, y + 3);
-
-        g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y);
-        if (commandNum == 0) {
-            g2.drawString("→", x - gp.tileSize, y);
-        }
-
-        text = "LOAD GAME";
-        x = getXforCenteredText(text);
-        y += gp.tileSize;
-        g2.setColor(new Color(45, 45, 45));
-        g2.drawString(text, x + 3, y + 3);
-
-        g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y);
-        if (commandNum == 1) {
-            g2.drawString("→", x - gp.tileSize, y);
-        }
-
-        text = "OPTIONS";
-        x = getXforCenteredText(text);
-        y += gp.tileSize;
-        g2.setColor(new Color(45, 45, 45));
-        g2.drawString(text, x + 3, y + 3);
-
-        g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y);
-        if (commandNum == 2) {
-            g2.drawString("→", x - gp.tileSize, y);
-        }
-
-        text = "QUIT";
-        x = getXforCenteredText(text);
-        y += gp.tileSize;
-        g2.setColor(new Color(45, 45, 45));
-        g2.drawString(text, x + 3, y + 3);
-
-        g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y);
-        if (commandNum == 3) {
-            g2.drawString("→", x - gp.tileSize, y);
-        }
-    }
-
-    public void drawDialogueScreen() {
-        // WINDOW
-        int x = gp.tileSize * 3;
-        int y = gp.tileSize;
-        int width = gp.screenWidth - (gp.tileSize * 6);
-        int height = gp.tileSize * 3;
-
-        drawSubWindow(x, y, width, height);
-
-        g2.setFont(C059_40);
-        x += gp.tileSize;
-        y += gp.tileSize;
-
-        for(String line : currentDialogue.split("\n")) {
-            g2.drawString(line, x, y);
-            y += 40;
-        }
-    }
-
-    public void drawSubWindow(int x, int y, int width, int height) {
-        Color c = new Color(180, 118, 79);
-        g2.setColor(c);
+    public void drawSubWindowInventorySmall(int x, int y, int width, int height, int slotX, int slotY) {
+        g2.setColor(c2);
         g2.fillRect(x, y, width, height);
 
-        c = new Color(91, 31, 0);
-        g2.setColor(c);
-        g2.setStroke(new BasicStroke(3));
+        g2.setColor(c1);
+        g2.setStroke(new BasicStroke(5));
         g2.drawRect(x, y, width, height);
-        g2.drawRoundRect(x + 15, y + 15, width - 30, height - 30, 20, 20);
+        g2.drawRect(x + 10, y + 10, width - 20, height - 20); 
+
+        for (int i = 0; i < 5; i++) {
+            g2.setColor(c1);
+            g2.setStroke(new BasicStroke(5));
+            g2.drawRoundRect(slotX , slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
+            g2.setColor(c3);
+            g2.fillRoundRect(slotX, slotY, gp.tileSize - 5, gp.tileSize - 5, 20, 20);
+
+            slotX += gp.tileSize;
+        }
     }
 
-    public void drawPauseScreen() {
-        g2.setFont(C059_80);
-        g2.setColor(Color.WHITE);
-        String text = "PAUSED";
-        int x = getXforCenteredText(text);
-        int y = gp.screenWidth / 2;
+    public void drawSubWindowDescription(int x, int y, int width, int height) {
+        g2.setColor(c2);
+        g2.fillRect(x, y, width, height * 2);
 
-        g2.drawString(text, x, y);
+        g2.setColor(c1);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRect(x, y, width, height * 2);
+        g2.drawRect(x + 10, y + 10, width - 20, height * 2 - 20);
+        g2.drawString("Descrição", x + gp.tileSize * 2 + gp.tileSize / 5, y + gp.tileSize / 2 + gp.tileSize / 10);
+
+    }
+
+    public void addMessage(String text) {
+        message.add(text);
+        messageCounter.add(0);
+    }
+
+    public int getItemIndexOnSlot(int slotCol, int slotRow) {
+        int itemIndex = slotCol + (slotRow * 5);
+        return itemIndex;
     }
 
     public int getXforCenteredText(String text) {
         int lenght = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         int x = gp.screenWidth / 2 - lenght / 2;
-
         return  x;
     }
 
     public int getXforAlignToRightText(String text, int tailX) {
         int lenght = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         int x = tailX - lenght;
-
         return  x;
     }
 }
