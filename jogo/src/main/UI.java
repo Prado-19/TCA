@@ -868,22 +868,21 @@ public class UI {
         g2.setColor(Color.BLACK);
         g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
 
-        // IMAGE SCREEN
+        // IMAGEM DA TELA
         try {
             screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }
-        
         g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
 
-        // TITLE NAME
+        // NOME DO TÍTULO
         g2.setFont(C059_80);
         String text = "WORLD MYSTERY";
         int x = getXforCenteredText(text);
         int y = gp.tileSize * 6;
 
-        // SHADOW
+        // SOMBRA
         g2.setColor(new Color(45, 45, 45));
         g2.drawString(text, x + 3, y + 3);
 
