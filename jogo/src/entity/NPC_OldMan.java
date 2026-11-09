@@ -11,6 +11,7 @@ public class NPC_OldMan extends Entity{
         direction = "down";
         speed = 1;
         exp = 3;
+        name = "Old Man";
 
         getImage();
         setDialogue();
@@ -30,7 +31,7 @@ public class NPC_OldMan extends Entity{
     public void setDialogue() {
 
         dialogues[0] = "Oi Isabeli";
-        dialogues[1] = "O Daniel só falou pra avisar que ele te\n ama muito muitão!";
+        dialogues[1] = "O Daniel só falou pra avisar que\nele te ama muito muitão!";
         dialogues[2] = "Ele te ama muito!";
     }
 

@@ -1,6 +1,8 @@
 package main;
 
 import entity.Entity;
+import entity.NPC_OldMan;
+
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
@@ -21,7 +23,7 @@ public class UI {
     public boolean gameFinished = false;
     public String currentDialogue = "";
     public int commandNum = 0;
-    public BufferedImage screenTiTle;
+    public BufferedImage screenTiTle, oldMan;
     public int playerSlotCol = 0;
     public int playerSlotRow = 0;
     public int npcSlotCol = 0;
@@ -63,7 +65,7 @@ public class UI {
         }
         // ESTADO DO DIÁLOGO
         if (gp.gameState == gp.dialogueState) {
-            drawDialogueScreen();
+            drawDialogueScreen(npc);
         }
         // ESTADO DO PERSONAGEM
         if (gp.gameState == gp.characterInventoryState) {
@@ -234,7 +236,7 @@ public class UI {
         g2.setFont(C059_80);
         String text = "PAUSED";
         int x = getXforCenteredText(text);
-        int y = gp.screenHeight / 2;
+        int y = gp.tileSize * 2;
 
         g2.setColor(sombra);
         g2.drawString(text, x + 3, y + 3); // sobra
@@ -243,18 +245,18 @@ public class UI {
         g2.drawString(text, x, y); // texto
     }
 
-    public void drawDialogueScreen() {
+    public void drawDialogueScreen(Entity entity) {
         // JANELA DE DIALOGO
         int x = gp.tileSize * 3;
         int y = gp.tileSize;
         int width = gp.screenWidth - (gp.tileSize * 6);
         int height = gp.tileSize * 3;
 
-        drawSubWindow(x, y, width, height);
+        drawSubWindowFala(x, y, width, height, npc);
 
         g2.setFont(C059_40);
         g2.setColor(c1);
-        x += gp.tileSize;
+        x += gp.tileSize * 3;
         y += gp.tileSize;
 
         for(String line : currentDialogue.split("\n")) {
@@ -454,7 +456,7 @@ public class UI {
     }
 
     public void tradeSelect() {
-        drawDialogueScreen();
+        drawDialogueScreen(npc);
 
         // DESENHAR JANELA
         int x = gp.tileSize * 15;
@@ -538,7 +540,7 @@ public class UI {
                     subState = 0;
                     gp.gameState = gp.dialogueState;
                     currentDialogue = "You need more coin to buy that!";
-                    drawDialogueScreen();
+                    // drawDialogueScreen();
                 } else if (gp.player.inventory.size() == gp.player.maxInventorySize) {
                     subState = 0;
                     gp.gameState = gp.dialogueState;
@@ -840,6 +842,47 @@ public class UI {
 
 
 
+    public void drawSubWindowFala(int x, int y, int width, int height, Entity entity) {
+        g2.setColor(c2);
+        g2.fillRect(x, y, width, height);
+
+        g2.setColor(c1);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRect(x, y, width, height);
+        g2.drawRect(x + 13, y + 15, width - 26, height - 30);
+
+        g2.setColor(Color.GREEN);
+        int[] xPoints3 = {x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18};
+        int[] yPoints3 = {y + 20, y + 20, y + 25};
+        int nPoints3 = 3;
+        g2.drawPolygon(xPoints3, yPoints3, nPoints3);
+
+        g2.setColor(Color.CYAN);
+        int[] xPoints4 = {x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 18};
+        int[] yPoints4 = {y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 25};
+        int nPoints4 = 3;
+        g2.drawPolygon(xPoints4, yPoints4, nPoints4);
+
+        g2.setColor(c3);
+        g2.fillRect(x + 13, y + 15, x - 26, height - 30);
+
+        g2.setColor(c1);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRect(x + 13, y + 15, x - 26, height - 30);
+
+        // g2.drawImage(npc.down1, );
+
+        if (entity == npc) {
+            try {
+            oldMan = ImageIO.read(getClass().getResourceAsStream("/res/npc/oldman_down_1.png"));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            g2.drawImage(oldMan, x + gp.tileSize / 2, y + gp.tileSize / 2, gp.tileSize * 2, gp.tileSize * 2, null);
+        }
+        
+    }
+
     public void drawSubWindow(int x, int y, int width, int height) {
         g2.setColor(c2);
         g2.fillRect(x, y, width, height);
@@ -847,7 +890,28 @@ public class UI {
         g2.setColor(c1);
         g2.setStroke(new BasicStroke(5));
         g2.drawRect(x, y, width, height);
-        g2.drawRect(x + 13, y + 15, width - 26, height - 30); 
+        g2.drawRect(x + 13, y + 15, width - 26, height - 30);
+
+        g2.setColor(Color.GREEN);
+        int[] xPoints3 = {x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18};
+        int[] yPoints3 = {y + 20, y + 20, y + 25};
+        int nPoints3 = 3;
+        g2.drawPolygon(xPoints3, yPoints3, nPoints3);
+
+        g2.setColor(Color.CYAN);
+        int[] xPoints4 = {x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 18};
+        int[] yPoints4 = {y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 25};
+        int nPoints4 = 3;
+        g2.drawPolygon(xPoints4, yPoints4, nPoints4);
+
+        g2.setColor(c3);
+        g2.fillRect(x + 13, y + 15, x - 26, height - 30);
+
+        g2.setColor(c1);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRect(x + 13, y + 15, x - 26, height - 30);
+
+        
     }
 
     public void drawSubWindowStatus(int x, int y, int width, int height) {

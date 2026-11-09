@@ -14,6 +14,7 @@ public class NPC_Merchant extends Entity{
         direction = "down";
         speed = 1;
         exp = 3;
+        name = "Merchant";
 
         getImage();
         setDialogue();
