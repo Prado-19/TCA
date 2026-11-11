@@ -1,7 +1,6 @@
 package main;
 
 import entity.Entity;
-import entity.NPC_OldMan;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -23,7 +22,7 @@ public class UI {
     public boolean gameFinished = false;
     public String currentDialogue = "";
     public int commandNum = 0;
-    public BufferedImage screenTiTle, oldMan;
+    public BufferedImage screenTiTle;
     public int playerSlotCol = 0;
     public int playerSlotRow = 0;
     public int npcSlotCol = 0;
@@ -252,8 +251,8 @@ public class UI {
         int width = gp.screenWidth - (gp.tileSize * 6);
         int height = gp.tileSize * 3;
 
-        drawSubWindowFala(x, y, width, height, npc);
-
+        drawSpeakSubWindow(x, y, width, height, npc);
+    
         g2.setFont(C059_40);
         g2.setColor(c1);
         x += gp.tileSize * 3;
@@ -463,7 +462,7 @@ public class UI {
         int y = gp.tileSize * 4;
         int width = gp.tileSize * 3;
         int height = (int) (gp.tileSize * 3.5);
-        drawSubWindow(x, y, width, height);
+        drawSubWindowAlgo(x, y, width, height);
 
         // DESENHAR TEXTOS
         g2.setFont(C059_40);
@@ -508,7 +507,7 @@ public class UI {
         int y = gp.tileSize * 12;
         int width = gp.tileSize * 6;
         int height = gp.tileSize * 2;
-        drawSubWindow(x, y, width, height);
+        drawSubWindowAlgo(x, y, width, height);
         g2.drawString("[ESC] Back", x + gp.tileSize / 2, y + gp.tileSize);
 
         // DESENHAR JANELA DE MOEDAS DO JOGADOR
@@ -516,7 +515,7 @@ public class UI {
         y = gp.tileSize * 12;
         width = gp.tileSize * 6;
         height = gp.tileSize * 2;
-        drawSubWindow(x, y, width, height);
+        drawSubWindowAlgo(x, y, width, height);
         g2.drawString("You Coin: " + gp.player.coin, x + gp.tileSize / 2, y + gp.tileSize);
 
         // DESENHAR JANELA DE PREÇO
@@ -526,7 +525,7 @@ public class UI {
             y = (int) (gp.tileSize * 5.5);
             width = (int) (gp.tileSize * 2.5);
             height = gp.tileSize;
-            drawSubWindow(x, y, width, height);
+            drawSubWindowAlgo(x, y, width, height);
             g2.drawString("Price", x + 10, y + gp.tileSize / 2);
             
             int price = npc.inventory.get(itemIndex).price;
@@ -567,7 +566,7 @@ public class UI {
         y = gp.tileSize * 12;
         width = gp.tileSize * 6;
         height = gp.tileSize * 2;
-        drawSubWindow(x, y, width, height);
+        drawSubWindowAlgo(x, y, width, height);
         g2.drawString("[ESC] Back", x + gp.tileSize / 2, y + gp.tileSize);
 
         // DESENHAR JANELA DE MOEDAS DO JOGADOR
@@ -575,7 +574,7 @@ public class UI {
         y = gp.tileSize * 12;
         width = gp.tileSize * 6;
         height = gp.tileSize * 2;
-        drawSubWindow(x, y, width, height);
+        drawSubWindowAlgo(x, y, width, height);
         g2.drawString("You Coin: " + gp.player.coin, x + gp.tileSize / 2, y + gp.tileSize);
 
         // DESENHAR JANELA DE PREÇO
@@ -585,7 +584,7 @@ public class UI {
             y = (int) (gp.tileSize * 5.5);
             width = (int) (gp.tileSize * 2.5);
             height = gp.tileSize;
-            drawSubWindow(x, y, width, height);
+            drawSubWindowAlgo(x, y, width, height);
             g2.drawString("Price", x + 10, y + gp.tileSize / 2);
             
             int price = gp.player.inventory.get(itemIndex).price;
@@ -609,7 +608,7 @@ public class UI {
         int frameY = gp.tileSize;
         int frameWidth = gp.tileSize * 10;
         int frameHeight = gp.tileSize * 14;
-        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+        drawSubWindowAlgo(frameX, frameY, frameWidth, frameHeight);
 
         switch (subState) {
             case 0:
@@ -840,9 +839,7 @@ public class UI {
         }
     }
 
-
-
-    public void drawSubWindowFala(int x, int y, int width, int height, Entity entity) {
+    public void drawSpeakSubWindow(int x, int y, int width, int height, Entity npc) {
         g2.setColor(c2);
         g2.fillRect(x, y, width, height);
 
@@ -870,20 +867,14 @@ public class UI {
         g2.setStroke(new BasicStroke(5));
         g2.drawRect(x + 13, y + 15, x - 26, height - 30);
 
-        // g2.drawImage(npc.down1, );
-
-        if (entity == npc) {
-            try {
-            oldMan = ImageIO.read(getClass().getResourceAsStream("/res/npc/oldman_down_1.png"));
-            } catch (Exception e) {
-                e.printStackTrace();
+        for (int i = 0; i < gp.npc[1].length; i++) {
+            if (gp.npc[gp.currentMap][i] != null) {
+                g2.drawImage(gp.npc[gp.currentMap][i].down1, x + gp.tileSize / 2, y + gp.tileSize / 2, gp.tileSize * 2, gp.tileSize * 2, null);
             }
-            g2.drawImage(oldMan, x + gp.tileSize / 2, y + gp.tileSize / 2, gp.tileSize * 2, gp.tileSize * 2, null);
         }
-        
     }
 
-    public void drawSubWindow(int x, int y, int width, int height) {
+    public void drawSubWindowAlgo(int x, int y, int width, int height) {
         g2.setColor(c2);
         g2.fillRect(x, y, width, height);
 
@@ -910,8 +901,6 @@ public class UI {
         g2.setColor(c1);
         g2.setStroke(new BasicStroke(5));
         g2.drawRect(x + 13, y + 15, x - 26, height - 30);
-
-        
     }
 
     public void drawSubWindowStatus(int x, int y, int width, int height) {

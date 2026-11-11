@@ -1,6 +1,7 @@
 package main;
 
 import entity.Entity;
+import entity.NPC_OldMan;
 import entity.Player;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -61,7 +62,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public Entity obj[][] = new Entity[maxMap][10];
     public Entity npc[][] = new Entity[maxMap][10];
     public InteractiveTile iTile[][] = new InteractiveTile[maxMap][10];
-    ArrayList<Entity> entityList = new ArrayList<>();
+    public ArrayList<Entity> entityList = new ArrayList<>();
 
     // GAME STATE
     public int gameState;
