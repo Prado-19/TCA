@@ -1,7 +1,6 @@
 package main;
 
 import entity.Entity;
-import entity.NPC_OldMan;
 import entity.Player;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -15,6 +14,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import javax.swing.JPanel;
+
+import ai.PathFinder;
 import tile.TileManager;
 import tile_interactive.InteractiveTile;
 
@@ -51,7 +52,8 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public AssetSetter aSetter = new AssetSetter(this);
     public UI ui = new UI(this);
     public EventHandler eHandler = new EventHandler(this);
-    TileManager tileM = new TileManager(this);
+    public TileManager tileM = new TileManager(this);
+    public PathFinder pFinder = new PathFinder(this);
     Sound music = new Sound();
     Sound se = new Sound();
     Config config = new Config(this);

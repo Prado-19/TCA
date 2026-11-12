@@ -1,7 +1,6 @@
 package main;
 
 import entity.Entity;
-
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
@@ -14,7 +13,7 @@ public class UI {
 
     GamePanel gp;
     Graphics2D g2;
-    Font C059_20, C059_40, C059_60, C059_80;
+    Font C059_20, C059_30, C059_40, C059_60, C059_80;
     Color sombra, c1, c2, c3, c4;
     public boolean messageOn = false;
     ArrayList<String> message = new ArrayList<>();
@@ -38,6 +37,7 @@ public class UI {
         C059_80 = new Font("C059", Font.BOLD, 80);
         C059_60 = new Font("C059", Font.BOLD, 60);
         C059_40 = new Font("C059", Font.BOLD, 40);
+        C059_30 = new Font("C059", Font.BOLD, 30);
         C059_20 = new Font("C059", Font.BOLD, 20);
         sombra = new Color(45, 45, 45);
         c1 = new Color(91, 31, 0);
@@ -255,7 +255,7 @@ public class UI {
     
         g2.setFont(C059_40);
         g2.setColor(c1);
-        x += gp.tileSize * 3;
+        x += gp.tileSize * 3 + gp.tileSize / 3;
         y += gp.tileSize;
 
         for(String line : currentDialogue.split("\n")) {
@@ -340,12 +340,12 @@ public class UI {
 
     public void drawInventory(Entity entity, boolean cursor) {
         // FRAME
-        int frameX = 0;
-        int frameY = 0;
-        int frameWidth = 0;
-        int frameHeight = 0;
-        int slotCol = 0;
-        int slotRow = 0;
+        int frameX;
+        int frameY;
+        int frameWidth;
+        int frameHeight;
+        int slotCol;
+        int slotRow;
 
         if (entity == gp.player) {
             frameX = gp.tileSize * 10;
@@ -601,13 +601,10 @@ public class UI {
     }
 
     public void drawOptionsScreen() {
-        g2.setColor(Color.WHITE);
-        g2.setFont(C059_40);
-
         int frameX = gp.tileSize * 5;
         int frameY = gp.tileSize;
         int frameWidth = gp.tileSize * 10;
-        int frameHeight = gp.tileSize * 14;
+        int frameHeight = gp.tileSize * 12;
         drawSubWindowAlgo(frameX, frameY, frameWidth, frameHeight);
 
         switch (subState) {
@@ -670,19 +667,33 @@ public class UI {
         int textX;
         int textY;
 
-        // TITLE
+        // TÍTULO
         g2.setFont(C059_60);
-        String text = "Options";
+        String text = "OPÇÕES";
         textX = getXforCenteredText(text);
         textY = frameY + (gp.tileSize + (gp.tileSize / 2));
         g2.drawString(text, textX, textY);
 
-        // FULL SCREEN ON/OFF
-        g2.setFont(C059_40);
+        // MÚSICA
+        g2.setFont(C059_30);
         textX = frameX + gp.tileSize;
         textY += gp.tileSize * 2;
-        g2.drawString("Full Screen", textX, textY);
+        g2.drawString("MÚSICA.............", textX, textY);
         if (commandNum == 0) {
+            g2.drawString("→", textX - 40, textY);
+        }
+
+        // EFEITOS SONOROS
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.drawString("SFX......................", textX, textY);
+        if (commandNum == 1) {
+            g2.drawString("→", textX - 40, textY);
+        }
+
+        // TELA CHEIA
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.drawString("TELA CHEIA....", textX, textY);
+        if (commandNum == 2) {
             g2.drawString("→", textX - 40, textY);
             if (gp.keyH.spacePressed == true) {
                 if (gp.fullScreenOn == false) {
@@ -695,23 +706,9 @@ public class UI {
             }
         }
 
-        // MUSIC
+        // CONTROLES
         textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawString("Music", textX, textY);
-        if (commandNum == 1) {
-            g2.drawString("→", textX - 40, textY);
-        }
-
-        // SE
-        textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawString("SE", textX, textY);
-        if (commandNum == 2) {
-            g2.drawString("→", textX - 40, textY);
-        }
-
-        // CONTROL
-        textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawString("Control", textX, textY); 
+        g2.drawString("CONTROLES", textX, textY); 
         if (commandNum == 3) {
             g2.drawString("→", textX - 40, textY);
             if (gp.keyH.spacePressed == true) {
@@ -720,9 +717,9 @@ public class UI {
             }
         }
         
-        // END GAME
+        // FIM DE JOGO
         textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawString("End Game", textX, textY);
+        g2.drawString("FIM DE JOGO", textX, textY);
         if (commandNum == 4) {
             g2.drawString("→", textX - 40, textY);
             if (gp.keyH.spacePressed == true) {
@@ -731,9 +728,9 @@ public class UI {
             }
         }
 
-        // BACK
-        textY += (gp.tileSize * 3) + (gp.tileSize / 2);
-        g2.drawString("Back", textX, textY);
+        // VOLTAR
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.drawString("VOLTAR", textX, textY);
         if (commandNum == 5) {
             g2.drawString("→", textX - 40, textY);
             if (gp.keyH.spacePressed == true) {
@@ -742,26 +739,37 @@ public class UI {
             }
         }
 
-        // FULL SCREEN CHECK BOX
-        textX = frameX + gp.tileSize * 6;
+        // VOLUME DA MÚSICA
+        textX = frameX + gp.tileSize * 5 + gp.tileSize / 2;
         textY = frameY + gp.tileSize * 3;
-        g2.setStroke(new BasicStroke(3));
-        g2.drawRect(textX, textY, gp.tileSize / 2, gp.tileSize / 2);
+        g2.setFont(new Font("SansSerif", Font.PLAIN, 30));
+        g2.drawString("\u25C0", textX - gp.tileSize + gp.tileSize / 2, textY + gp.tileSize / 2 - 10);
+        g2.drawString("\u25B6", textX + gp.tileSize * 2 + 46, textY + gp.tileSize / 2 - 10);
+        g2.drawRect(textX, textY, 160, gp.tileSize / 2);
+        int volumeWidth = 32 * gp.music.volumeScale;
+        g2.fillRect(textX, textY, volumeWidth, gp.tileSize / 2);
+
+        // VOLUME DOS EFEITOS SONOROS
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.setFont(new Font("SansSerif", Font.PLAIN, 30));
+        g2.drawString("\u25C0", textX - gp.tileSize + gp.tileSize / 2, textY + gp.tileSize / 2 - 10);
+        g2.drawString("\u25B6", textX + gp.tileSize * 2 + 46, textY + gp.tileSize / 2 - 10);
+        g2.drawRect(textX, textY, 160, gp.tileSize / 2);
+        volumeWidth = 32 * gp.se.volumeScale;
+        g2.fillRect(textX, textY, volumeWidth, gp.tileSize / 2);
+
+        // TELA CHEIA ON/OFF
+        textY += gp.tileSize * 2;
+        g2.setFont(new Font("SansSerif", Font.PLAIN, 30));
+        g2.drawString("\u25C0", textX - gp.tileSize + gp.tileSize / 2, textY - 10);
+        g2.drawString("\u25B6", textX + gp.tileSize * 2 + 46, textY - 10);
         if (gp.fullScreenOn == true) {
-            g2.fillRect(textX, textY, gp.tileSize / 2, gp.tileSize / 2);
+            g2.setFont(C059_40);
+            g2.drawString("  ON", textX + gp.tileSize / 2 - 10, textY);
+        } else {
+            g2.setFont(C059_40);
+            g2.drawString(" OFF", textX  + gp.tileSize / 2 - 8, textY);
         }
-
-        // MUSIC VOLUME
-        textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawRect(textX, textY, 120, gp.tileSize / 2);
-        int volumeWidth = 24 * gp.music.volumeScale;
-        g2.fillRect(textX, textY, volumeWidth, gp.tileSize / 2);
-
-        // SE VOLUME
-        textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawRect(textX, textY, 120, gp.tileSize / 2);
-        volumeWidth = 24 * gp.se.volumeScale;
-        g2.fillRect(textX, textY, volumeWidth, gp.tileSize / 2);
 
         gp.config.saveConfig();
     }
@@ -883,24 +891,24 @@ public class UI {
         g2.drawRect(x, y, width, height);
         g2.drawRect(x + 13, y + 15, width - 26, height - 30);
 
-        g2.setColor(Color.GREEN);
-        int[] xPoints3 = {x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18};
-        int[] yPoints3 = {y + 20, y + 20, y + 25};
-        int nPoints3 = 3;
-        g2.drawPolygon(xPoints3, yPoints3, nPoints3);
+        // g2.setColor(Color.GREEN);
+        // int[] xPoints3 = {x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18};
+        // int[] yPoints3 = {y + 20, y + 20, y + 25};
+        // int nPoints3 = 3;
+        // g2.drawPolygon(xPoints3, yPoints3, nPoints3);
 
-        g2.setColor(Color.CYAN);
-        int[] xPoints4 = {x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 18};
-        int[] yPoints4 = {y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 25};
-        int nPoints4 = 3;
-        g2.drawPolygon(xPoints4, yPoints4, nPoints4);
+        // g2.setColor(Color.CYAN);
+        // int[] xPoints4 = {x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 18};
+        // int[] yPoints4 = {y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 25};
+        // int nPoints4 = 3;
+        // g2.drawPolygon(xPoints4, yPoints4, nPoints4);
 
-        g2.setColor(c3);
-        g2.fillRect(x + 13, y + 15, x - 26, height - 30);
+        // g2.setColor(c3);
+        // g2.fillRect(x + 13, y + 15, x - 26, height - 30);
 
-        g2.setColor(c1);
-        g2.setStroke(new BasicStroke(5));
-        g2.drawRect(x + 13, y + 15, x - 26, height - 30);
+        // g2.setColor(c1);
+        // g2.setStroke(new BasicStroke(5));
+        // g2.drawRect(x + 13, y + 15, x - 26, height - 30);
     }
 
     public void drawSubWindowStatus(int x, int y, int width, int height) {

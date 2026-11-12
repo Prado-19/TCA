@@ -25,6 +25,7 @@ public class Entity {
     public String direction = "down"; // direção inicial das entidades
     int dialogueIndex = 0;
     public boolean collisionOn = false;
+    public boolean onPath = false;
 
     // CONTADOR SPRITE
     public int actionLockCounter = 0;
@@ -59,6 +60,74 @@ public class Entity {
         this.gp = gp;
     }
 
+    public void searchPath(int goalCol, int goalRow) {
+        int startCol = (worldX + solidArea.x) / gp.tileSize;
+        int startRow = (worldY + solidArea.y) / gp.tileSize;
+
+        gp.pFinder.setNodes(startCol, startRow, goalCol, goalRow, this);
+
+        if (gp.pFinder.search() == true) {
+            int nextX = gp.pFinder.pathList.get(0).col * gp.tileSize;
+            int nextY = gp.pFinder.pathList.get(0).row * gp.tileSize;
+
+            int enLeftX = worldX + solidArea.x;
+            int enRightX = worldX + solidArea.x + solidArea.width;
+            int enTopY = worldY + solidArea.y;
+            int enBottomY = worldY + solidArea.y + solidArea.height;
+
+            if (enTopY > nextY && enLeftX >= nextX && enRightX < nextX + gp.tileSize) {
+                direction = "up";
+            } else if (enTopY < nextY && enLeftX >= nextX && enRightX < nextX + gp.tileSize) {
+                direction = "down";
+            } else if (enTopY >= nextY && enBottomY <= nextY + gp.tileSize) {
+                if (enLeftX > nextX) {
+                    direction = "left";
+                }
+                if (enLeftX < nextX) {
+                    direction = "right";
+                }
+            } else if (enTopY > nextY && enLeftX > nextX) {
+                direction = "up";
+                checkCollision();
+                if (collisionOn == true) {
+                    direction = "left";
+                }
+            } else if (enTopY > nextY && enLeftX < nextX) {
+                direction = "up";
+                checkCollision();
+                if (collisionOn == true) {
+                    direction = "right";
+                }
+            } else if (enTopY < nextY && enLeftX > nextX) {
+                direction = "down";
+                checkCollision();
+                if (collisionOn == true) {
+                    direction = "left";
+                }
+            } else if (enTopY < nextY && enLeftX < nextX) {
+                direction = "down";
+                checkCollision();
+                if (collisionOn == true) {
+                    direction = "right";
+                }
+            }
+            // ON && CAMINHO DO NPC ESPEFICIO || OFF && CAMINHO DO NPC PARA O JOGADOR || ON && CAMINHO DO NPC PARA O JOGADOR
+            // int nextCol = gp.pFinder.pathList.get(0).col;
+            // int nextRow = gp.pFinder.pathList.get(0).row;
+            // if (nextCol == goalCol && nextRow == goalRow) {
+            //     onPath = false;
+            // }
+        }
+    }
+
+    public void checkCollision() {
+        collisionOn = false;
+        gp.cChecker.checkTile(this);
+        gp.cChecker.checkObject(this, false);
+        gp.cChecker.checkPlayer(this);
+        gp.cChecker.checkEntity(this, gp.iTile);
+    }
+
     public void speak() {
         if (dialogues[dialogueIndex] == null) {
             dialogueIndex = 0;
@@ -86,19 +155,13 @@ public class Entity {
     }
 
     public void setAction() {
-
     }
 
     public void update() {
         setAction();
+        checkCollision();
 
-        collisionOn = false;
-        gp.cChecker.checkTile(this);
-        gp.cChecker.checkObject(this, false);
-        gp.cChecker.checkPlayer(this);
-        gp.cChecker.checkEntity(this, gp.iTile);
-
-        // IF COLLISION IS FLASE, PLAYER CAN MOVE
+        // IF COLLISION IS FALSE, CAN MOVE
         if (collisionOn == false) {
             switch (direction) {
                 case "up":

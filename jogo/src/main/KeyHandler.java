@@ -444,52 +444,52 @@ public class KeyHandler implements KeyListener {
         }
         if (code == KeyEvent.VK_A) {
             if (gp.ui.subState == 0) {
-                if (gp.ui.commandNum == 1 && gp.music.volumeScale > 0) {
+                if (gp.ui.commandNum == 0 && gp.music.volumeScale > 0) {
                     gp.music.volumeScale--;
                     gp.music.checkVolume();
                 }
             }
             if (gp.ui.subState == 0) {
-                if (gp.ui.commandNum == 2 && gp.se.volumeScale > 0) {
+                if (gp.ui.commandNum == 1 && gp.se.volumeScale > 0) {
                     gp.se.volumeScale--;
                 }
             }
         }
         if (code == KeyEvent.VK_D) {
             if (gp.ui.subState == 0) {
-                if (gp.ui.commandNum == 1 && gp.music.volumeScale < 5) {
+                if (gp.ui.commandNum == 0 && gp.music.volumeScale < 5) {
                     gp.music.volumeScale++;
                     gp.music.checkVolume();
                 }
             }
             if (gp.ui.subState == 0) {
-                if (gp.ui.commandNum == 2 && gp.se.volumeScale < 5) {
+                if (gp.ui.commandNum == 1 && gp.se.volumeScale < 5) {
                     gp.se.volumeScale++;
                 }
             }
         }
         if (code == KeyEvent.VK_LEFT) {
             if (gp.ui.subState == 0) {
-                if (gp.ui.commandNum == 1 && gp.music.volumeScale > 0) {
+                if (gp.ui.commandNum == 0 && gp.music.volumeScale > 0) {
                     gp.music.volumeScale--;
                     gp.music.checkVolume();
                 }
             }
             if (gp.ui.subState == 0) {
-                if (gp.ui.commandNum == 2 && gp.se.volumeScale > 0) {
+                if (gp.ui.commandNum == 1 && gp.se.volumeScale > 0) {
                     gp.se.volumeScale--;
                 }
             }
         }
         if (code == KeyEvent.VK_RIGHT) {
             if (gp.ui.subState == 0) {
-                if (gp.ui.commandNum == 1 && gp.music.volumeScale < 5) {
+                if (gp.ui.commandNum == 0 && gp.music.volumeScale < 5) {
                     gp.music.volumeScale++;
                     gp.music.checkVolume();
                 }
             }
             if (gp.ui.subState == 0) {
-                if (gp.ui.commandNum == 2 && gp.se.volumeScale < 5) {
+                if (gp.ui.commandNum == 1 && gp.se.volumeScale < 5) {
                     gp.se.volumeScale++;
                 }
             }
