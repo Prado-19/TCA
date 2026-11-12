@@ -55,7 +55,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public TileManager tileM = new TileManager(this);
     public PathFinder pFinder = new PathFinder(this);
     Sound music = new Sound();
-    Sound se = new Sound();
+    public Sound se = new Sound();
     Config config = new Config(this);
     Thread gameThread;
 

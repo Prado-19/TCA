@@ -34,19 +34,23 @@ public class Sound {
         } catch (Exception e) {
         }
     }
+
     public void play() {
         clip.start();
     }
+
     public void loop() {
         clip.loop(clip.LOOP_CONTINUOUSLY);
     }
+
     public void stop() {
         clip.stop();
     }
+
     public void checkVolume() {
         switch (volumeScale) {
             case 0:
-                volume = -80f;
+                volume = -80;
                 break;
             case 1:
                 volume = -20;
@@ -55,13 +59,13 @@ public class Sound {
                 volume = -12;
                 break;
             case 3:
-                volume = -5f;
+                volume = -5;
                 break;
             case 4:
-                volume = 1f;
+                volume = 1;
                 break;
             case 5:
-                volume = 6f;
+                volume = 6;
                 break;
         }
         fc.setValue(volume);

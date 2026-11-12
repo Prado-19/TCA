@@ -399,6 +399,7 @@ public class KeyHandler implements KeyListener {
     public void optionsState(int code) {
         if (code == KeyEvent.VK_ESCAPE) {
             gp.gameState = gp.playState;
+            gp.ui.commandNum = 0;
         }
         if (code == KeyEvent.VK_SPACE) {
             spacePressed = true;
@@ -407,7 +408,7 @@ public class KeyHandler implements KeyListener {
         int maxCommandNum = 0;
         switch (gp.ui.subState) {
             case 0:
-                maxCommandNum = 5;
+                maxCommandNum = 4;
                 break;
             case 3:
                 maxCommandNum = 1;
@@ -448,10 +449,17 @@ public class KeyHandler implements KeyListener {
                     gp.music.volumeScale--;
                     gp.music.checkVolume();
                 }
-            }
-            if (gp.ui.subState == 0) {
                 if (gp.ui.commandNum == 1 && gp.se.volumeScale > 0) {
-                    gp.se.volumeScale--;
+                        gp.se.volumeScale--;
+                }
+                if (gp.ui.commandNum == 2) {
+                    if (gp.fullScreenOn == false) {
+                        gp.fullScreenOn = true;
+                    }
+                    else if (gp.fullScreenOn == true) {
+                        gp.fullScreenOn = false;
+                    }
+                    gp.ui.subState = 1;
                 }
             }
         }
@@ -461,10 +469,17 @@ public class KeyHandler implements KeyListener {
                     gp.music.volumeScale++;
                     gp.music.checkVolume();
                 }
-            }
-            if (gp.ui.subState == 0) {
                 if (gp.ui.commandNum == 1 && gp.se.volumeScale < 5) {
                     gp.se.volumeScale++;
+                }
+                if (gp.ui.commandNum == 2) {
+                    if (gp.fullScreenOn == false) {
+                        gp.fullScreenOn = true;
+                    }
+                    else if (gp.fullScreenOn == true) {
+                        gp.fullScreenOn = false;
+                    }
+                    gp.ui.subState = 1;
                 }
             }
         }
@@ -474,10 +489,17 @@ public class KeyHandler implements KeyListener {
                     gp.music.volumeScale--;
                     gp.music.checkVolume();
                 }
-            }
-            if (gp.ui.subState == 0) {
                 if (gp.ui.commandNum == 1 && gp.se.volumeScale > 0) {
                     gp.se.volumeScale--;
+                }
+                if (gp.ui.commandNum == 2) {
+                    if (gp.fullScreenOn == false) {
+                        gp.fullScreenOn = true;
+                    }
+                    else if (gp.fullScreenOn == true) {
+                        gp.fullScreenOn = false;
+                    }
+                    gp.ui.subState = 1;
                 }
             }
         }
@@ -487,10 +509,17 @@ public class KeyHandler implements KeyListener {
                     gp.music.volumeScale++;
                     gp.music.checkVolume();
                 }
-            }
-            if (gp.ui.subState == 0) {
                 if (gp.ui.commandNum == 1 && gp.se.volumeScale < 5) {
                     gp.se.volumeScale++;
+                }
+                if (gp.ui.commandNum == 2) {
+                    if (gp.fullScreenOn == false) {
+                        gp.fullScreenOn = true;
+                    }
+                    else if (gp.fullScreenOn == true) {
+                        gp.fullScreenOn = false;
+                    }
+                    gp.ui.subState = 1;
                 }
             }
         }

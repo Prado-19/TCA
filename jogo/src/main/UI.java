@@ -21,7 +21,7 @@ public class UI {
     public boolean gameFinished = false;
     public String currentDialogue = "";
     public int commandNum = 0;
-    public BufferedImage screenTiTle;
+    public BufferedImage screenTiTle, image, arrow;
     public int playerSlotCol = 0;
     public int playerSlotRow = 0;
     public int npcSlotCol = 0;
@@ -109,6 +109,12 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
 
+        try {
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow-white.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
         // MENU
         g2.setFont(C059_40);
         text = "NOVO JOGO";
@@ -121,7 +127,7 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
         if (commandNum == 0) {
-            g2.drawString("→", x - gp.tileSize, y);
+            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
 
         text = "CARREGAR JOGO";
@@ -134,7 +140,7 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
         if (commandNum == 1) {
-            g2.drawString("→", x - gp.tileSize, y);
+            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
 
         text = "OPÇÕES";
@@ -146,7 +152,7 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
         if (commandNum == 2) {
-            g2.drawString("→", x - gp.tileSize, y);
+            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
 
         text = "SAIR";
@@ -158,7 +164,7 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
         if (commandNum == 3) {
-            g2.drawString("→", x - gp.tileSize, y);
+            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
     }
 
@@ -427,7 +433,29 @@ public class UI {
         
     }
 
+    public void drawOptionsScreen() {
+        int frameX = gp.tileSize * 5;
+        int frameY = gp.tileSize;
+        int frameWidth = gp.tileSize * 10;
+        int frameHeight = gp.tileSize * 12;
+        drawSubWindowAlgo(frameX, frameY, frameWidth, frameHeight);
 
+        switch (subState) {
+            case 0:
+                optionsTop(frameX, frameY);
+                break;
+            case 1:
+                optionsFullScreenNotification(frameX, frameY);
+                break;
+            case 2:
+                optionsControl(frameX, frameY);
+                break;
+            case 3:
+                optionsEndGameConfimation(frameX, frameY);
+                break;
+        }
+        gp.keyH.spacePressed = false;
+    }
 
     public void drawTransition() {
         counter++;
@@ -453,6 +481,8 @@ public class UI {
         }
         gp.keyH.spacePressed = false;
     }
+
+
 
     public void tradeSelect() {
         drawDialogueScreen(npc);
@@ -600,68 +630,7 @@ public class UI {
         }
     }
 
-    public void drawOptionsScreen() {
-        int frameX = gp.tileSize * 5;
-        int frameY = gp.tileSize;
-        int frameWidth = gp.tileSize * 10;
-        int frameHeight = gp.tileSize * 12;
-        drawSubWindowAlgo(frameX, frameY, frameWidth, frameHeight);
 
-        switch (subState) {
-            case 0:
-                optionsTop(frameX, frameY);
-                break;
-            case 1:
-                optionsFullScreenNotification(frameX, frameY);
-                break;
-            case 2:
-                optionsControl(frameX, frameY);
-                break;
-            case 3:
-                optionsEndGameConfimation(frameX, frameY);
-                break;
-        }
-        gp.keyH.spacePressed = false;
-    }
-    
-    public void optionsEndGameConfimation(int frameX, int frameY) {
-        int textX = frameX + gp.tileSize;
-        int textY = frameY + gp.tileSize * 3;
-
-        currentDialogue = "Quit the game and return \nto the title screen?";
-
-        for(String line : currentDialogue.split("\n")) {
-            g2.drawString(line, textX, textY);
-            textY += 40;
-        }
-
-        // YES
-        String text = "Yes";
-        textX = getXforCenteredText(text);
-        textY = frameY + (gp.tileSize * 10);
-        g2.drawString(text, textX, textY);
-        if (commandNum == 0) {
-            g2.drawString("→", textX - 40, textY);
-            if (gp.keyH.spacePressed == true) {
-                subState = 0;
-                gp.gameState = gp.titleState;
-                gp.stopMusic();
-            }
-        }
-
-        // NO
-        text = "No";
-        textX = getXforCenteredText(text);
-        textY = frameY + (gp.tileSize * 11);
-        g2.drawString(text, textX, textY);
-        if (commandNum == 1) {
-            g2.drawString("→", textX - 40, textY);
-            if (gp.keyH.spacePressed == true) {
-                subState = 0;
-                commandNum = 4;
-            }
-        }
-    }
 
     public void optionsTop(int frameX, int frameY) {
         int textX;
@@ -674,43 +643,104 @@ public class UI {
         textY = frameY + (gp.tileSize + (gp.tileSize / 2));
         g2.drawString(text, textX, textY);
 
+        // IMAGEM SETA
+        try {
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
         // MÚSICA
         g2.setFont(C059_30);
         textX = frameX + gp.tileSize;
         textY += gp.tileSize * 2;
-        g2.drawString("MÚSICA.............", textX, textY);
+        g2.drawString("MÚSICA:", textX + gp.tileSize / 2, textY);
+        try {
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        g2.drawImage(image, textX - gp.tileSize / 6, textY - 31, 40, 40, null);
         if (commandNum == 0) {
-            g2.drawString("→", textX - 40, textY);
+            g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
         }
 
         // EFEITOS SONOROS
         textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawString("SFX......................", textX, textY);
+        g2.drawString("SFX",  textX + gp.tileSize / 2, textY);
+        switch (gp.se.volumeScale) {
+            case 0 -> {
+                try {
+                    image = ImageIO.read(getClass().getResourceAsStream("/res/icon/sound-0.png"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+            case 1 -> {
+                try {
+                    image = ImageIO.read(getClass().getResourceAsStream("/res/icon/sound-1.png"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+            case 2 -> {
+                try {
+                    image = ImageIO.read(getClass().getResourceAsStream("/res/icon/sound-1.png"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+            case 3 -> {
+                try {
+                    image = ImageIO.read(getClass().getResourceAsStream("/res/icon/sound-2.png"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+            case 4 -> {
+                try {
+                    image = ImageIO.read(getClass().getResourceAsStream("/res/icon/sound-2.png"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+            case 5 -> {
+                try {
+                    image = ImageIO.read(getClass().getResourceAsStream("/res/icon/sound-3.png"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        g2.drawImage(image, textX - gp.tileSize / 6, textY - 31, 40, 40, null);
         if (commandNum == 1) {
-            g2.drawString("→", textX - 40, textY);
+            g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
         }
 
         // TELA CHEIA
         textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawString("TELA CHEIA....", textX, textY);
+        g2.drawString("TELA CHEIA",  textX + gp.tileSize / 2, textY);
+        try {
+            image = ImageIO.read(getClass().getResourceAsStream("/res/icon/screen.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        g2.drawImage(image, textX - gp.tileSize / 6, textY - 31, 40, 40, null);
         if (commandNum == 2) {
-            g2.drawString("→", textX - 40, textY);
-            if (gp.keyH.spacePressed == true) {
-                if (gp.fullScreenOn == false) {
-                     gp.fullScreenOn = true;
-                }
-                else if (gp.fullScreenOn == true) {
-                    gp.fullScreenOn = false;
-                }
-                subState = 1;
-            }
+            g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
         }
 
         // CONTROLES
         textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawString("CONTROLES", textX, textY); 
+        g2.drawString("CONTROLES", textX + gp.tileSize / 2, textY); 
+        try {
+            image = ImageIO.read(getClass().getResourceAsStream("/res/icon/control.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        g2.drawImage(image, textX - gp.tileSize / 6, textY - 31, 40, 40, null);
         if (commandNum == 3) {
-            g2.drawString("→", textX - 40, textY);
+            g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
             if (gp.keyH.spacePressed == true) {
                 subState = 2;
                 commandNum = 0;
@@ -721,87 +751,105 @@ public class UI {
         textY += gp.tileSize + (gp.tileSize / 2);
         g2.drawString("FIM DE JOGO", textX, textY);
         if (commandNum == 4) {
-            g2.drawString("→", textX - 40, textY);
+            g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
             if (gp.keyH.spacePressed == true) {
                 subState = 3;
                 commandNum = 0;
             }
         }
 
-        // VOLTAR
-        textY += gp.tileSize + (gp.tileSize / 2);
-        g2.drawString("VOLTAR", textX, textY);
-        if (commandNum == 5) {
-            g2.drawString("→", textX - 40, textY);
-            if (gp.keyH.spacePressed == true) {
-                gp.gameState = gp.playState;
-                commandNum = 0;
-            }
-        }
-
         // VOLUME DA MÚSICA
-        textX = frameX + gp.tileSize * 5 + gp.tileSize / 2;
+        textX = frameX + gp.tileSize * 6;
         textY = frameY + gp.tileSize * 3;
         g2.setFont(new Font("SansSerif", Font.PLAIN, 30));
-        g2.drawString("\u25C0", textX - gp.tileSize + gp.tileSize / 2, textY + gp.tileSize / 2 - 10);
-        g2.drawString("\u25B6", textX + gp.tileSize * 2 + 46, textY + gp.tileSize / 2 - 10);
-        g2.drawRect(textX, textY, 160, gp.tileSize / 2);
+        g2.drawString("\u25C0", textX, textY + gp.tileSize / 2 - 8);
+        g2.drawString("\u25B6", textX + gp.tileSize * 3 + gp.tileSize / 6, textY + gp.tileSize / 2 - 8);
+        g2.drawRect(textX + gp.tileSize / 2, textY, 160, gp.tileSize / 2);
         int volumeWidth = 32 * gp.music.volumeScale;
-        g2.fillRect(textX, textY, volumeWidth, gp.tileSize / 2);
+        g2.fillRect(textX + gp.tileSize / 2, textY, volumeWidth, gp.tileSize / 2);
 
         // VOLUME DOS EFEITOS SONOROS
         textY += gp.tileSize + (gp.tileSize / 2);
-        g2.setFont(new Font("SansSerif", Font.PLAIN, 30));
-        g2.drawString("\u25C0", textX - gp.tileSize + gp.tileSize / 2, textY + gp.tileSize / 2 - 10);
-        g2.drawString("\u25B6", textX + gp.tileSize * 2 + 46, textY + gp.tileSize / 2 - 10);
-        g2.drawRect(textX, textY, 160, gp.tileSize / 2);
+        g2.drawString("\u25C0", textX, textY + gp.tileSize / 2 - 8);
+        g2.drawString("\u25B6", textX + gp.tileSize * 3 + gp.tileSize / 6, textY + gp.tileSize / 2 - 8);
+        g2.drawRect(textX + gp.tileSize / 2, textY, 160, gp.tileSize / 2);
         volumeWidth = 32 * gp.se.volumeScale;
-        g2.fillRect(textX, textY, volumeWidth, gp.tileSize / 2);
+        g2.fillRect(textX + gp.tileSize / 2, textY, volumeWidth, gp.tileSize / 2);
 
         // TELA CHEIA ON/OFF
-        textY += gp.tileSize * 2;
-        g2.setFont(new Font("SansSerif", Font.PLAIN, 30));
-        g2.drawString("\u25C0", textX - gp.tileSize + gp.tileSize / 2, textY - 10);
-        g2.drawString("\u25B6", textX + gp.tileSize * 2 + 46, textY - 10);
+        textY += gp.tileSize + (gp.tileSize / 2);
+        g2.drawString("\u25C0", textX, textY + gp.tileSize / 2 - 5);
+        g2.drawString("\u25B6", textX + gp.tileSize * 3 + gp.tileSize / 6, textY + gp.tileSize / 2 - 5);
+        g2.setFont(C059_30);
         if (gp.fullScreenOn == true) {
-            g2.setFont(C059_40);
-            g2.drawString("  ON", textX + gp.tileSize / 2 - 10, textY);
+            g2.drawString(" ON", textX + gp.tileSize + gp.tileSize / 4, textY + gp.tileSize / 2);
         } else {
-            g2.setFont(C059_40);
-            g2.drawString(" OFF", textX  + gp.tileSize / 2 - 8, textY);
+            g2.drawString("OFF", textX + gp.tileSize + gp.tileSize / 4, textY + gp.tileSize / 2);
         }
 
         gp.config.saveConfig();
+    }
+
+    public void optionsFullScreenNotification(int frameX, int frameY) {
+        int textX = frameX + gp.tileSize;
+        int textY = frameY + gp.tileSize * 3;
+
+        g2.setFont(C059_30);
+        currentDialogue = "A ALTERAÇÃO SERÁ APLICADA\nAPÓS REINICIAR O JOGO.";
+
+        for (String line : currentDialogue.split("\n")) {
+            g2.drawString(line, textX, textY);
+            textY += 40;
+        }
+ 
+        // VOLTAR
+        textY = frameY + (gp.tileSize * 11);
+        g2.drawString("VOLTAR", textX, textY);
+        try {
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        g2.drawImage(arrow, textX - 40, textY - 31, 40, 40, null);
+        if (gp.keyH.spacePressed == true) {
+            subState = 0;
+        }
     }
 
     public void optionsControl(int frameX, int frameY) {
         int textX;
         int textY;
 
-        // TITLE
+        // IMAGEM SETA
+        try {
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        // TÍTULO
         g2.setFont(C059_60);
-        String text = "Control";
+        String text = "CONTROLES";
         textX = getXforCenteredText(text);
-        textY = frameY + gp.tileSize;
+        textY = frameY + (gp.tileSize + (gp.tileSize / 2));
         g2.drawString(text, textX, textY);
 
-        // CONTROL
-        g2.setFont(C059_40);
+        // CONTROLE
+        g2.setFont(C059_30);
         textX = frameX + gp.tileSize;
         textY += gp.tileSize * 2;
-        g2.drawString("Move", textX, textY);
+        g2.drawString("MOVIMENTAÇÃO", textX, textY);
         textY += gp.tileSize;
-        g2.drawString("Confirm", textX, textY);
+        g2.drawString("CONFIRMAR", textX, textY);
         textY += gp.tileSize;
-        g2.drawString("Character Screen", textX, textY);
+        g2.drawString("STATUS", textX, textY);
         textY += gp.tileSize;
-        g2.drawString("Pause", textX, textY);
+        g2.drawString("PAUSAR", textX, textY);
         textY += gp.tileSize;
-        g2.drawString("Options", textX, textY);
+        g2.drawString("OPÇÕES", textX, textY);
 
         textX = frameX + gp.tileSize * 7;
-        textY = frameY + gp.tileSize * 2;
-        textY += gp.tileSize;
+        textY = frameY + ((gp.tileSize * 3) + (gp.tileSize / 2));
         g2.drawString("WASD", textX, textY);
         textY += gp.tileSize;
         g2.drawString("SPACE", textX, textY);
@@ -812,12 +860,12 @@ public class UI {
         textY += gp.tileSize;
         g2.drawString("ESC", textX, textY);
 
-        // BACK
+        // VOLTAR
         textX = frameX + gp.tileSize;
-        textY = frameY + (gp.tileSize * 13);
-        g2.drawString("Back", textX, textY);
+        textY = frameY + (gp.tileSize * 11);
+        g2.drawString("VOLTAR", textX, textY);
         if (commandNum == 0) {
-            g2.drawString("→", textX - 40, textY);
+            g2.drawImage(arrow, textX - 40, textY - 31, 40, 40, null);
             if (gp.keyH.spacePressed == true) {
                 subState = 0;
                 commandNum = 3;
@@ -825,24 +873,49 @@ public class UI {
         }
     }
 
-    public void optionsFullScreenNotification(int frameX, int frameY) {
+    public void optionsEndGameConfimation(int frameX, int frameY) {
         int textX = frameX + gp.tileSize;
         int textY = frameY + gp.tileSize * 3;
 
-        currentDialogue = "The change will take effect \nafter restarting the game";
+        g2.setFont(C059_30);
+        currentDialogue = "SAIR DO JOGO E RETORNAR À\nTELA DE TÍTULO?";
 
-        for (String line : currentDialogue.split("\n")) {
+        for(String line : currentDialogue.split("\n")) {
             g2.drawString(line, textX, textY);
             textY += 40;
         }
 
-        // BACK
-        textY = frameY + (gp.tileSize * 13);
-        g2.drawString("Back", textX, textY);
+        // IMAGEM SETA
+        try {
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        // SIM
+        String text = "SIM";
+        textX = getXforCenteredText(text);
+        textY = frameY + (gp.tileSize * 10);
+        g2.drawString(text, textX, textY);
         if (commandNum == 0) {
-            g2.drawString("→", textX - 40, textY);
+            g2.drawImage(arrow, textX - 40, textY - 31, 40, 40, null);
             if (gp.keyH.spacePressed == true) {
                 subState = 0;
+                gp.gameState = gp.titleState;
+                gp.stopMusic();
+            }
+        }
+
+        // NÃO
+        text = "NÃO";
+        textX = getXforCenteredText(text);
+        textY = frameY + (gp.tileSize * 11);
+        g2.drawString(text, textX, textY);
+        if (commandNum == 1) {
+            g2.drawImage(arrow, textX - 40, textY - 31, 40, 40, null);
+            if (gp.keyH.spacePressed == true) {
+                subState = 0;
+                commandNum = 4;
             }
         }
     }
