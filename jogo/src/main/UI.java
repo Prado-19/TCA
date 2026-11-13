@@ -412,7 +412,7 @@ public class UI {
             int dFrameX = frameX;
             int dFrameY = frameY + frameHeight + (gp.tileSize / 2);
             int dFrameWidth = frameWidth;
-            int dFrameHeight = gp.tileSize;
+            int dFrameHeight = gp.tileSize + gp.tileSize / 2;
             
             // DRAW DESCRIPTION TEXT
             int textX = dFrameX + 20;
@@ -428,6 +428,11 @@ public class UI {
                     g2.drawString(line, textX, textY + gp.tileSize / 2);
                     textY += 30;
                 }
+                int price = entity.inventory.get(itemIndex).price;
+                String text = "" + price;
+                textY += gp.tileSize;
+                g2.drawString("Preço:", textX, textY);
+                g2.drawString(text, textX + gp.tileSize + gp.tileSize / 4, textY);
             }
         }
         
@@ -438,7 +443,7 @@ public class UI {
         int frameY = gp.tileSize;
         int frameWidth = gp.tileSize * 10;
         int frameHeight = gp.tileSize * 12;
-        drawSubWindowAlgo(frameX, frameY, frameWidth, frameHeight);
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
 
         switch (subState) {
             case 0:
@@ -482,45 +487,50 @@ public class UI {
         gp.keyH.spacePressed = false;
     }
 
-
-
     public void tradeSelect() {
         drawDialogueScreen(npc);
 
         // DESENHAR JANELA
-        int x = gp.tileSize * 15;
+        int x = gp.tileSize * 13;
         int y = gp.tileSize * 4;
-        int width = gp.tileSize * 3;
+        int width = gp.tileSize * 4;
         int height = (int) (gp.tileSize * 3.5);
-        drawSubWindowAlgo(x, y, width, height);
+        drawSubWindow(x, y, width, height);
+
+        // IMAGEM SETA
+        try {
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         // DESENHAR TEXTOS
-        g2.setFont(C059_40);
-        x += gp.tileSize;
+        g2.setFont(C059_30);
+        x += gp.tileSize / 2 + gp.tileSize / 3;
         y += gp.tileSize;
-        g2.drawString("Buy", x, y);
+        g2.drawString("Comprar", x, y);
         if (commandNum == 0) {
-            g2.drawString("→", x - gp.tileSize / 2, y);
+            g2.drawImage(arrow, x - 40, y - 26, gp.tileSize / 2, gp.tileSize / 2, null);
             if (gp.keyH.spacePressed == true) {
                 subState = 1;
             }
         }
         y += gp.tileSize;
-        g2.drawString("Sell", x, y);
+        g2.drawString("Vender", x, y);
         if (commandNum == 1) {
-            g2.drawString("→", x - gp.tileSize / 2, y);
+            g2.drawImage(arrow, x - 40, y - 26, gp.tileSize / 2, gp.tileSize / 2, null);
             if (gp.keyH.spacePressed == true) {
                 subState = 2;
             }
         }
         y += gp.tileSize;
-        g2.drawString("Leave", x, y);
+        g2.drawString("Voltar", x, y);
         if (commandNum == 2) {
-            g2.drawString("→", x - gp.tileSize / 2, y);
+            g2.drawImage(arrow, x - 40, y - 26, gp.tileSize / 2, gp.tileSize / 2, null);
             if (gp.keyH.spacePressed == true) {
                 commandNum = 0;
                 gp.gameState = gp.dialogueState;
-                currentDialogue = "Come again.";
+                currentDialogue = "Volte Sempre.";
             }
         }
     }
@@ -537,31 +547,23 @@ public class UI {
         int y = gp.tileSize * 12;
         int width = gp.tileSize * 6;
         int height = gp.tileSize * 2;
-        drawSubWindowAlgo(x, y, width, height);
-        g2.drawString("[ESC] Back", x + gp.tileSize / 2, y + gp.tileSize);
+        drawSubWindow(x, y, width, height);
+        g2.drawString("[ESC] Voltar", x + gp.tileSize / 2, y + gp.tileSize);
 
         // DESENHAR JANELA DE MOEDAS DO JOGADOR
         x = gp.tileSize * 10;
         y = gp.tileSize * 12;
         width = gp.tileSize * 6;
         height = gp.tileSize * 2;
-        drawSubWindowAlgo(x, y, width, height);
-        g2.drawString("You Coin: " + gp.player.coin, x + gp.tileSize / 2, y + gp.tileSize);
+        drawSubWindow(x, y, width, height);
+        g2.drawString("Suas Moedas: " + gp.player.coin, x + gp.tileSize / 2, y + gp.tileSize);
 
         // DESENHAR JANELA DE PREÇO
         int itemIndex = getItemIndexOnSlot(npcSlotCol, npcSlotRow);
         if (itemIndex < npc.inventory.size()) {
             x = (int) (gp.tileSize * 5.5);
-            y = (int) (gp.tileSize * 5.5);
-            width = (int) (gp.tileSize * 2.5);
-            height = gp.tileSize;
-            drawSubWindowAlgo(x, y, width, height);
-            g2.drawString("Price", x + 10, y + gp.tileSize / 2);
+            y = gp.tileSize * 10;
             
-            int price = npc.inventory.get(itemIndex).price;
-            String text = "" + price;
-            x = getXforAlignToRightText(text, gp.tileSize * 8);
-            g2.drawString(text, x, y + gp.tileSize / 2);
 
             // COMPRAR ITEM
             if (gp.keyH.spacePressed == true) {
@@ -596,7 +598,7 @@ public class UI {
         y = gp.tileSize * 12;
         width = gp.tileSize * 6;
         height = gp.tileSize * 2;
-        drawSubWindowAlgo(x, y, width, height);
+        drawSubWindow(x, y, width, height);
         g2.drawString("[ESC] Back", x + gp.tileSize / 2, y + gp.tileSize);
 
         // DESENHAR JANELA DE MOEDAS DO JOGADOR
@@ -604,7 +606,7 @@ public class UI {
         y = gp.tileSize * 12;
         width = gp.tileSize * 6;
         height = gp.tileSize * 2;
-        drawSubWindowAlgo(x, y, width, height);
+        drawSubWindow(x, y, width, height);
         g2.drawString("You Coin: " + gp.player.coin, x + gp.tileSize / 2, y + gp.tileSize);
 
         // DESENHAR JANELA DE PREÇO
@@ -614,7 +616,7 @@ public class UI {
             y = (int) (gp.tileSize * 5.5);
             width = (int) (gp.tileSize * 2.5);
             height = gp.tileSize;
-            drawSubWindowAlgo(x, y, width, height);
+            drawSubWindow(x, y, width, height);
             g2.drawString("Price", x + 10, y + gp.tileSize / 2);
             
             int price = gp.player.inventory.get(itemIndex).price;
@@ -630,8 +632,6 @@ public class UI {
         }
     }
 
-
-
     public void optionsTop(int frameX, int frameY) {
         int textX;
         int textY;
@@ -645,7 +645,7 @@ public class UI {
 
         // IMAGEM SETA
         try {
-            
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -655,11 +655,6 @@ public class UI {
         textX = frameX + gp.tileSize;
         textY += gp.tileSize * 2;
         g2.drawString("MÚSICA:", textX + gp.tileSize / 2, textY);
-        try {
-            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow.png"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
         g2.drawImage(image, textX - gp.tileSize / 6, textY - 31, 40, 40, null);
         if (commandNum == 0) {
             g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
@@ -955,7 +950,7 @@ public class UI {
         }
     }
 
-    public void drawSubWindowAlgo(int x, int y, int width, int height) {
+    public void drawSubWindow(int x, int y, int width, int height) {
         g2.setColor(c2);
         g2.fillRect(x, y, width, height);
 

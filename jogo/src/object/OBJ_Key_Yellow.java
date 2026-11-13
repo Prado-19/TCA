@@ -12,5 +12,6 @@ public class OBJ_Key_Yellow extends Entity {
         name = "Key";
         down1 = setup("/objects/key_yellow");
         price = 3;
+        description = "bla bla bla vbla vsawfojçso\nfdafuçwrquq";
     }
 }

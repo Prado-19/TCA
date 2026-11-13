@@ -107,7 +107,10 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
 
         // GET FULL SCREEN WIDTH AND HEIGHT
         screenWidth2 = Main.window.getWidth();
+        System.out.println(screenWidth2);
         screenHeight2 = Main.window.getHeight(); 
+        System.out.println(screenHeight2);
+
     }
 
     public void starGameThread() {
@@ -130,9 +133,9 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             
             if (delta >= 1) {
                 update();
-                // drawToTempScreen();
-                // drawToScreen();
-                repaint();
+                drawToTempScreen();
+                drawToScreen();
+                // repaint();
                 delta--;
             }
         }
