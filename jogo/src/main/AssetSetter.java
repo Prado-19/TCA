@@ -2,8 +2,6 @@ package main;
 
 import entity.NPC_Merchant;
 import entity.NPC_OldMan;
-import object.OBJ_Bed_1;
-import object.OBJ_Bed_2;
 import object.OBJ_Coin_Gold;
 import object.OBJ_Coin_Silver;
 import object.OBJ_Key_Blue;
@@ -80,14 +78,6 @@ public class AssetSetter {
         // MAPA 1
         i = 0;
         mapNum++;
-        gp.obj[mapNum][i] = new OBJ_Bed_1(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 1;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 3;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_Bed_2(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 2;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 3;
     }
 
     public void setNPC() {

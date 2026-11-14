@@ -155,6 +155,8 @@ public class Entity {
     }
 
     public void setAction() {
+        worldX = gp.tileSize * 5;
+        worldY = gp.tileSize * 5;
     }
 
     public void update() {

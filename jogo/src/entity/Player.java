@@ -49,7 +49,7 @@ public class Player extends Entity {
         nextLevelExp = 5; // quantidade de exp para o nível 2
         attack = getAttack();
         defense = getDefense();
-        coin = 0;
+        coin = 10;
         gp.currentMap = 1;
     }
 

@@ -133,9 +133,9 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             
             if (delta >= 1) {
                 update();
-                drawToTempScreen();
-                drawToScreen();
-                // repaint();
+                // drawToTempScreen();
+                // drawToScreen();
+                repaint();
                 delta--;
             }
         }

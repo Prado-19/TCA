@@ -428,11 +428,14 @@ public class UI {
                     g2.drawString(line, textX, textY + gp.tileSize / 2);
                     textY += 30;
                 }
+                // DESENHAR PREÇO
                 int price = entity.inventory.get(itemIndex).price;
                 String text = "" + price;
-                textY += gp.tileSize;
-                g2.drawString("Preço:", textX, textY);
-                g2.drawString(text, textX + gp.tileSize + gp.tileSize / 4, textY);
+                textY += 56;
+                if (price != 0) {
+                    g2.drawString("Preço:", textX, textY);
+                    g2.drawString(text, textX + gp.tileSize + gp.tileSize / 4, textY);
+                }
             }
         }
         
@@ -542,44 +545,30 @@ public class UI {
         // DESENHAR INVENTÁRIO DO NPC
         drawInventory(npc, true);
 
-        // DESENHAR JANELA DE DICAS
-        int x = gp.tileSize * 4;
-        int y = gp.tileSize * 12;
-        int width = gp.tileSize * 6;
-        int height = gp.tileSize * 2;
-        drawSubWindow(x, y, width, height);
-        g2.drawString("[ESC] Voltar", x + gp.tileSize / 2, y + gp.tileSize);
-
         // DESENHAR JANELA DE MOEDAS DO JOGADOR
-        x = gp.tileSize * 10;
-        y = gp.tileSize * 12;
-        width = gp.tileSize * 6;
-        height = gp.tileSize * 2;
+        int x = gp.tileSize * 4;
+        int y = gp.tileSize;
+        int width = gp.tileSize * 6;
+        int height = gp.tileSize * 2 - gp.tileSize / 2;
         drawSubWindow(x, y, width, height);
-        g2.drawString("Suas Moedas: " + gp.player.coin, x + gp.tileSize / 2, y + gp.tileSize);
+        y += 56;
+        g2.drawString("Suas moedas: " + gp.player.coin, x + gp.tileSize / 2, y);
 
-        // DESENHAR JANELA DE PREÇO
+        // COMPRAR ITEM
         int itemIndex = getItemIndexOnSlot(npcSlotCol, npcSlotRow);
-        if (itemIndex < npc.inventory.size()) {
-            x = (int) (gp.tileSize * 5.5);
-            y = gp.tileSize * 10;
-            
-
-            // COMPRAR ITEM
-            if (gp.keyH.spacePressed == true) {
-                if (npc.inventory.get(itemIndex).price > gp.player.coin) {
-                    subState = 0;
-                    gp.gameState = gp.dialogueState;
-                    currentDialogue = "You need more coin to buy that!";
-                    // drawDialogueScreen();
-                } else if (gp.player.inventory.size() == gp.player.maxInventorySize) {
-                    subState = 0;
-                    gp.gameState = gp.dialogueState;
-                    currentDialogue = "You cannot carry any more!";
-                } else {
-                    gp.player.coin -= npc.inventory.get(itemIndex).price;
-                    gp.player.inventory.add(npc.inventory.get(itemIndex));
-                }
+        if (gp.keyH.spacePressed == true) {
+            if (npc.inventory.get(itemIndex).price > gp.player.coin) {
+                subState = 0;
+                gp.gameState = gp.dialogueState;
+                currentDialogue = "Você precisa de mais moedas\npara comprar isso!";
+                drawDialogueScreen(npc);
+            } else if (gp.player.inventory.size() == gp.player.maxInventorySize) {
+                subState = 0;
+                gp.gameState = gp.dialogueState;
+                currentDialogue = "Você não pode carregar mais\nitens!";
+            } else {
+                gp.player.coin -= npc.inventory.get(itemIndex).price;
+                gp.player.inventory.add(npc.inventory.get(itemIndex));
             }
         }
     }
@@ -587,45 +576,22 @@ public class UI {
     public void tradeSell() {
         // DESENHAR INVENTÁRIO DO PLAYER
         drawInventory(gp.player, true);
-
-        int x;
-        int y;
-        int width;
-        int height;
         
-        // DESENHAR JANELA DE DICAS
-        x = gp.tileSize * 4;
-        y = gp.tileSize * 12;
-        width = gp.tileSize * 6;
-        height = gp.tileSize * 2;
+        int x = gp.tileSize * 10;
+        int y = gp.tileSize;
+        int width = gp.tileSize * 6;
+        int height = gp.tileSize * 2 - gp.tileSize / 2;
         drawSubWindow(x, y, width, height);
-        g2.drawString("[ESC] Back", x + gp.tileSize / 2, y + gp.tileSize);
-
-        // DESENHAR JANELA DE MOEDAS DO JOGADOR
-        x = gp.tileSize * 10;
-        y = gp.tileSize * 12;
-        width = gp.tileSize * 6;
-        height = gp.tileSize * 2;
-        drawSubWindow(x, y, width, height);
-        g2.drawString("You Coin: " + gp.player.coin, x + gp.tileSize / 2, y + gp.tileSize);
+        y += 56;
+        g2.drawString("Suas moedas: " + gp.player.coin, x + gp.tileSize / 2, y);
 
         // DESENHAR JANELA DE PREÇO
         int itemIndex = getItemIndexOnSlot(playerSlotCol, playerSlotRow);
         if (itemIndex < gp.player.inventory.size()) {
-            x = (int) (gp.tileSize * 15.5);
-            y = (int) (gp.tileSize * 5.5);
-            width = (int) (gp.tileSize * 2.5);
-            height = gp.tileSize;
-            drawSubWindow(x, y, width, height);
-            g2.drawString("Price", x + 10, y + gp.tileSize / 2);
-            
             int price = gp.player.inventory.get(itemIndex).price;
-            String text = "" + price;
-            x = getXforAlignToRightText(text, gp.tileSize * 18);
-            g2.drawString(text, x, y + gp.tileSize / 2);
 
             // VENDER ITEM
-            if (gp.keyH.spacePressed == true) {
+            if (gp.keyH.spacePressed == true && price != 0) {
                 gp.player.inventory.remove(itemIndex);
                 gp.player.coin += price;
             }
@@ -958,25 +924,6 @@ public class UI {
         g2.setStroke(new BasicStroke(5));
         g2.drawRect(x, y, width, height);
         g2.drawRect(x + 13, y + 15, width - 26, height - 30);
-
-        // g2.setColor(Color.GREEN);
-        // int[] xPoints3 = {x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18};
-        // int[] yPoints3 = {y + 20, y + 20, y + 25};
-        // int nPoints3 = 3;
-        // g2.drawPolygon(xPoints3, yPoints3, nPoints3);
-
-        // g2.setColor(Color.CYAN);
-        // int[] xPoints4 = {x + gp.tileSize * 14 - 23, x + gp.tileSize * 14 - 18, x + gp.tileSize * 14 - 18};
-        // int[] yPoints4 = {y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 20, y + gp.tileSize * 3 - 25};
-        // int nPoints4 = 3;
-        // g2.drawPolygon(xPoints4, yPoints4, nPoints4);
-
-        // g2.setColor(c3);
-        // g2.fillRect(x + 13, y + 15, x - 26, height - 30);
-
-        // g2.setColor(c1);
-        // g2.setStroke(new BasicStroke(5));
-        // g2.drawRect(x + 13, y + 15, x - 26, height - 30);
     }
 
     public void drawSubWindowStatus(int x, int y, int width, int height) {

@@ -21,6 +21,11 @@ public class NPC_Merchant extends Entity{
         setItems();
     }
 
+    @Override
+    public void setAction() {
+        super.setAction();
+    }
+
     public void getImage() {
         up1 = setup("/npc/merchant_down_1");
         up2 = setup("/npc/merchant_down_2");
