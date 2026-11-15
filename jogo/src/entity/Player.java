@@ -28,12 +28,12 @@ public class Player extends Entity {
 
         // ÁREA DE COLISÃO
         solidArea = new Rectangle();
-        solidArea.x = 6;
+        solidArea.x = 14;
         solidArea.y = 20;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
-        solidArea.width = 52;
-        solidArea.height = 30;
+        solidArea.width = 36;
+        solidArea.height = 44;
 
         setDefaultValues();
         getPlayerImage();
@@ -50,7 +50,6 @@ public class Player extends Entity {
         attack = getAttack();
         defense = getDefense();
         coin = 10;
-        gp.currentMap = 1;
     }
 
     public void getPlayerImage() {

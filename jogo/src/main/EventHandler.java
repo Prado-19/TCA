@@ -51,9 +51,11 @@ public class EventHandler {
                 idiota(gp.dialogueState);
             }
             else if (hit(0, 6, 20, "any") == true) {
-                teleport(1, 5, 4);
+                teleport(1, 14, 16);
             }
-            else if (hit(1, 3, 3, "any") == true) {
+            else if (hit(1, 13 , 16, "any") == true) {
+                teleport(0, 6, 20);
+            } else if (hit(1, 14 , 16, "any") == true) {
                 teleport(0, 6, 20);
             }
         }

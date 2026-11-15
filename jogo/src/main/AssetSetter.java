@@ -1,6 +1,5 @@
 package main;
 
-import entity.NPC_Merchant;
 import entity.NPC_OldMan;
 import object.OBJ_Coin_Gold;
 import object.OBJ_Coin_Silver;
@@ -97,9 +96,9 @@ public class AssetSetter {
         // MAPA 1
         i = 0;
         mapNum++;
-        gp.npc[mapNum][i] = new NPC_Merchant(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 5;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 5;
+        gp.npc[mapNum][i] = new NPC_OldMan(gp);
+        gp.npc[mapNum][i].worldX = gp.tileSize * 13;
+        gp.npc[mapNum][i].worldY = gp.tileSize * 16;
         i++;
     }
 

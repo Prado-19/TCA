@@ -112,11 +112,11 @@ public class Entity {
                 }
             }
             // ON && CAMINHO DO NPC ESPEFICIO || OFF && CAMINHO DO NPC PARA O JOGADOR || ON && CAMINHO DO NPC PARA O JOGADOR
-            // int nextCol = gp.pFinder.pathList.get(0).col;
-            // int nextRow = gp.pFinder.pathList.get(0).row;
-            // if (nextCol == goalCol && nextRow == goalRow) {
-            //     onPath = false;
-            // }
+            int nextCol = gp.pFinder.pathList.get(0).col;
+            int nextRow = gp.pFinder.pathList.get(0).row;
+            if (nextCol == goalCol && nextRow == goalRow) {
+                onPath = false;
+            }
         }
     }
 
