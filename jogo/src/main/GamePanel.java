@@ -61,7 +61,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
 
     // ENTITY AND OBJECT
     public Player player = new Player(this, keyH);
-    public Entity obj[][] = new Entity[maxMap][10];
+    public Entity obj[][] = new Entity[maxMap][20];
     public Entity npc[][] = new Entity[maxMap][10];
     public InteractiveTile iTile[][] = new InteractiveTile[maxMap][10];
     public ArrayList<Entity> entityList = new ArrayList<>();

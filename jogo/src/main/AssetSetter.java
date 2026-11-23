@@ -75,8 +75,8 @@ public class AssetSetter {
         i++;
 
         // MAPA 1
-        i = 0;
-        mapNum++;
+        // i = 0;
+        // mapNum++;
     }
 
     public void setNPC() {

@@ -6,9 +6,6 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import main.GamePanel;
 import main.KeyHandler;
-import object.OBJ_Key_Blue;
-import object.OBJ_Key_Yellow;
-import object.OBJ_MagnifyingGlass;
 
 public class Player extends Entity {
 
@@ -183,14 +180,10 @@ public class Player extends Entity {
     }
 
     public void setItems() {
-        inventory.add(new OBJ_Key_Blue(gp));
-        inventory.add(new OBJ_Key_Yellow(gp));
-        inventory.add(new OBJ_MagnifyingGlass(gp));
     }
  
     public int getAttack() {
         return attack = 5;
-
     }
     
     public int getDefense() {
@@ -205,12 +198,14 @@ public class Player extends Entity {
 
     public void pickUpObject(int i) {
         if (i != 999) {
+            // PEGAR ITENS SEM ARMAZENAR
             if (gp.obj[gp.currentMap][i].type == type_pickUpOnly) {
                 gp.obj[gp.currentMap][i].use(this);
                 gp.obj[gp.currentMap][i] = null;
-            } else if (gp.obj[gp.currentMap][i].type == type_usable) {
+            }  
+            // ITENS INVENTÁRIO
+            else {
                 String text;
-
                 if (inventory.size() != maxInventorySize) {      
                     inventory.add(gp.obj[gp.currentMap][i]);
                     text = "Got a " + gp.obj[gp.currentMap][i].name + "!";
@@ -247,5 +242,15 @@ public class Player extends Entity {
     }
 
     public void selectItem() {
+        int itemIndex = gp.ui.getItemIndexOnSlot(gp.ui.playerSlotCol, gp.ui.playerSlotRow);
+
+        if (itemIndex < inventory.size()) {
+            Entity selectedItem = inventory.get(itemIndex);
+
+            if (selectedItem.type == type_usable) {
+                selectedItem.use(this);
+                inventory.remove(itemIndex);
+            }
+        }
     }
 }
