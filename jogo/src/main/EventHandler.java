@@ -47,16 +47,15 @@ public class EventHandler {
         }
 
         if (canTouchEvent == true) {
-            if (hit(0, 1, 1, "any") == true) {
-                idiota(gp.dialogueState);
-            }
-            else if (hit(0, 6, 20, "any") == true) {
+            if (hit(0, 6, 20, "any") == true) {
                 teleport(1, 14, 16);
             }
             else if (hit(1, 13 , 16, "any") == true) {
                 teleport(0, 6, 20);
             } else if (hit(1, 14 , 16, "any") == true) {
                 teleport(0, 6, 20);
+            } else if (hit(1, 12, 10, "any") == true && gp.keyH.spacePressed == true) {
+                openInvestigationScreen(gp.investigationState);
             }
         }
     }
@@ -86,18 +85,15 @@ public class EventHandler {
         return hit;
     }
 
-    public void idiota(int gameState) {
-        gp.gameState = gameState;
-        gp.ui.currentDialogue = "idiota";
-        // eventRect[col][row].eventDone = true;
-        canTouchEvent = false;
-    }
-
     public void teleport(int map, int col, int row) {
         gp.gameState = gp.transitionState;
         tempMap = map;
         tempCol = col;
         tempRow = row;
         canTouchEvent = false;
+    }
+
+    public void openInvestigationScreen(int gameState) {
+        gp.gameState = gp.investigationState;
     }
 }

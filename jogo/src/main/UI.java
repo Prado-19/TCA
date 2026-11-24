@@ -83,6 +83,10 @@ public class UI {
         if (gp.gameState == gp.tradeState) {
             drawTradeScreen();
         }
+        // ESTADO DE INVESTIGAÇÃO
+        if (gp.gameState == gp.investigationState) {
+            drawInvestigationsScreen();
+        }
     }
 
     public void drawTitleScreen() {
@@ -488,6 +492,18 @@ public class UI {
             case 2 -> tradeSell();
         }
         gp.keyH.spacePressed = false;
+    }
+
+    public void drawInvestigationsScreen() {
+        gp.keyH.spacePressed = false;
+        // IMAGEM DA TELA
+        try {
+            image = ImageIO.read(getClass().getResourceAsStream("/res/papers/1.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        g2.drawImage(image, gp.screenWidth / 2 - gp.tileSize * 3, gp.tileSize * 2, gp.tileSize * 6, gp.tileSize * 10, null);
+        
     }
 
     public void tradeSelect() {

@@ -47,6 +47,7 @@ public class Player extends Entity {
         attack = getAttack();
         defense = getDefense();
         coin = 10;
+        gp.currentMap = 1;
     }
 
     public void getPlayerImage() {
