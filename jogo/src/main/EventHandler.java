@@ -47,13 +47,18 @@ public class EventHandler {
         }
 
         if (canTouchEvent == true) {
-            if (hit(0, 6, 20, "any") == true) {
-                teleport(1, 3, 8);
-            } else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
-                teleport(0, 6, 20);
-            } else if (hit(1, 12, 10, "any") == true) {
+            if (hit(0, 4, 20, "any") == true) {
+                teleport(1, 3, 7);
+            }
+            else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
+                teleport(0, 4, 20);
+            }
+            else if (hit(1, 12, 10, "any") == true) {
                 openInvestigationScreen(gp.investigationState);
             }
+            // else if (hit(1, 10, 2, "any") == true) {
+            //     teleport(2, 1, 1);
+            // }
         }
     }
 

@@ -2,7 +2,6 @@ package entity;
 
 import java.util.Random;
 import main.GamePanel;
-
 public class NPC_OldMan extends Entity{
 
     public NPC_OldMan(GamePanel gp) {
@@ -36,36 +35,44 @@ public class NPC_OldMan extends Entity{
     }
 
     public void setAction() {
-        if (onPath == true) {
-            // define o caminho do npc específico
-            // int goalCol = 5;
-            // int goalRow = 21;
+        if (gp.currentMap == 0) {
+            if (onPath == true) {
+                // define o caminho do npc específico
+                // int goalCol = 5;
+                // int goalRow = 21;
 
-            // define o caminho do npc para o jogador
-            int goalCol = (gp.player.worldX + gp.player.solidArea.x) / gp.tileSize;
-            int goalRow = (gp.player.worldY + gp.player.solidArea.y) / gp.tileSize;
+                // define o caminho do npc para o jogador
+                int goalCol = (gp.player.worldX + gp.player.solidArea.x) / gp.tileSize;
+                int goalRow = (gp.player.worldY + gp.player.solidArea.y) / gp.tileSize;
 
-            searchPath(goalCol, goalRow);
-        } else {
-            actionLockCounter++;
-            if (actionLockCounter == 120) {
-                Random random = new Random();
-                int i = random.nextInt(100) + 1;
+                searchPath(goalCol, goalRow);
+            } else {
+                actionLockCounter++;
+                if (actionLockCounter == 120) {
+                    Random random = new Random();
+                    int i = random.nextInt(100) + 1;
 
-                if (i <= 25) {
-                    direction = "up";
+                    if (i <= 25) {
+                        direction = "up";
+                    }
+                    if (i > 25 && i <= 50) {
+                        direction = "down";
+                    }
+                    if (i > 50 && i <= 75) {
+                        direction = "left";
+                    }
+                    if (i > 75 && i <= 100) {
+                        direction = "right";
+                    }
+                    actionLockCounter = 0;
                 }
-                if (i > 25 && i <= 50) {
-                    direction = "down";
-                }
-                if (i > 50 && i <= 75) {
-                    direction = "left";
-                }
-                if (i > 75 && i <= 100) {
-                    direction = "right";
-                }
-                actionLockCounter = 0;
             }
+        } else if (gp.currentMap == 1) {
+            worldX = gp.tileSize * 12;
+            worldY = gp.tileSize * 5;
+            left1 = setup("/npc/oldman_left_1");
+            left2 = setup("/npc/oldman_left_1");
+            direction = "left";
         }
     }
 
