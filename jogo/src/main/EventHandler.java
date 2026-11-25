@@ -48,13 +48,10 @@ public class EventHandler {
 
         if (canTouchEvent == true) {
             if (hit(0, 6, 20, "any") == true) {
-                teleport(1, 14, 16);
-            }
-            else if (hit(1, 13 , 16, "any") == true) {
+                teleport(1, 3, 8);
+            } else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
                 teleport(0, 6, 20);
-            } else if (hit(1, 14 , 16, "any") == true) {
-                teleport(0, 6, 20);
-            } else if (hit(1, 12, 10, "any") == true && gp.keyH.spacePressed == true) {
+            } else if (hit(1, 12, 10, "any") == true) {
                 openInvestigationScreen(gp.investigationState);
             }
         }
@@ -95,5 +92,6 @@ public class EventHandler {
 
     public void openInvestigationScreen(int gameState) {
         gp.gameState = gp.investigationState;
+        canTouchEvent = false;
     }
 }

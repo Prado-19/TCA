@@ -97,8 +97,8 @@ public class AssetSetter {
         i = 0;
         mapNum++;
         gp.npc[mapNum][i] = new NPC_OldMan(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 13;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 16;
+        gp.npc[mapNum][i].worldX = gp.tileSize * 3;
+        gp.npc[mapNum][i].worldY = gp.tileSize * 7;
         i++;
     }
 

@@ -9,7 +9,7 @@ public class KeyHandler implements KeyListener {
     GamePanel gp;
 
     // TECLAS PRESSIONADAS
-    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed, enterPressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed, enterPressed, gPressed;
 
     // INVENTÁRIO
     int selectedSlotIndex = -1;
@@ -59,6 +59,10 @@ public class KeyHandler implements KeyListener {
         else if (gp.gameState == gp.tradeState) {
             tradeState(code);
         }
+        // TRADE STATE
+        else if (gp.gameState == gp.investigationState) {
+            investigationState(code);
+        }
     }
 
     @Override
@@ -91,6 +95,9 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_E) {
             ePressed = false;
         }
+        if (code == KeyEvent.VK_G) {
+            gPressed = false;
+        } 
     }
 
     public void titleState(int code) {
@@ -279,6 +286,12 @@ public class KeyHandler implements KeyListener {
     public void pauseState(int code) {
         if (code == KeyEvent.VK_P) {
             gp.playMusic(code);
+            gp.gameState = gp.playState;
+        }
+    }
+
+    public void investigationState(int code) {
+        if (code == KeyEvent.VK_G) {
             gp.gameState = gp.playState;
         }
     }
