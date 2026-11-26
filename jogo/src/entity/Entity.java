@@ -13,7 +13,7 @@ public class Entity {
 
     GamePanel gp;
 
-    public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2; // imagens das entidades
+    public BufferedImage up1, up2, down1, down2, down3, down4, down5, left1, left2, right1, right2; // imagens das entidades
     public BufferedImage image;
     public Rectangle solidArea = new Rectangle(0, 0, 64, 64);
     public int solidAreaDefaultX, solidAreaDefaultY;

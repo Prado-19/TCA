@@ -53,8 +53,11 @@ public class Player extends Entity {
     public void getPlayerImage() {
         up1 = setup("/player/boy_up_1");
         up2 = setup("/player/boy_up_2");
-        down1 = setup("/player/boy_down_1");
-        down2 = setup("/player/boy_down_2");
+        down1 = setup("/player/player_down_1");
+        down2 = setup("/player/player_down_2");
+        down3 = setup("/player/player_down_3");
+        down4 = setup("/player/player_down_4");
+        down5 = setup("/player/player_down_5");
         left1 = setup("/player/boy_left_1");
         left2 = setup("/player/boy_left_2");
         right1 = setup("/player/boy_right_1");
@@ -79,6 +82,15 @@ public class Player extends Entity {
                 }
                 if (spriteNum == 2) {
                     image = down2;
+                }
+                if (spriteNum == 3) {
+                    image = down3;
+                }
+                if (spriteNum == 4) {
+                    image = down4;
+                }
+                if (spriteNum == 5) {
+                    image = down5;
                 }
                 break;
             case "left":
@@ -162,11 +174,13 @@ public class Player extends Entity {
 
             // TROCADOR DE SPRITES
             spriteCounter++;
-            if (spriteCounter > 12) {
-                if (spriteNum == 1) {
-                    spriteNum = 2;
-                } else if (spriteNum == 2) {
-                    spriteNum = 1;
+            if (spriteCounter > 6) {
+                switch (spriteNum) {
+                    case 1 -> spriteNum = 2;
+                    case 2 -> spriteNum = 3;
+                    case 3 -> spriteNum = 4;
+                    case 4 -> spriteNum = 5;
+                    case 5 -> spriteNum = 1;
                 }
                 spriteCounter = 0;
             }

@@ -502,7 +502,7 @@ public class UI {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        g2.drawImage(image, gp.screenWidth / 2 - gp.tileSize * 3, gp.tileSize * 2, gp.tileSize * 6, gp.tileSize * 10, null);
+        g2.drawImage(image, gp.tileSize * 3, gp.tileSize * 2, gp.tileSize * 14, gp.tileSize * 11, null);
         
     }
 
