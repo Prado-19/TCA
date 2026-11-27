@@ -332,10 +332,11 @@ public class Player extends Entity {
         if (itemIndex < inventory.size()) {
             Entity selectedItem = inventory.get(itemIndex);
 
-            if (selectedItem.type == type_usable) {
-                selectedItem.use(this);
-                inventory.remove(itemIndex);
-            } else if (selectedItem.type == type_newspaper) {
+            // if (selectedItem.type == type_usable) {
+            //     selectedItem.use(this);
+            //     inventory.remove(itemIndex);
+            // } else 
+            if (selectedItem.type == type_newspaper) {
                 selectedItem.use(this);
             }
         }
