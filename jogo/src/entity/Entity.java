@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import javax.imageio.ImageIO;
 import main.GamePanel;
 import main.UtilityTool;
+import object.OBJ_Newspaper_Large;
 
 public class Entity {
 
@@ -19,11 +20,12 @@ public class Entity {
     public int solidAreaDefaultX, solidAreaDefaultY;
     public boolean collision = false;
     String dialogues[] = new String[20];
+    public int qtdDialogues;
     
     // STATE
     public int worldX, worldY;
     public String direction = "down"; // direção inicial das entidades
-    int dialogueIndex = 0;
+    public int dialogueIndex = 0;
     public boolean collisionOn = false;
     public boolean onPath = false;
 
@@ -55,6 +57,7 @@ public class Entity {
     public final int type_npc = 1;
     public final int type_usable = 2;
     public final int type_pickUpOnly = 3;
+    public final int type_newspaper = 4;
     
     public Entity(GamePanel gp){
         this.gp = gp;
@@ -129,8 +132,12 @@ public class Entity {
     }
 
     public void speak() {
+        int maxDialogueIndex = dialogueIndex; 
         if (dialogues[dialogueIndex] == null) {
             dialogueIndex = 0;
+        }
+        if (dialogueIndex == maxDialogueIndex) {
+            gp.player.inventory.add(new OBJ_Newspaper_Large(gp));
         }
         gp.ui.currentDialogue = dialogues[dialogueIndex];
         dialogueIndex++;

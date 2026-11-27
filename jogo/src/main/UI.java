@@ -27,7 +27,7 @@ public class UI {
     public int npcSlotCol = 0;
     public int npcSlotRow = 0;
     int subState = 0;
-    int currentNewspaper = 0;
+    public int currentNewspaper = 0;
     int counter = 0;
     public Entity npc;
 

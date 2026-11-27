@@ -53,9 +53,9 @@ public class EventHandler {
             else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
                 teleport(0, 4, 20);
             }
-            else if (hit(1, 6, 8, "any") == true) {
-                openInvestigationScreen(gp.investigationState);
-            }
+            // else if (hit(1, 6, 8, "any") == true) {
+            //     openInvestigationScreen(gp.investigationState);
+            // }
             // else if (hit(1, 10, 2, "any") == true) {
             //     teleport(2, 1, 1);
             // }

@@ -202,7 +202,7 @@ public class Player extends Entity {
     }
     
     public int getDefense() {
-        return   defense = 5;
+        return defense = 5;
     }
 
     public void damageInteractiveTile(int i) {
@@ -217,7 +217,7 @@ public class Player extends Entity {
             if (gp.obj[gp.currentMap][i].type == type_pickUpOnly) {
                 gp.obj[gp.currentMap][i].use(this);
                 gp.obj[gp.currentMap][i] = null;
-            }  
+            }
             // ITENS INVENTÁRIO
             else {
                 String text;
@@ -241,7 +241,7 @@ public class Player extends Entity {
                 gp.ui.addMessage("NPC");
                 // gp.ui.addMessage("Exp + " + gp.npc[i].exp);
                 // exp += gp.npc[i].exp;
-                checkLevelUp();
+                // checkLevelUp();
             }
         }
     }   
@@ -265,6 +265,8 @@ public class Player extends Entity {
             if (selectedItem.type == type_usable) {
                 selectedItem.use(this);
                 inventory.remove(itemIndex);
+            } else if (selectedItem.type == type_newspaper) {
+                selectedItem.use(this);
             }
         }
     }

@@ -226,7 +226,6 @@ public class KeyHandler implements KeyListener {
                     gp.tileM.loadMap("/res/maps/world-1.txt", 1);
                     break;
             }
-            
         }
     }
 
@@ -329,6 +328,9 @@ public class KeyHandler implements KeyListener {
                 enterPressed = false;
             }
         }
+        if (code == KeyEvent.VK_G) {
+            gp.player.selectItem();
+        }
     }
 
     public void playerInventory(int code) {
@@ -371,6 +373,9 @@ public class KeyHandler implements KeyListener {
             if (gp.ui.playerSlotCol != 4) {
                 gp.ui.playerSlotCol++;
             }
+        }
+        if (code == KeyEvent.VK_SPACE) {
+            spacePressed = true;
         }
     }
 
