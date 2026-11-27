@@ -27,6 +27,7 @@ public class UI {
     public int npcSlotCol = 0;
     public int npcSlotRow = 0;
     int subState = 0;
+    int currentNewspaper = 0;
     int counter = 0;
     public Entity npc;
 
@@ -494,16 +495,25 @@ public class UI {
         gp.keyH.spacePressed = false;
     }
 
-    public void drawInvestigationsScreen() {
-        gp.keyH.spacePressed = false;
-        // IMAGEM DA TELA
-        try {
-            image = ImageIO.read(getClass().getResourceAsStream("/res/papers/1.png"));
-        } catch (Exception e) {
-            e.printStackTrace();
+    public void drawInvestigationsScreen() { 
+        switch (currentNewspaper) {
+            case 0:
+                try {
+                    image = ImageIO.read(getClass().getResourceAsStream("/res/papers/newspaper-1-1.png"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                g2.drawImage(image, gp.tileSize * 3, gp.tileSize * 2, gp.tileSize * 14, gp.tileSize * 11, null);
+                break;
+            case 1:
+                try {
+                    image = ImageIO.read(getClass().getResourceAsStream("/res/papers/newspaper-1-2.png"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                g2.drawImage(image, gp.tileSize * 3, gp.tileSize * 2, gp.tileSize * 14, gp.tileSize * 11, null);
+                break;
         }
-        g2.drawImage(image, gp.tileSize * 3, gp.tileSize * 2, gp.tileSize * 14, gp.tileSize * 11, null);
-        
     }
 
     public void tradeSelect() {

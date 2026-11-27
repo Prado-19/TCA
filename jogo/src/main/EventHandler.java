@@ -96,6 +96,7 @@ public class EventHandler {
     }
 
     public void openInvestigationScreen(int gameState) {
+        gp.ui.currentNewspaper = 0;
         gp.gameState = gp.investigationState;
         canTouchEvent = false;
     }
