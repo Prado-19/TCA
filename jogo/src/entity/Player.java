@@ -51,17 +51,34 @@ public class Player extends Entity {
     }
 
     public void getPlayerImage() {
-        up1 = setup("/player/boy_up_1");
-        up2 = setup("/player/boy_up_2");
-        down1 = setup("/player/player_down_1");
-        down2 = setup("/player/player_down_2");
-        down3 = setup("/player/player_down_3");
-        down4 = setup("/player/player_down_4");
-        down5 = setup("/player/player_down_5");
-        left1 = setup("/player/boy_left_1");
-        left2 = setup("/player/boy_left_2");
-        right1 = setup("/player/boy_right_1");
-        right2 = setup("/player/boy_right_2");
+        up1 = setup("/player/player-up-1");
+        up2 = setup("/player/player-up-2");
+        up3 = setup("/player/player-up-3");
+        up4 = setup("/player/player-up-2");
+        up5 = setup("/player/player-up-4");
+        up6 = setup("/player/player-up-5");
+        up7 = setup("/player/player-up-4");
+        down1 = setup("/player/player-down-1");
+        down2 = setup("/player/player-down-2");
+        down3 = setup("/player/player-down-3");
+        down4 = setup("/player/player-down-2");
+        down5 = setup("/player/player-down-4");
+        down6 = setup("/player/player-down-5");
+        down7 = setup("/player/player-down-4");
+        left1 = setup("/player/player-left-1");
+        left2 = setup("/player/player-left-2");
+        left3 = setup("/player/player-left-3");
+        left4 = setup("/player/player-left-2");
+        left5 = setup("/player/player-left-4");
+        left6 = setup("/player/player-left-5");
+        left7 = setup("/player/player-left-4");
+        right1 = setup("/player/player-right-1");
+        right2 = setup("/player/player-right-2");
+        right3 = setup("/player/player-right-3");
+        right4 = setup("/player/player-right-2");
+        right5 = setup("/player/player-right-4");
+        right6 = setup("/player/player-right-5");
+        right7 = setup("/player/player-right-4");
     }
 
     public void draw(Graphics2D g2) {
@@ -74,6 +91,21 @@ public class Player extends Entity {
                 }
                 if (spriteNum == 2) {
                     image = up2;
+                }
+                if (spriteNum == 3) {
+                    image = up3;
+                }
+                if (spriteNum == 4) {
+                    image = up4;
+                }
+                if (spriteNum == 5) {
+                    image = up5;
+                }
+                if (spriteNum == 6) {
+                    image = up6;
+                }
+                if (spriteNum == 7) {
+                    image = up7;
                 }
                 break;
             case "down":
@@ -92,6 +124,12 @@ public class Player extends Entity {
                 if (spriteNum == 5) {
                     image = down5;
                 }
+                if (spriteNum == 6) {
+                    image = down6;
+                }
+                if (spriteNum == 7) {
+                    image = down7;
+                }
                 break;
             case "left":
                 if (spriteNum == 1) {
@@ -100,6 +138,21 @@ public class Player extends Entity {
                 if (spriteNum == 2) {
                     image = left2;
                 }
+                if (spriteNum == 3) {
+                    image = left3;
+                }
+                if (spriteNum == 4) {
+                    image = left4;
+                }
+                if (spriteNum == 5) {
+                    image = left5;
+                }
+                if (spriteNum == 6) {
+                    image = left6;
+                }
+                if (spriteNum == 7) {
+                    image = left7;
+                }
                 break;
             case "right":
                 if (spriteNum == 1) {
@@ -107,6 +160,21 @@ public class Player extends Entity {
                 }
                 if (spriteNum == 2) {
                     image = right2;
+                }
+                if (spriteNum == 3) {
+                    image = right3;
+                }
+                if (spriteNum == 4) {
+                    image = right4;
+                }
+                if (spriteNum == 5) {
+                    image = right5;
+                }
+                if (spriteNum == 6) {
+                    image = right6;
+                }
+                if (spriteNum == 7) {
+                    image = right7;
                 }
                 break;
         }
@@ -180,7 +248,9 @@ public class Player extends Entity {
                     case 2 -> spriteNum = 3;
                     case 3 -> spriteNum = 4;
                     case 4 -> spriteNum = 5;
-                    case 5 -> spriteNum = 1;
+                    case 5 -> spriteNum = 6;
+                    case 6 -> spriteNum = 7;
+                    case 7 -> spriteNum = 1;
                 }
                 spriteCounter = 0;
             }
