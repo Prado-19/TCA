@@ -3,9 +3,9 @@ package object;
 import entity.Entity;
 import main.GamePanel;
 
-public class OBJ_Key_Gray extends Entity{
+public class ObjKeyGray extends Entity{
 
-    public OBJ_Key_Gray(GamePanel gp) {
+    public ObjKeyGray(GamePanel gp) {
         super(gp);
 
         type = type_usable;

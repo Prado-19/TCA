@@ -6,6 +6,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.util.ArrayList;
 import javax.imageio.ImageIO;
 
@@ -13,24 +14,31 @@ public class UI {
 
     GamePanel gp;
     Graphics2D g2;
+
+    // OUTROS
+    public BufferedImage screenTiTle, image, arrow;
+    public Entity npc;
+
+    // TEXTOS
     Font C059_20, C059_30, C059_40, C059_60, C059_80;
     Color sombra, c1, c2, c3, c4;
-    public boolean messageOn = false;
     ArrayList<String> message = new ArrayList<>();
-    ArrayList<Integer> messageCounter = new ArrayList<>();
-    public boolean gameFinished = false;
     public String currentDialogue = "";
-    public int commandNum = 0;
-    public BufferedImage screenTiTle, image, arrow;
+    public boolean messageOn = false;
+
+    // INVENTÁRIOS
     public int playerSlotCol = 0;
     public int playerSlotRow = 0;
     public int npcSlotCol = 0;
     public int npcSlotRow = 0;
+
+    // CONTADORES
+    ArrayList<Integer> messageCounter = new ArrayList<>();
     int subState = 0;
     public int currentNewspaper = 0;
-    int counter = 0;
-    public Entity npc;
-
+    public int commandNum = 0;
+    int counterTransition = 0;
+    int counter;
 
     public UI(GamePanel gp) {
         this.gp = gp;
@@ -50,20 +58,20 @@ public class UI {
     public void draw(Graphics2D g2) {
         this.g2 = g2;
 
-        // ESTADO DO TÍTULO
+        // ESTADO DE TÍTULO
         if (gp.gameState == gp.titleState) {
             drawTitleScreen();
         }
-        // ESTADO DE REPRODUÇÃO
+        // ESTADO DE JOGO
         if (gp.gameState == gp.playState) {
             drawMessage();
             drawInventorySmall();
         }
-        // ESTADO DE PAUSA
+        // ESTADO DE PAUSE
         if (gp.gameState == gp.pauseState) {
             drawPauseScreen();
         }
-        // ESTADO DO DIÁLOGO
+        // ESTADO DE DIÁLOGO
         if (gp.gameState == gp.dialogueState) {
             drawDialogueScreen(npc);
         }
@@ -72,7 +80,7 @@ public class UI {
             drawCharacterScreen();
             drawInventory(gp.player, true);
         }
-        // ESTADO DAS OPÇÕES
+        // ESTADO DE OPÇÕES
         if (gp.gameState == gp.optionsState) {
             drawOptionsScreen();
         }
@@ -94,10 +102,10 @@ public class UI {
         g2.setColor(Color.BLACK);
         g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
 
-        // IMAGEM DA TELA
+        // IMAGEM TELA
         try {
             screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
         g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
@@ -114,9 +122,10 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
 
+        // IMAGEM SETA
         try {
             arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow-white.png"));
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
@@ -181,16 +190,16 @@ public class UI {
 
         for (int i = 0; i < message.size(); i++) {
             if (message.get(i) != null) {
-                g2.setColor(sombra); // sombra
-                g2.drawString(message.get(i), messageX + 3, messageY + 3);
-                g2.setColor(Color.WHITE); // texto
-                g2.drawString(message.get(i), messageX, messageY);
-
-                int counter = messageCounter.get(i) + 1;
-                messageCounter.set(i, counter);
-                messageY += gp.tileSize;
-
-                if (messageCounter.get(i) > 180) {
+                for (String line : message.get(i).split("\n")) {
+                    g2.setColor(sombra); // sombra
+                    g2.drawString(line, messageX + 3, messageY + 3);
+                    g2.setColor(Color.WHITE); // texto
+                    g2.drawString(line, messageX, messageY);
+                    counter = messageCounter.get(i) + 1;
+                    messageCounter.set(i, counter);
+                    messageY += gp.tileSize;
+                }
+                if (messageCounter.get(i) > 210) {
                     message.remove(i);
                     messageCounter.remove(i);
                 }
@@ -199,7 +208,7 @@ public class UI {
     }
 
     public void drawInventorySmall() {
-        // FRAME
+        // QUADRO
         int frameX = gp.screenWidth / 2 - gp.tileSize * 3;
         int frameY = gp.screenHeight - (gp.tileSize * 2);
         int frameWidth = gp.tileSize * 6 - (gp.tileSize / 2);
@@ -216,7 +225,7 @@ public class UI {
         slotX = slotXstart;
         slotY = slotYStart;
 
-        // DRAW PLAYER'S ITEMS SMALL
+        // DESENHAR ITENS JOGADOR
         for (int i = 0; i < gp.player.inventory.size(); i++) {
             if (i == gp.keyH.selectedSlotIndex && i < 5) {
                 g2.setColor(c4);
@@ -236,7 +245,7 @@ public class UI {
         int cursorWidth = gp.tileSize;
         int cursorHeight = gp.tileSize;
 
-        // DRAW CURSOR
+        // DESENHAR CURSOR
         g2.setColor(Color.WHITE);
         g2.setStroke(new BasicStroke(3));
         g2.drawRoundRect(cursorX, cursorY, cursorWidth - 5, cursorHeight - 5, 20, 20);
@@ -471,12 +480,12 @@ public class UI {
     }
 
     public void drawTransition() {
-        counter++;
-        g2.setColor(new Color(0, 0, 0, counter * 5));
+        counterTransition++;
+        g2.setColor(new Color(0, 0, 0, counterTransition * 5));
         g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
 
-        if (counter == 50) {
-            counter = 0;
+        if (counterTransition == 50) {
+            counterTransition = 0;
             gp.gameState = gp.playState;
             gp.currentMap = gp.eHandler.tempMap;
             gp.player.worldX = gp.tileSize * gp.eHandler.tempCol;

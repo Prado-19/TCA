@@ -1,15 +1,6 @@
 package main;
 
-import entity.NPC_OldMan;
-import object.OBJ_Coin_Gold;
-import object.OBJ_Coin_Silver;
-import object.OBJ_Key_Blue;
-import object.OBJ_Key_Gray;
-import object.OBJ_Key_Green;
-import object.OBJ_Key_Yellow;
-import object.OBJ_MagnifyingGlass;
-import object.OBJ_NewsPaper;
-import object.OBJ_Newspaper_Large;
+import entity.NpcOldMan;
 import tile_interactive.IT_DryTree;
 
 public class AssetSetter {
@@ -22,57 +13,8 @@ public class AssetSetter {
 
     public void setObject () {
         // MAPA 0
-        int i = 0;
-        int mapNum = 0;
-        gp.obj[mapNum][i] = new OBJ_Key_Yellow(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 10;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 10;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_NewsPaper(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 15;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 15;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_Newspaper_Large(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 15;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 19;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_Key_Blue(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 15;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 19;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_Key_Gray(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 20;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 19;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_Key_Green(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 22;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 19;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_Key_Yellow(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 10;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 15;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_Coin_Silver(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 15;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 12;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_Coin_Gold(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 13;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 11;
-        i++;
-
-        gp.obj[mapNum][i] = new OBJ_MagnifyingGlass(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 20;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 16;
-        i++;
+        // int i = 0;
+        // int mapNum = 0;
 
         // MAPA 1
         // i = 0;
@@ -83,12 +25,12 @@ public class AssetSetter {
         // MAPA 0
         int i = 0;
         int mapNum = 0;
-        gp.npc[mapNum][i] = new NPC_OldMan(gp);
+        gp.npc[mapNum][i] = new NpcOldMan(gp);
         gp.npc[mapNum][i].worldX = gp.tileSize * 15;
         gp.npc[mapNum][i].worldY = gp.tileSize * 12;
         i++;
 
-        gp.npc[mapNum][i] = new NPC_OldMan(gp);
+        gp.npc[mapNum][i] = new NpcOldMan(gp);
         gp.npc[mapNum][i].worldX = gp.tileSize * 9;
         gp.npc[mapNum][i].worldY = gp.tileSize * 9;
         i++;
@@ -96,7 +38,7 @@ public class AssetSetter {
         // MAPA 1
         i = 0;
         mapNum++;
-        gp.npc[mapNum][i] = new NPC_OldMan(gp);
+        gp.npc[mapNum][i] = new NpcOldMan(gp);
         gp.npc[mapNum][i].worldX = gp.tileSize * 3;
         gp.npc[mapNum][i].worldY = gp.tileSize * 7;
         i++;

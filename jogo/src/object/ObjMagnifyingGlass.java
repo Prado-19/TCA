@@ -3,9 +3,9 @@ package object;
 import entity.Entity;
 import main.GamePanel;
 
-public class OBJ_MagnifyingGlass extends Entity{
+public class ObjMagnifyingGlass extends Entity{
 
-    public OBJ_MagnifyingGlass(GamePanel gp) {
+    public ObjMagnifyingGlass(GamePanel gp) {
         super(gp);
     
         type = type_usable;

@@ -1,14 +1,14 @@
 package entity;
 
 import main.GamePanel;
-import object.OBJ_Key_Blue;
-import object.OBJ_Key_Gray;
-import object.OBJ_Key_Green;
-import object.OBJ_Key_Yellow;
+import object.ObjKeyBlue;
+import object.ObjKeyGray;
+import object.ObjKeyGreen;
+import object.ObjKeyYellow;
 
-public class NPC_Merchant extends Entity{
+public class NpcMerchant extends Entity{
 
-    public NPC_Merchant(GamePanel gp) {
+    public NpcMerchant(GamePanel gp) {
         super(gp);
         
         direction = "down";
@@ -38,15 +38,15 @@ public class NPC_Merchant extends Entity{
     }
 
     public void setDialogue() {
-
         dialogues[0] = "Não faço ideia do q colocar";
     }
 
     public void setItems() {
-        inventory.add(new OBJ_Key_Yellow(gp));
-        inventory.add(new OBJ_Key_Green(gp));
-        inventory.add(new OBJ_Key_Blue(gp));
-        inventory.add(new OBJ_Key_Gray(gp));
+        // ITENS PARA VENDA
+        inventory.add(new ObjKeyYellow(gp));
+        inventory.add(new ObjKeyGreen(gp));
+        inventory.add(new ObjKeyBlue(gp));
+        inventory.add(new ObjKeyGray(gp));
     }
 
     public void speak() {

@@ -3,9 +3,9 @@ package object;
 import entity.Entity;
 import main.GamePanel;
 
-public class OBJ_NewsPaper extends Entity{
+public class ObjNewspaper extends Entity{
 
-    public OBJ_NewsPaper(GamePanel gp) {
+    public ObjNewspaper(GamePanel gp) {
         super(gp);
 
         type = type_usable;

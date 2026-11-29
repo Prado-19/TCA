@@ -31,37 +31,41 @@ public class KeyHandler implements KeyListener {
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
 
-        // TITLE STATE
+        // ESTADO DE TÍTULO
         if (gp.gameState == gp.titleState) {
             titleState(code);
         }
-        // PLAY STATE
+        // ESTADO DE JOGO
         else if (gp.gameState == gp.playState) {
             playState(code);
         }
-        // PAUSE STATE
+        // ESTADO DE PAUSE
         else if (gp.gameState == gp.pauseState) {
             pauseState(code);
         }
-        // DIALOGUE STATE
+        // ESTADO DE DIÁLOGO
         else if (gp.gameState == gp.dialogueState) {
             dialogueState(code);
         }
-        // CHARACTER STATE
+        // ESTADO DO PERSONAGEM
         else if (gp.gameState == gp.characterInventoryState) {
             characterInventoryState(code);
         }
-        // OPTIONS STATE
+        // / ESTADO DE OPÇÕES
         else if (gp.gameState == gp.optionsState) {
             optionsState(code);
         }
-        // TRADE STATE
+        // ESTADO DE TROCAS
         else if (gp.gameState == gp.tradeState) {
             tradeState(code);
         }
-        // TRADE STATE
+        // ESTADO DE INVESTIGAÇÃO
         else if (gp.gameState == gp.investigationState) {
             investigationState(code);
+        }
+        // ESTADO DO MAPA
+        else if (gp.gameState == gp.mapState) {
+            mapState(code);
         }
     }
 
@@ -91,9 +95,6 @@ public class KeyHandler implements KeyListener {
         }
         if (code == KeyEvent.VK_RIGHT) {
             rightPressed = false;
-        }
-        if (code == KeyEvent.VK_E) {
-            ePressed = false;
         }
     }
 
@@ -128,6 +129,7 @@ public class KeyHandler implements KeyListener {
         }
         if (code == KeyEvent.VK_SPACE) {
             if (gp.ui.commandNum == 0) {
+                gp.playSE(5);
                 gp.playMusic(0);
                 gp.gameState = gp.playState;
             }
@@ -182,7 +184,7 @@ public class KeyHandler implements KeyListener {
             gp.stopMusic();
             gp.gameState = gp.pauseState;
         }
-        // STATUS DO PLAYER - INVETÁRIO
+        // STATUS DO PLAYER / INVETÁRIO
         if (code == KeyEvent.VK_C) {
             if (inventoryOn == true) {
                 inventoryOn = false;
@@ -208,6 +210,18 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_ESCAPE) {
             gp.gameState = gp.optionsState;
         }
+        // MAPA
+        if (code == KeyEvent.VK_M) {
+            gp.gameState = gp.mapState;
+        }
+        // MINI MAPA
+        if (code == KeyEvent.VK_X) {
+            if (gp.map.miniMapOn == true) {
+                gp.map.miniMapOn = false;
+            } else {
+                gp.map.miniMapOn = true;
+            }
+        }
         // DEBUG
         if (code == KeyEvent.VK_T) {
             if (showDebugText == false) {
@@ -226,6 +240,12 @@ public class KeyHandler implements KeyListener {
                     gp.tileM.loadMap("/res/maps/world-1.txt", 1);
                     break;
             }
+        }
+    }
+
+    public void mapState(int code) {
+        if (code == KeyEvent.VK_M) {
+            gp.gameState = gp.playState;
         }
     }
 

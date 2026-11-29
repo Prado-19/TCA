@@ -16,6 +16,7 @@ import java.util.Comparator;
 import javax.swing.JPanel;
 
 import ai.PathFinder;
+import tile.Map;
 import tile.TileManager;
 import tile_interactive.InteractiveTile;
 
@@ -57,6 +58,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     Sound music = new Sound();
     public Sound se = new Sound();
     Config config = new Config(this);
+    Map map = new Map(this);
     Thread gameThread;
 
     // ENTITY AND OBJECT
@@ -77,6 +79,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int transitionState = 6;
     public final int tradeState = 7;
     public final int investigationState = 8;
+    public final int mapState = 9;
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight)); // tamanho sugerido da janela
@@ -177,6 +180,10 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         if (gameState == titleState) {
             ui.draw(g2);
         }
+        // MAP SCREEN
+        else if (gameState == mapState) {
+            map.drawFullMapScreen(g2);
+        }
         // OTHERS
         else {
             // TILE
@@ -223,6 +230,9 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             // EMPTY ENTITY LIST
             entityList.clear();
 
+            // MINI MAP
+            map.drawMiniMap(g2);
+
             // UI
             ui.draw(g2);
         }
@@ -263,6 +273,10 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         // TITLE SCREEN
         if (gameState == titleState) {
             ui.draw(g2);
+        }
+        // MAP SCREEN
+        else if (gameState == mapState) {
+            map.drawFullMapScreen(g2);
         }
         // OTHERS
         else {

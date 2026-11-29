@@ -3,22 +3,22 @@ package object;
 import entity.Entity;
 import main.GamePanel;
 
-public class OBJ_Coin_Gold extends Entity{
+public class ObjCoinSilver extends Entity{
 
     GamePanel gp;
 
-    public OBJ_Coin_Gold(GamePanel gp) {
+    public ObjCoinSilver(GamePanel gp) {
         super(gp);
         this.gp = gp;
 
         type = type_pickUpOnly;
-        name = "Moeda de Ouro";
-        down1 = setup("/objects/coin_gold");
-        value = 3;
+        name = "Moeda de Prata";
+        down1 = setup("/objects/coin_silver");
+        value = 1;
     }
 
     public void use(Entity entity) {
-        gp.ui.addMessage("Moeda de Ouro + " + value);
+        gp.ui.addMessage("Moeda de Prata + " + value);
         gp.player.coin += value;
     }
 }

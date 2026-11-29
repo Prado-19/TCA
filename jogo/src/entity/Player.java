@@ -32,6 +32,8 @@ public class Player extends Entity {
         solidArea.width = 36;
         solidArea.height = 44;
 
+        name = "Player";
+
         setDefaultValues();
         getPlayerImage();
         setItems();
@@ -85,7 +87,7 @@ public class Player extends Entity {
         BufferedImage image = null;
 
         switch (direction) {
-            case "up":
+            case "up" -> {
                 if (spriteNum == 1) {
                     image = up1;
                 }
@@ -107,8 +109,8 @@ public class Player extends Entity {
                 if (spriteNum == 7) {
                     image = up7;
                 }
-                break;
-            case "down":
+            }
+            case "down" -> {
                 if (spriteNum == 1) {
                     image = down1;
                 }
@@ -130,8 +132,8 @@ public class Player extends Entity {
                 if (spriteNum == 7) {
                     image = down7;
                 }
-                break;
-            case "left":
+            }
+            case "left" -> {
                 if (spriteNum == 1) {
                     image = left1;
                 }
@@ -153,8 +155,8 @@ public class Player extends Entity {
                 if (spriteNum == 7) {
                     image = left7;
                 }
-                break;
-            case "right":
+            }
+            case "right" -> {
                 if (spriteNum == 1) {
                     image = right1;
                 }
@@ -176,7 +178,7 @@ public class Player extends Entity {
                 if (spriteNum == 7) {
                     image = right7;
                 }
-                break;
+            }
         }
         g2.drawImage(image, screenX, screenY, null);
 
@@ -308,7 +310,7 @@ public class Player extends Entity {
             if (gp.keyH.spacePressed == true) {
                 gp.gameState = gp.dialogueState;
                 gp.npc[gp.currentMap][i].speak();
-                gp.ui.addMessage("NPC");
+                // gp.ui.addMessage("NPC");
                 // gp.ui.addMessage("Exp + " + gp.npc[i].exp);
                 // exp += gp.npc[i].exp;
                 // checkLevelUp();

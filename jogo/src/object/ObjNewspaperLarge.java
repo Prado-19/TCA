@@ -3,11 +3,11 @@ package object;
 import entity.Entity;
 import main.GamePanel;
 
-public class OBJ_Newspaper_Large extends Entity{
+public class ObjNewspaperLarge extends Entity{
 
     GamePanel gp;
     
-    public OBJ_Newspaper_Large(GamePanel gp) {
+    public ObjNewspaperLarge(GamePanel gp) {
         super(gp);
         this.gp = gp;
 
