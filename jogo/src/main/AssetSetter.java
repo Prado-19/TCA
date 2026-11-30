@@ -1,6 +1,8 @@
 package main;
 
+import entity.NpcMerchant;
 import entity.NpcOldMan;
+import object.ObjKeyBlue;
 import tile_interactive.IT_DryTree;
 
 public class AssetSetter {
@@ -13,8 +15,12 @@ public class AssetSetter {
 
     public void setObject () {
         // MAPA 0
-        // int i = 0;
-        // int mapNum = 0;
+        int i = 0;
+        int mapNum = 0;
+        gp.obj[mapNum][i] = new ObjKeyBlue(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 13;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 12;
+        i++;
 
         // MAPA 1
         // i = 0;
@@ -39,6 +45,11 @@ public class AssetSetter {
         i = 0;
         mapNum++;
         gp.npc[mapNum][i] = new NpcOldMan(gp);
+        gp.npc[mapNum][i].worldX = gp.tileSize * 3;
+        gp.npc[mapNum][i].worldY = gp.tileSize * 7;
+        i++;
+
+        gp.npc[mapNum][i] = new NpcMerchant(gp);
         gp.npc[mapNum][i].worldX = gp.tileSize * 3;
         gp.npc[mapNum][i].worldY = gp.tileSize * 7;
         i++;

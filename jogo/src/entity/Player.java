@@ -35,8 +35,7 @@ public class Player extends Entity {
         name = "Player";
 
         setDefaultValues();
-        getPlayerImage();
-        setItems();
+        
     }
 
     public void setDefaultValues() {
@@ -48,8 +47,10 @@ public class Player extends Entity {
         nextLevelExp = 5; // quantidade de exp para o nível 2
         attack = getAttack();
         defense = getDefense();
-        coin = 10;
-        gp.currentMap = 1;
+        coin = 0;
+        getPlayerImage();
+        setItems();
+        setDialogue();
     }
 
     public void getPlayerImage() {
@@ -308,12 +309,11 @@ public class Player extends Entity {
     public void interactNPC(int i) {
         if (i != 999) {
             if (gp.keyH.spacePressed == true) {
-                gp.gameState = gp.dialogueState;
                 gp.npc[gp.currentMap][i].speak();
-                // gp.ui.addMessage("NPC");
-                // gp.ui.addMessage("Exp + " + gp.npc[i].exp);
-                // exp += gp.npc[i].exp;
-                // checkLevelUp();
+                gp.ui.addMessage("NPC");
+                gp.ui.addMessage("Exp + " + gp.npc[gp.currentMap][i].exp);
+                exp += gp.npc[gp.currentMap][i].exp;
+                checkLevelUp();
             }
         }
     }   
@@ -322,10 +322,11 @@ public class Player extends Entity {
         if (exp >= nextLevelExp) {
             level++;
             nextLevelExp *= 2;
-
-            gp.gameState = gp.dialogueState;
-            gp.ui.currentDialogue =  "You are Level " + level + " now!";
+            gp.ui.addMessage("You are Level " + level + " now!");
         }
+    }
+
+    public void setDialogue() {
     }
 
     public void selectItem() {

@@ -1,8 +1,11 @@
 package main;
 
-public class EventHandler {
+import entity.Entity;
+
+public class EventHandler{
 
     GamePanel gp;
+    Entity eventMaster;
     EventRect eventRect[][][];
     int previousEventX, previousEventY;
     boolean canTouchEvent = true;
@@ -10,6 +13,8 @@ public class EventHandler {
 
     public EventHandler(GamePanel gp) {
         this.gp = gp;
+
+        eventMaster = new Entity(gp);
 
         eventRect = new EventRect[gp.maxMap][gp.maxWorldCol][gp.maxWorldRow];
 
@@ -36,6 +41,11 @@ public class EventHandler {
                 }
             }
         }
+        setDialogue();
+    }
+
+    public void setDialogue() {
+        eventMaster.dialogues[0][0] = "Alo mâe";
     }
 
     public void checkEvent() {
@@ -97,6 +107,7 @@ public class EventHandler {
 
     public void openInvestigationScreen(int gameState) {
         gp.ui.currentNewspaper = 0;
+        eventMaster.startDialogue(eventMaster, 0);
         gp.gameState = gp.investigationState;
         canTouchEvent = false;
     }

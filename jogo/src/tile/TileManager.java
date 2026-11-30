@@ -138,6 +138,7 @@ public class TileManager {
 
             setup(108, "house-1/exterior/exterior-1-1-1", true);
             setup(109, "house-1/exterior/exterior-1-1-2", true);
+            setup(110, "Sprite-0001", true);
             setup(112, "house-1/exterior/exterior-1-1-3", true);
             setup(113, "house-1/exterior/exterior-1-1-4", true);
             setup(114, "house-1/exterior/exterior-1-1-5", true);

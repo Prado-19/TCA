@@ -12,6 +12,8 @@ public class NpcOldMan extends Entity{
         name = "Old Man";
         type = type_npc;
 
+        dialogueSet = -1;
+
         getImage();
         setDialogue();
     }
@@ -28,7 +30,10 @@ public class NpcOldMan extends Entity{
     }
 
     public void setDialogue() {
-        dialogues[dialogueIndex] = "Jornal";
+        dialogues[0][0] = "Jornal";
+        dialogues[0][1] = "Outro texto";
+
+        dialogues[1][0] = "Novo texto";
     }
 
     public void setAction() {
@@ -49,12 +54,22 @@ public class NpcOldMan extends Entity{
             left1 = setup("/npc/oldman_left_1");
             left2 = setup("/npc/oldman_left_1");
             direction = "left";
-            numNpc = 0;
+            if (numNpc == -1) {
+                numNpc = 0;
+            }
         }
     }
 
     public void speak() {
-       super.speak();
+        facePlayer();
+        startDialogue(this, dialogueSet);
+        gp.ui.npc = this;
+        dialogueSet++;
+
+        if (dialogues[dialogueSet][0] == null) {
+            // dialogueSet = 0;
+            dialogueSet--;
+        }
     //    onPath = true;
     }
 }

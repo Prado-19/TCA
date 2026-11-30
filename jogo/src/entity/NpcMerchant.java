@@ -38,7 +38,13 @@ public class NpcMerchant extends Entity{
     }
 
     public void setDialogue() {
-        dialogues[0] = "Não faço ideia do q colocar";
+        dialogues[0][0] = "Não faço ideia do q colocar";
+
+        dialogues[1][0] = "Volte Sempre.";
+
+        dialogues[2][0] = "Você precisa de mais moedas\npara comprar isso!";
+
+        dialogues[3][0] = "Você não pode carregar mais\nitens!";
     }
 
     public void setItems() {
@@ -50,7 +56,7 @@ public class NpcMerchant extends Entity{
     }
 
     public void speak() {
-        super.speak();
+        facePlayer();
         gp.gameState = gp.tradeState;
         gp.ui.npc = this;
     }

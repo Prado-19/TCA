@@ -9,7 +9,7 @@ public class KeyHandler implements KeyListener {
     GamePanel gp;
 
     // TECLAS PRESSIONADAS
-    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed, enterPressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed, enterPressed, gPressed;
 
     // INVENTÁRIO
     int selectedSlotIndex = -1;
@@ -179,6 +179,13 @@ public class KeyHandler implements KeyListener {
                 enterPressed = false;
             }
         }
+        if (currentSlotIndex < gp.player.inventory.size()) {
+            entity.Entity selectedItem = gp.player.inventory.get(currentSlotIndex);
+            if (code == KeyEvent.VK_G && selectedItem.type == selectedItem.type_newspaper) {
+                 gp.ui.currentNewspaper = 0;
+                gp.gameState = gp.investigationState;
+            }
+        }
         // PAUSAR
         if (code == KeyEvent.VK_P) {
             gp.stopMusic();
@@ -325,7 +332,7 @@ public class KeyHandler implements KeyListener {
 
     public void dialogueState(int code) {
         if (code == KeyEvent.VK_SPACE) {
-            gp.gameState = gp.playState;
+            spacePressed = true;
         }
     }
 

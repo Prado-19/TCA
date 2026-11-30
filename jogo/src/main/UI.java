@@ -25,6 +25,8 @@ public class UI {
     ArrayList<String> message = new ArrayList<>();
     public String currentDialogue = "";
     public boolean messageOn = false;
+    int charIndex = 0;
+    String combinedText = "";
 
     // INVENTÁRIOS
     public int playerSlotCol = 0;
@@ -278,6 +280,30 @@ public class UI {
         x += gp.tileSize * 3 + gp.tileSize / 3;
         y += gp.tileSize;
 
+        if (npc.dialogues[npc.dialogueSet][npc.dialogueIndex] != null) {
+            // currentDialogue = npc.dialogues[npc.dialogueSet][npc.dialogueIndex];
+            char characters[] = npc.dialogues[npc.dialogueSet][npc.dialogueIndex].toCharArray();
+            if (charIndex < characters.length) {
+                String s = String.valueOf(characters[charIndex]);
+                combinedText = combinedText + s;
+                currentDialogue = combinedText;
+                charIndex++;
+            }
+            if (gp.keyH.spacePressed == true) {
+                charIndex = 0;
+                combinedText = "";
+                if (gp.gameState == gp.dialogueState) {
+                    npc.dialogueIndex++;
+                    gp.keyH.spacePressed = false;
+                }
+            }
+        } else {
+            npc.dialogueIndex = 0;
+            if (gp.gameState == gp.dialogueState) {
+                gp.gameState = gp.playState;
+            }
+        }
+
         for(String line : currentDialogue.split("\n")) {
             g2.drawString(line, x, y);
             y += 40;
@@ -526,6 +552,7 @@ public class UI {
     }
 
     public void tradeSelect() {
+        npc.dialogueSet = 0;
         drawDialogueScreen(npc);
 
         // DESENHAR JANELA
@@ -567,8 +594,7 @@ public class UI {
             g2.drawImage(arrow, x - 40, y - 26, gp.tileSize / 2, gp.tileSize / 2, null);
             if (gp.keyH.spacePressed == true) {
                 commandNum = 0;
-                gp.gameState = gp.dialogueState;
-                currentDialogue = "Volte Sempre.";
+                npc.startDialogue(npc, 1);
             }
         }
     }
@@ -594,13 +620,10 @@ public class UI {
         if (gp.keyH.spacePressed == true) {
             if (npc.inventory.get(itemIndex).price > gp.player.coin) {
                 subState = 0;
-                gp.gameState = gp.dialogueState;
-                currentDialogue = "Você precisa de mais moedas\npara comprar isso!";
-                drawDialogueScreen(npc);
+                npc.startDialogue(npc, 2);
             } else if (gp.player.inventory.size() == gp.player.maxInventorySize) {
                 subState = 0;
-                gp.gameState = gp.dialogueState;
-                currentDialogue = "Você não pode carregar mais\nitens!";
+                npc.startDialogue(npc, 3);
             } else {
                 gp.player.coin -= npc.inventory.get(itemIndex).price;
                 gp.player.inventory.add(npc.inventory.get(itemIndex));
@@ -945,7 +968,7 @@ public class UI {
         g2.drawRect(x + 13, y + 15, x - 26, height - 30);
 
         for (int i = 0; i < gp.npc[1].length; i++) {
-            if (gp.npc[gp.currentMap][i] != null) {
+            if (gp.npc[gp.currentMap][i] == npc) {
                 g2.drawImage(gp.npc[gp.currentMap][i].down1, x + gp.tileSize / 2, y + gp.tileSize / 2, gp.tileSize * 2, gp.tileSize * 2, null);
             }
         }

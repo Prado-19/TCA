@@ -20,12 +20,13 @@ public class Entity {
     public Rectangle solidArea = new Rectangle(0, 0, 64, 64);
     public int solidAreaDefaultX, solidAreaDefaultY;
     public int qtdDialogues;
-    String dialogues[] = new String[20];
+    public String dialogues[][] = new String[20][20];
     
     // ESTADO
     public int worldX, worldY;
     public String direction = "down";
     public int dialogueIndex = 0;
+    public int dialogueSet = 0;
     public int numNpc = -1;
     public boolean collisionOn = false;
     public boolean collision = false;
@@ -166,22 +167,26 @@ public class Entity {
     }
 
     public void speak() {
-        int maxDialogueIndex = dialogueIndex; 
-        if (dialogues[dialogueIndex] == null) {
-            dialogueIndex = 0;
-        }
-        if (dialogueIndex == maxDialogueIndex && numNpc == 0) {
-            gp.player.inventory.add(new ObjNewspaperLarge(gp));
-            gp.ui.addMessage("Player recebe jornal\nde 17/3/1984");
-        }
-        gp.ui.currentDialogue = dialogues[dialogueIndex];
-        dialogueIndex++;
+    }
 
+    public void facePlayer() {
         switch (gp.player.direction) {
             case "up" -> direction = "down";
             case "down" -> direction = "up";
             case "left" -> direction = "right";
             case "right" -> direction = "left";
+        }
+    }
+
+    public void startDialogue(Entity entity, int setNum) {
+        gp.gameState = gp.dialogueState;
+        gp.ui.npc = entity;
+        dialogueSet = setNum;
+
+        if (numNpc == 0) {
+            gp.player.inventory.add(new ObjNewspaperLarge(gp));
+            gp.ui.addMessage("Player recebe jornal\nde 17/3/1984");
+            numNpc = -2;
         }
     }
 
