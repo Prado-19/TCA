@@ -1,9 +1,9 @@
 package entity;
 
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
+
 import main.GamePanel;
 import main.KeyHandler;
 
@@ -181,11 +181,13 @@ public class Player extends Entity {
                 }
             }
         }
-        g2.drawImage(image, screenX, screenY, null);
+        if (drawing == true) {
+            g2.drawImage(image, screenX, screenY, null);
+        }
 
-        // ÁREA DE COLISÃO VISÍVEL
-        g2.setColor(Color.RED);
-        g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
+        // // ÁREA DE COLISÃO VISÍVEL
+        // g2.setColor(Color.RED);
+        // g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
     }
 
     public void update() {

@@ -1,9 +1,7 @@
 package main;
 
-import entity.NpcBald;
 import entity.NpcMerchant;
 import entity.NpcOldMan;
-import entity.NpcPolicieOfficer;
 import object.ObjKeyBlue;
 import tile_interactive.IT_DryTree;
 
@@ -33,25 +31,25 @@ public class AssetSetter {
         // MAPA 0
         int i = 0;
         int mapNum = 0;
-        gp.npc[mapNum][i] = new NpcOldMan(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 15;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 12;
-        i++;
+        // gp.npc[mapNum][i] = new NpcOldMan(gp);
+        // gp.npc[mapNum][i].worldX = gp.tileSize * 15;
+        // gp.npc[mapNum][i].worldY = gp.tileSize * 12;
+        // i++;
 
-        gp.npc[mapNum][i] = new NpcOldMan(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 9;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 9;
-        i++;
+        // gp.npc[mapNum][i] = new NpcOldMan(gp);
+        // gp.npc[mapNum][i].worldX = gp.tileSize * 9;
+        // gp.npc[mapNum][i].worldY = gp.tileSize * 9;
+        // i++;
 
-        gp.npc[mapNum][i] = new NpcPolicieOfficer(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 13;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 9;
-        i++;
+        // gp.npc[mapNum][i] = new NpcPolicieOfficer(gp);
+        // gp.npc[mapNum][i].worldX = gp.tileSize * 13;
+        // gp.npc[mapNum][i].worldY = gp.tileSize * 9;
+        // i++;
 
-        gp.npc[mapNum][i] = new NpcBald(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 13;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 15;
-        i++;
+        // gp.npc[mapNum][i] = new NpcBald(gp);
+        // gp.npc[mapNum][i].worldX = gp.tileSize * 13;
+        // gp.npc[mapNum][i].worldY = gp.tileSize * 15;
+        // i++;
 
         // MAPA 1
         i = 0;

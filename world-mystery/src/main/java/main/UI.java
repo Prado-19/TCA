@@ -1,6 +1,5 @@
 package main;
 
-import entity.Entity;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
@@ -8,7 +7,10 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
+
 import javax.imageio.ImageIO;
+
+import entity.Entity;
 
 public class UI {
 
@@ -292,7 +294,9 @@ public class UI {
             if (gp.keyH.spacePressed == true) {
                 charIndex = 0;
                 combinedText = "";
-                if (gp.gameState == gp.dialogueState) {
+                if (gp.gameState == gp.dialogueState
+                    // || gp.gameState == gp.cutsceneState
+                ) {
                     npc.dialogueIndex++;
                     gp.keyH.spacePressed = false;
                 }
@@ -302,6 +306,9 @@ public class UI {
             if (gp.gameState == gp.dialogueState) {
                 gp.gameState = gp.playState;
             }
+            // if (gp.gameState == gp.cutsceneState) {
+            //     gp.csManager.scenePhase++;
+            // }
         }
 
         for(String line : currentDialogue.split("\n")) {

@@ -1,7 +1,5 @@
 package main;
 
-import entity.Entity;
-import entity.Player;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -13,9 +11,12 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+
 import javax.swing.JPanel;
 
 import ai.PathFinder;
+import entity.Entity;
+import entity.Player;
 import tile.Map;
 import tile.TileManager;
 import tile_interactive.InteractiveTile;
@@ -59,6 +60,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public Sound se = new Sound();
     Config config = new Config(this);
     Map map = new Map(this);
+    // public CutsceneManager csManager = new CutsceneManager(this);
     Thread gameThread;
 
     // ENTITY AND OBJECT
@@ -80,6 +82,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int tradeState = 7;
     public final int investigationState = 8;
     public final int mapState = 9;
+    public final int cutsceneState = 10;
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight)); // tamanho sugerido da janela
@@ -233,6 +236,9 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             // MINI MAP
             map.drawMiniMap(g2);
 
+            // CUTSCENE
+            // csManager.draw(g2);
+
             // UI
             ui.draw(g2);
         }
@@ -261,6 +267,16 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         }
 
         g2.dispose();
+    }
+
+    public void removeTempEntity() {
+        for (int mapNum = 0; mapNum < maxMap; mapNum++) {
+            for (int i = 0; i < obj[1].length; i++) {
+                if (obj[maxMap][i] != null && obj[mapNum][i].temp == true) {
+                    obj[mapNum][i] = null;
+                }
+            }
+        }
     }
 
     public void drawToTempScreen() {

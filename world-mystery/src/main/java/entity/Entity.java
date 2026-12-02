@@ -33,6 +33,9 @@ public class Entity {
     public boolean collisionOn = false;
     public boolean collision = false;
     public boolean onPath = false;
+    public boolean sleep = false;
+    public boolean temp = false;
+    public boolean drawing = true;
 
     // CONTADOR SPRITES
     public int actionLockCounter = 0;
@@ -199,27 +202,31 @@ public class Entity {
     }
 
     public void update() {
-        setAction();
-        checkCollision();
+        if (sleep == false) {
+            setAction();
+            checkCollision();
 
-        // IF COLLISION IS FALSE, CAN MOVE
-        if (collisionOn == false) {
-            switch (direction) {
-                case "up" -> worldY -= speed;
-                case "down" -> worldY += speed;
-                case "left" -> worldX -= speed;
-                case "right" -> worldX += speed;
+            // IF COLLISION IS FALSE, CAN MOVE
+            if (collisionOn == false) {
+                switch (direction) {
+                    case "up" -> worldY -= speed;
+                    case "down" -> worldY += speed;
+                    case "left" -> worldX -= speed;
+                    case "right" -> worldX += speed;
+                }
             }
-        }
 
-        spriteCounter++;
-        if (spriteCounter > 12) {
-            if (spriteNum == 1) {
-                spriteNum = 2;
-            } else if (spriteNum == 2) {
-                spriteNum = 1;
+            spriteCounter++;
+            if (spriteCounter > 12) {
+                if (spriteNum == 1) {
+                    spriteNum = 2;
+                } else if (spriteNum == 2) {
+                    spriteNum = 1;
+                }
+                spriteCounter = 0;
             }
-            spriteCounter = 0;
+        } else {
+
         }
     }
 

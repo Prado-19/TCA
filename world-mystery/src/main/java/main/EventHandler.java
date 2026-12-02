@@ -63,6 +63,9 @@ public class EventHandler{
             else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
                 teleport(0, 4, 20);
             }
+            // else if (hit(0, 10, 10, "any") == true) {
+            //     cutscene();
+            // }
             // else if (hit(1, 6, 8, "any") == true) {
             //     openInvestigationScreen(gp.investigationState);
             // }
@@ -111,4 +114,9 @@ public class EventHandler{
         gp.gameState = gp.investigationState;
         canTouchEvent = false;
     }
+
+    // public void cutscene() {
+    //     gp.gameState = gp.cutsceneState;
+    //     gp.csManager.sceneNum = gp.csManager.outro;
+    // }
 }
