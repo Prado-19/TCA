@@ -17,6 +17,8 @@ import javax.swing.JPanel;
 import ai.PathFinder;
 import entity.Entity;
 import entity.Player;
+import jdbc.ConfiguracaoDAO;
+import jdbc.UsuarioDAO;
 import tile.Map;
 import tile.TileManager;
 import tile_interactive.InteractiveTile;
@@ -83,6 +85,8 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int investigationState = 8;
     public final int mapState = 9;
     public final int cutsceneState = 10;
+    public final int loadGameState = 11;
+    public final int createCharacter = 12;
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight)); // tamanho sugerido da janela

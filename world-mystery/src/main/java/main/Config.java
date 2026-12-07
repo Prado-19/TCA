@@ -1,10 +1,7 @@
 package main;
 
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
 
 public class Config {
 
@@ -15,30 +12,30 @@ public class Config {
     }
 
     public void saveConfig() {
-        try {
-            BufferedWriter bw = new BufferedWriter(new FileWriter("config.txt"));
+        // try {
+        //     BufferedWriter bw = new BufferedWriter(new FileWriter("config.txt"));
 
-            // FULL SCREEN
-            if (gp.fullScreenOn == true) {
-                bw.write("On");
-            }
-            if (gp.fullScreenOn == false) {
-                bw.write("Off");
-            }
-            bw.newLine();
+        //     // FULL SCREEN
+        //     if (gp.fullScreenOn == true) {
+        //         bw.write("On");
+        //     }
+        //     if (gp.fullScreenOn == false) {
+        //         bw.write("Off");
+        //     }
+        //     bw.newLine();
 
-            // MUSIC VOLUME
-            bw.write(String.valueOf(gp.music.volumeScale));
-            bw.newLine();
+        //     // MUSIC VOLUME
+        //     bw.write(String.valueOf(gp.music.volumeScale));
+        //     bw.newLine();
 
-            // SE
-            bw.write(String.valueOf(gp.se.volumeScale));
-            bw.newLine();
+        //     // SE
+        //     bw.write(String.valueOf(gp.se.volumeScale));
+        //     bw.newLine();
 
-            bw.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        //     bw.close();
+        // } catch (IOException e) {
+        //     e.printStackTrace();
+        // }
     }
 
     public void loadConfig() {

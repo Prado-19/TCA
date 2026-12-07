@@ -1,6 +1,7 @@
 package main;
 
 import java.net.URL;
+
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
@@ -11,7 +12,7 @@ public class Sound {
     Clip clip;
     URL soundURL[] = new URL[30];
     FloatControl fc;
-    int volumeScale = 3;
+    int volumeScale = 4;
     float volume;
 
     public Sound() {

@@ -66,6 +66,13 @@ public class UI {
         if (gp.gameState == gp.titleState) {
             drawTitleScreen();
         }
+        if (gp.gameState == gp.loadGameState) {
+            drawLoadGameScreen();
+        }
+
+        if (gp.gameState == gp.createCharacter) {
+            drawCreateCharacterScreen();
+        }
         // ESTADO DE JOGO
         if (gp.gameState == gp.playState) {
             drawMessage();
@@ -182,6 +189,126 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
         if (commandNum == 3) {
+            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
+        }
+    }
+
+    public void drawLoadGameScreen() {
+        g2.setColor(Color.BLACK);
+        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+
+        // IMAGEM TELA
+        try {
+            screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
+
+        // TÍTULO
+        g2.setFont(C059_80);
+        String text = "WORLD MYSTERY";
+        int x = getXforCenteredText(text);
+        int y = gp.tileSize * 6;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+
+        // IMAGEM SETA
+        try {
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow-white.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // MENU
+        g2.setFont(C059_40);
+        text = "JOGO 1";
+        x = getXforCenteredText(text);
+        y += gp.tileSize * 3;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+        if (commandNum == 0) {
+            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
+        }
+
+        text = "VOLTAR";
+        x = getXforCenteredText(text);
+        y += gp.tileSize;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+        if (commandNum == 1) {
+            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
+        }
+    }
+
+    public void drawCreateCharacterScreen() {
+        g2.setColor(Color.BLACK);
+        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+
+        // IMAGEM TELA
+        try {
+            screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
+
+        // TÍTULO
+        g2.setFont(C059_80);
+        String text = "WORLD MYSTERY";
+        int x = getXforCenteredText(text);
+        int y = gp.tileSize * 6;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+
+        // IMAGEM SETA
+        try {
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow-white.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // MENU
+        g2.setFont(C059_40);
+        text = "CRIAR PERSONAGEM";
+        x = getXforCenteredText(text);
+        y += gp.tileSize * 3;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+        if (commandNum == 0) {
+            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
+        }
+
+        text = "CANCELAR";
+        x = getXforCenteredText(text);
+        y += gp.tileSize;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
+        if (commandNum == 1) {
             g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
     }
