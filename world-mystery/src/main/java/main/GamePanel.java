@@ -17,8 +17,6 @@ import javax.swing.JPanel;
 import ai.PathFinder;
 import entity.Entity;
 import entity.Player;
-import jdbc.ConfiguracaoDAO;
-import jdbc.UsuarioDAO;
 import tile.Map;
 import tile.TileManager;
 import tile_interactive.InteractiveTile;
@@ -35,8 +33,8 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int screenHeight = tileSize * maxScreenRow; // altura máxima da tela 960 pixels
 
     // CONFIGURAÇÕES WORLD
-    public final int maxWorldCol = 64; // quantidade de blocos na coluna
-    public final int maxWorldRow = 64; // quantidade de blocos na linha
+    public final int maxWorldCol = 100; // quantidade de blocos na coluna
+    public final int maxWorldRow = 100; // quantidade de blocos na linha
     public final int maxMap = 10; // quantidade de mapas 
     public int currentMap = 0; // mapa atual
 
