@@ -12,7 +12,7 @@ public class Sound {
     Clip clip;
     URL soundURL[] = new URL[30];
     FloatControl fc;
-    int volumeScale = 4;
+    int volumeScale;
     float volume;
 
     public Sound() {
@@ -45,7 +45,9 @@ public class Sound {
     }
 
     public void stop() {
-        clip.stop();
+        if (clip != null) {
+            clip.stop();
+        }
     }
 
     public void checkVolume() {

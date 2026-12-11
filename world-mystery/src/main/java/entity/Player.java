@@ -1,5 +1,6 @@
 package entity;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
@@ -25,29 +26,19 @@ public class Player extends Entity {
 
         // ÁREA DE COLISÃO
         solidArea = new Rectangle();
-        solidArea.x = 14;
+        solidArea.x = 16;
         solidArea.y = 20;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
-        solidArea.width = 36;
-        solidArea.height = 44;
-
-        name = "Player";
+        solidArea.width = 28;
+        solidArea.height = 36;
 
         setDefaultValues();
         
     }
 
     public void setDefaultValues() {
-        worldX = gp.tileSize * 15; // posição inicial X do player
-        worldY = gp.tileSize * 20; // posição inicial Y do player
-        speed = 4; // velocidade do player
-        direction = "down"; // direção inicial do player
-        level = 1; // nível base do player
-        nextLevelExp = 5; // quantidade de exp para o nível 2
-        attack = getAttack();
-        defense = getDefense();
-        coin = 0;
+        speed = 3; // velocidade do player
         getPlayerImage();
         setItems();
         setDialogue();
@@ -186,8 +177,8 @@ public class Player extends Entity {
         }
 
         // // ÁREA DE COLISÃO VISÍVEL
-        // g2.setColor(Color.RED);
-        // g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
+        g2.setColor(Color.RED);
+        g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
     }
 
     public void update() {
@@ -271,14 +262,6 @@ public class Player extends Entity {
 
     public void setItems() {
     }
- 
-    public int getAttack() {
-        return attack = 5;
-    }
-    
-    public int getDefense() {
-        return defense = 5;
-    }
 
     public void damageInteractiveTile(int i) {
         if (i != 999 && gp.iTile[gp.currentMap][i].destructible == true && gp.keyH.ePressed) {
@@ -313,18 +296,7 @@ public class Player extends Entity {
             if (gp.keyH.spacePressed == true) {
                 gp.npc[gp.currentMap][i].speak();
                 gp.ui.addMessage("NPC");
-                gp.ui.addMessage("Exp + " + gp.npc[gp.currentMap][i].exp);
-                exp += gp.npc[gp.currentMap][i].exp;
-                checkLevelUp();
             }
-        }
-    }   
-
-    public void checkLevelUp() {
-        if (exp >= nextLevelExp) {
-            level++;
-            nextLevelExp *= 2;
-            gp.ui.addMessage("You are Level " + level + " now!");
         }
     }
 

@@ -45,12 +45,7 @@ public class Entity {
     // ATRIBUTOS PERSONAGEM mudas depois
     public String name;
     public int speed;
-    public int level;
-    public int attack;
-    public int defense;
     public int coin;
-    public int nextLevelExp;
-    public int exp;
 
     // ATRIBUTOS ITENS
     public ArrayList<Entity> inventory = new ArrayList<>();

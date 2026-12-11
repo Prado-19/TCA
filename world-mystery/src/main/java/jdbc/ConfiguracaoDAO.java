@@ -7,15 +7,13 @@ import java.sql.SQLException;
 
 public class ConfiguracaoDAO {
 
-    public void insert(int idUsuario, int musica, int efeitoSonoro, boolean telaCheia) {
-        String sql = "INSERT INTO configuracao (musica, efeito_sonoro, tela_cheia, usuario_id) VALUES (?,?,?,?)";
+    public void insert(int musica, int efeitoSonoro, boolean telaCheia) {
+        String sql = "INSERT INTO configuracao (musica, efeito_sonoro) VALUES (?,?)";
 
         try (Connection conn = Conexao.conectarBD();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, musica);
             stmt.setInt(2, efeitoSonoro);
-            stmt.setBoolean(3, telaCheia);
-            stmt.setInt(4, idUsuario);
             stmt.executeUpdate();
             System.out.println("configurações inserido com sucesso!");
         } catch (SQLException e) {
@@ -33,9 +31,7 @@ public class ConfiguracaoDAO {
                     int idConfiguracao = rs.getInt("id_configuracao");
                     int musica = rs.getInt("musica");
                     int efeitoSonoro = rs.getInt("efeito_sonoro");
-                    boolean telaCheia = rs.getBoolean("tela_cheia");
-                    int idUsuario = rs.getInt("usuario_id");
-                    System.out.println("ID configuração: " + idConfiguracao + ", música: " + musica + ", efeito sonoro: " + efeitoSonoro + ", tela cheia: " + telaCheia + ", ID usuário: " + idUsuario);        
+                    System.out.println("ID configuração: " + idConfiguracao + ", música: " + musica + ", efeito sonoro: " + efeitoSonoro);        
                 }
         } catch (SQLException e) {
             System.err.println("Erro ao listar configurações: " + e.getMessage());
@@ -57,17 +53,13 @@ public class ConfiguracaoDAO {
         }
     }
 
-    public void updateMusic(int idUsuario, int musica) {
-        String sql = "UPDATE configuracao c " +
-                     "INNER JOIN usuario u ON c.usuario_id = u.id_usuario " +
-                     "SET c.musica = ? " +
-                     "WHERE u.id_usuario = ?";
+    public void updateMusic(int musica) {
+        String sql = "UPDATE configuracao SET musica = ? WHERE id_configuracao = 1";
 
         try (Connection conexao = Conexao.conectarBD();
             PreparedStatement stmt = conexao.prepareStatement(sql)) {
 
             stmt.setInt(1, musica);
-            stmt.setInt(2, idUsuario);
             stmt.executeUpdate();
             System.out.println("Registro atualizado com sucesso!");
 
@@ -76,17 +68,13 @@ public class ConfiguracaoDAO {
         }
     }
 
-    public void updateSFX(int idUsuario, int efeitoSonoro) {
-        String sql = "UPDATE configuracao c " +
-                     "INNER JOIN usuario u ON c.usuario_id = u.id_usuario " +
-                     "SET c.efeito_sonoro = ? " +
-                     "WHERE u.id_usuario = ?";
+    public void updateSFX(int efeitoSonoro) {
+        String sql = "UPDATE configuracao SET efeito_sonoro = ? WHERE id_configuracao = 1";
 
         try (Connection conexao = Conexao.conectarBD();
             PreparedStatement stmt = conexao.prepareStatement(sql)) {
 
             stmt.setInt(1, efeitoSonoro);
-            stmt.setInt(2, idUsuario);
             stmt.executeUpdate();
             System.out.println("Registro atualizado com sucesso!");
 
@@ -95,33 +83,12 @@ public class ConfiguracaoDAO {
         }
     }
 
-    public void updateFullScreen(int idUsuario, boolean telaCheia) {
-        String sql = "UPDATE configuracao c " +
-                     "INNER JOIN usuario u ON c.usuario_id = u.id_usuario " +
-                     "SET c.tela_cheia = ? " +
-                     "WHERE u.id_usuario = ?";
-
-        try (Connection conexao = Conexao.conectarBD();
-            PreparedStatement stmt = conexao.prepareStatement(sql)) {
-
-            stmt.setBoolean(1, telaCheia);
-            stmt.setInt(2, idUsuario);
-            stmt.executeUpdate();
-            System.out.println("Registro atualizado com sucesso!");
-
-        } catch (SQLException e) {
-            System.err.println("Erro ao atualizar: " + e.getMessage());
-        }
-    }
-
-    public int getMusic(int idUsuario) { 
+    public int getMusic() { 
         int getMusic = 0;
-        String sql = "SELECT musica FROM configuracao WHERE usuario_id = ?";
+        String sql = "SELECT musica FROM configuracao WHERE id_configuracao = 1";
 
         try (Connection conexao = Conexao.conectarBD();
             PreparedStatement stmt = conexao.prepareStatement(sql)) {
-            
-            stmt.setInt(1, idUsuario);
 
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
@@ -129,7 +96,7 @@ public class ConfiguracaoDAO {
 
                     System.out.println("Música: " + getMusic);
                 } else {
-                    System.out.println("Nenhuma configuração encontrada para o usuário ID: " + idUsuario);
+                    System.out.println("Nenhuma configuração encontrada para o usuário ID: ");
                 }
             }
 
@@ -139,14 +106,12 @@ public class ConfiguracaoDAO {
         return getMusic;
     }
 
-    public int getSFX(int idUsuario) {
+    public int getSFX() {
         int getSFX = 0;
-        String sql = "SELECT efeito_sonoro FROM configuracao WHERE usuario_id = ?";
+        String sql = "SELECT efeito_sonoro FROM configuracao WHERE id_configuracao = 1";
 
         try (Connection conexao = Conexao.conectarBD();
             PreparedStatement stmt = conexao.prepareStatement(sql)) {
-            
-            stmt.setInt(1, idUsuario);
 
             try (ResultSet rs = stmt.executeQuery()) {
                 
@@ -155,7 +120,7 @@ public class ConfiguracaoDAO {
 
                     System.out.println("Efeito Sonoro: " + getSFX);
                 } else {
-                    System.out.println("Nenhuma configuração encontrada para o usuário ID: " + idUsuario);
+                    System.out.println("Nenhuma configuração encontrada para o usuário ID: ");
                 }
             }
 

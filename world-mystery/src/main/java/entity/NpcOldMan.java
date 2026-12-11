@@ -9,7 +9,6 @@ public class NpcOldMan extends Entity{
         
         direction = "down";
         speed = 1;
-        exp = 3;
         name = "Old Man";
         type = type_npc;
 

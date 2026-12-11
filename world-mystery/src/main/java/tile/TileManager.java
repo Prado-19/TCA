@@ -128,6 +128,8 @@ public class TileManager {
             setup(96, "house-1/interior/interior-1-7-3", false);
             setup(97, "house-1/interior/interior-1-7-4", false);
             setup(98, "house-1/interior/interior-1-8-1", false);
+
+            
             setup(100, "100", false);
             setup(101, "101", false);
             setup(102, "102", false);
@@ -169,8 +171,8 @@ public class TileManager {
             setup(138, "138", false);
             setup(139, "139", false);
             setup(140, "140", false);
-            setup(141, "141", false);
-            setup(142, "142", false);
+            setup(141, "141", true);
+            setup(142, "142", true);
             setup(143, "143", true);
             setup(144, "144", true);
             setup(145, "145", true);

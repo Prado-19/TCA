@@ -5,6 +5,7 @@ import java.awt.event.KeyListener;
 import java.util.Collections;
 
 import jdbc.ConfiguracaoDAO;
+import jdbc.PlayerDAO;
 import jdbc.UsuarioDAO;
 
 public class KeyHandler implements KeyListener {
@@ -43,7 +44,7 @@ public class KeyHandler implements KeyListener {
             loadGameState(code);
         }
 
-        else if (gp.gameState == gp.createCharacter) {
+        else if (gp.gameState == gp.createCharacterState) {
             createCharacterState(code);
         }
         // ESTADO DE JOGO
@@ -78,6 +79,10 @@ public class KeyHandler implements KeyListener {
         else if (gp.gameState == gp.mapState) {
             mapState(code);
         }
+
+        if (gp.gameState == gp.controlsState) {
+            controlsState(code);
+        }
     }
 
     @Override
@@ -109,6 +114,43 @@ public class KeyHandler implements KeyListener {
         }
     }
 
+    public void controlsState(int code) {
+        if (code == KeyEvent.VK_W) {
+            gp.ui.commandNum--;
+            if (gp.ui.commandNum < 0) {
+                gp.ui.commandNum = 3;
+            }
+            gp.playSE(5);
+        }
+        if (code == KeyEvent.VK_S) {
+            gp.ui.commandNum++;
+            if (gp.ui.commandNum > 3) {
+                gp.ui.commandNum = 0;
+            }
+            gp.playSE(5);
+        }
+        if (code == KeyEvent.VK_UP) {
+            gp.ui.commandNum--;
+            if (gp.ui.commandNum < 0) {
+                gp.ui.commandNum = 3;
+            }
+            gp.playSE(5);
+        }
+        if (code == KeyEvent.VK_DOWN) {
+            gp.ui.commandNum++;
+            if (gp.ui.commandNum > 3) {
+                gp.ui.commandNum = 0;
+            }
+            gp.playSE(5);
+        }
+        if (code == KeyEvent.VK_SPACE) {
+            if (gp.ui.commandNum == 1) {
+                gp.gameState = gp.titleState;
+                gp.ui.commandNum = 0;
+            }
+        }
+    }
+    
     public void titleState(int code) {
         if (code == KeyEvent.VK_W) {
             gp.ui.commandNum--;
@@ -141,8 +183,42 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_SPACE) {
             if (gp.ui.commandNum == 0) {
                 gp.playSE(5);
-                gp.gameState = gp.createCharacter;
+                gp.gameState = gp.playState;
                 gp.ui.commandNum = 0;
+                gp.playMusic(0);
+
+                // CRIAR USUÁRIO NO BANCO DE DADOS
+                UsuarioDAO usuarioDAO = new UsuarioDAO();
+                usuarioDAO.insert("Isa");
+                usuarioDAO.list();
+
+                // CRIAR CONFIGURAÇÃO NO BANCO DE DADOS
+                ConfiguracaoDAO configuracaoDAO = new ConfiguracaoDAO();
+                configuracaoDAO.insert(4, 4, false);
+                gp.music.volumeScale = 4;
+                gp.se.volumeScale = 4;
+                configuracaoDAO.list();
+
+                // PLAYER
+                PlayerDAO playerDAO = new PlayerDAO();
+                playerDAO.insert(42, 11, "down", 0);
+                gp.player.worldX = 42 * gp.tileSize;
+                gp.player.worldY = 11 * gp.tileSize;
+                gp.player.direction = "down"; // direção inicial do player
+                gp.player.coin = 0; // quantidade inicial de moedas do player
+                playerDAO.list();
+                
+                // // INVENTARIO
+                // InventarioDAO inventarioDAO = new InventarioDAO();
+                // inventarioDAO.insert(25);
+                // inventarioDAO.list();
+                // // inventarioDAO.delete(1);
+
+                // // ITEM
+                // ItemDAO itemDAO = new ItemDAO();
+                // itemDAO.insert("Espada", "Arma");
+                // itemDAO.list();
+                // // itemDAO.delete(1);
             }
             if (gp.ui.commandNum == 1) {
                 gp.playSE(5);
@@ -150,6 +226,9 @@ public class KeyHandler implements KeyListener {
                 gp.ui.commandNum = 0;
             }
             if (gp.ui.commandNum == 2) {
+                gp.playSE(5);
+                gp.gameState = gp.controlsState;
+                gp.ui.commandNum = 0;
             }
             if (gp.ui.commandNum == 3) {
                 System.exit(0);
@@ -190,10 +269,18 @@ public class KeyHandler implements KeyListener {
             if (gp.ui.commandNum == 0) {
                 // RECUPERA CONFIGURAÇÃO NO BANCO DE DADOS
                 ConfiguracaoDAO configuracaoDAO = new ConfiguracaoDAO();
-                configuracaoDAO.getMusic(1);
-                configuracaoDAO.getSFX(1);
+                gp.music.volumeScale = configuracaoDAO.getMusic();
+                gp.se.volumeScale = configuracaoDAO.getSFX();
                 configuracaoDAO.list();
-                gp.gameState = gp.playState;
+
+                PlayerDAO playerDAO = new PlayerDAO();
+                playerDAO.insert((gp.player.worldX + gp.player.solidArea.x) / gp.tileSize, (gp.player.worldY + gp.player.solidArea.y) / gp.tileSize, gp.player.direction, gp.player.coin);
+                gp.player.worldX = playerDAO.getPosicaoX() * gp.tileSize;
+                gp.player.worldY = playerDAO.getPosicaoY() * gp.tileSize;
+                gp.player.direction = playerDAO.getDirecaoPlayer();
+                gp.player.coin = playerDAO.getMoedas();
+                playerDAO.list();
+                gp.gameState = gp.playState; 
             }
             if (gp.ui.commandNum == 1) {
                 gp.gameState = gp.titleState;
@@ -231,25 +318,7 @@ public class KeyHandler implements KeyListener {
             }
             gp.playSE(5);
         }
-        if (code == KeyEvent.VK_SPACE) {
-            if (gp.ui.commandNum == 0) {
-                gp.playMusic(0);
-                gp.gameState = gp.playState;
-                // CRIAR USUÁRIO NO BANCO DE DADOS
-                UsuarioDAO usuarioDAO = new UsuarioDAO();
-                usuarioDAO.insert("Isa");
-                usuarioDAO.list();
-
-                // CRIAR CONFIGURAÇÃO NO BANCO DE DADOS
-                ConfiguracaoDAO configuracaoDAO = new ConfiguracaoDAO();
-                configuracaoDAO.insert(1, 4, 4, gp.fullScreenOn);
-                configuracaoDAO.list();
-            }
-            if (gp.ui.commandNum == 1) {
-                gp.gameState = gp.titleState;
-                gp.ui.commandNum = 0;
-            }
-        }
+        
     }
 
     public void playState(int code) {
@@ -329,14 +398,6 @@ public class KeyHandler implements KeyListener {
         // MAPA
         if (code == KeyEvent.VK_M) {
             gp.gameState = gp.mapState;
-        }
-        // MINI MAPA
-        if (code == KeyEvent.VK_X) {
-            if (gp.map.miniMapOn == true) {
-                gp.map.miniMapOn = false;
-            } else {
-                gp.map.miniMapOn = true;
-            }
         }
         // DEBUG
         if (code == KeyEvent.VK_T) {
@@ -573,7 +634,7 @@ public class KeyHandler implements KeyListener {
             case 0:
                 maxCommandNum = 4;
                 break;
-            case 3:
+            case 2:
                 maxCommandNum = 1;
                 break;
         }
@@ -611,27 +672,10 @@ public class KeyHandler implements KeyListener {
                 if (gp.ui.commandNum == 0 && gp.music.volumeScale > 0) {
                     gp.music.volumeScale--;
                     gp.music.checkVolume();
-                    configuracaoDAO.updateMusic(1, gp.music.volumeScale);
-                    configuracaoDAO.list();
                 }
                 if (gp.ui.commandNum == 1 && gp.se.volumeScale > 0) {
                         gp.se.volumeScale--;
                         gp.se.checkVolume();
-                        configuracaoDAO.updateSFX(1, gp.se.volumeScale);
-                        configuracaoDAO.list();
-                }
-                if (gp.ui.commandNum == 2) {
-                    if (gp.fullScreenOn == false) {
-                        gp.fullScreenOn = true;
-                        configuracaoDAO.updateFullScreen(1, gp.fullScreenOn);
-                        configuracaoDAO.list();
-                    }
-                    else if (gp.fullScreenOn == true) {
-                        gp.fullScreenOn = false;
-                        configuracaoDAO.updateFullScreen(1, gp.fullScreenOn);
-                        configuracaoDAO.list();
-                    }
-                    gp.ui.subState = 1;
                 }
             }
         }
@@ -640,27 +684,11 @@ public class KeyHandler implements KeyListener {
                 if (gp.ui.commandNum == 0 && gp.music.volumeScale < 5) {
                     gp.music.volumeScale++;
                     gp.music.checkVolume();
-                    configuracaoDAO.updateMusic(1, gp.music.volumeScale);
-                    configuracaoDAO.list();
+                    
                 }
                 if (gp.ui.commandNum == 1 && gp.se.volumeScale < 5) {
                     gp.se.volumeScale++;
                     gp.se.checkVolume();
-                    configuracaoDAO.updateSFX(1, gp.se.volumeScale);
-                    configuracaoDAO.list();
-                }
-                if (gp.ui.commandNum == 2) {
-                    if (gp.fullScreenOn == false) {
-                        gp.fullScreenOn = true;
-                        configuracaoDAO.updateFullScreen(1, gp.fullScreenOn);
-                        configuracaoDAO.list();
-                    }
-                    else if (gp.fullScreenOn == true) {
-                        gp.fullScreenOn = false;
-                        configuracaoDAO.updateFullScreen(1, gp.fullScreenOn);
-                        configuracaoDAO.list();
-                    }
-                    gp.ui.subState = 1;
                 }
             }
         }
@@ -669,27 +697,10 @@ public class KeyHandler implements KeyListener {
                 if (gp.ui.commandNum == 0 && gp.music.volumeScale > 0) {
                     gp.music.volumeScale--;
                     gp.music.checkVolume();
-                    configuracaoDAO.updateMusic(1, gp.music.volumeScale);
-                    configuracaoDAO.list();
                 }
                 if (gp.ui.commandNum == 1 && gp.se.volumeScale > 0) {
                     gp.se.volumeScale--;
                     gp.se.checkVolume();
-                    configuracaoDAO.updateSFX(1, gp.se.volumeScale);
-                    configuracaoDAO.list();
-                }
-                if (gp.ui.commandNum == 2) {
-                    if (gp.fullScreenOn == false) {
-                        gp.fullScreenOn = true;
-                        configuracaoDAO.updateFullScreen(1, gp.fullScreenOn);
-                        configuracaoDAO.list();
-                    }
-                    else if (gp.fullScreenOn == true) {
-                        gp.fullScreenOn = false;
-                        configuracaoDAO.updateFullScreen(1, gp.fullScreenOn);
-                        configuracaoDAO.list();
-                    }
-                    gp.ui.subState = 1;
                 }
             }
         }
@@ -698,29 +709,21 @@ public class KeyHandler implements KeyListener {
                 if (gp.ui.commandNum == 0 && gp.music.volumeScale < 5) {
                     gp.music.volumeScale++;
                     gp.music.checkVolume();
-                    configuracaoDAO.updateMusic(1, gp.music.volumeScale);
-                    configuracaoDAO.list();
                 }
                 if (gp.ui.commandNum == 1 && gp.se.volumeScale < 5) {
                     gp.se.volumeScale++;
                     gp.se.checkVolume();
-                    configuracaoDAO.updateSFX(1, gp.se.volumeScale);
-                    configuracaoDAO.list();
-                }
-                if (gp.ui.commandNum == 2) {
-                    if (gp.fullScreenOn == false) {
-                        gp.fullScreenOn = true;
-                        configuracaoDAO.updateFullScreen(1, gp.fullScreenOn);
-                        configuracaoDAO.list();
-                    }
-                    else if (gp.fullScreenOn == true) {
-                        gp.fullScreenOn = false;
-                        configuracaoDAO.updateFullScreen(1, gp.fullScreenOn);
-                        configuracaoDAO.list();
-                    }
-                    gp.ui.subState = 1;
                 }
             }
+        }
+        if (gp.ui.subState == 2) {
+            configuracaoDAO.updateMusic(gp.music.volumeScale);
+            configuracaoDAO.updateSFX(gp.se.volumeScale);
+            configuracaoDAO.list();
+
+            PlayerDAO playerDAO = new PlayerDAO();
+            playerDAO.update((gp.player.worldX + gp.player.solidArea.x) / gp.tileSize, (gp.player.worldY + gp.player.solidArea.y) / gp.tileSize, gp.player.direction, gp.player.coin);
+            playerDAO.list();
         }
     }
 }

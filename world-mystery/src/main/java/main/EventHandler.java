@@ -45,7 +45,7 @@ public class EventHandler{
     }
 
     public void setDialogue() {
-        eventMaster.dialogues[0][0] = "Alo mâe";
+        eventMaster.dialogues[0][0] = "Os desenvolvedores não trabalharam\npara finalizar o jogo por isso não deu\npara terminar!";
     }
 
     public void checkEvent() {
@@ -57,12 +57,75 @@ public class EventHandler{
         }
 
         if (canTouchEvent == true) {
-            if (hit(0, 4, 20, "any") == true) {
-                teleport(1, 3, 7);
+            // CASA 1
+            if (hit(0, 36, 19, "up") == true) {
+                teleport(1, 3, 8);
             }
             else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
-                teleport(0, 4, 20);
+                teleport(0, 36, 19);
             }
+
+            // CASA 2
+            else if (hit(0, 49,18, "up") == true) {
+                teleport(1, 3, 8);
+            }
+            else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
+                teleport(0, 49,18);
+            }
+
+            // CASA 3
+            else if (hit(0, 54, 16, "up") == true) {
+                teleport(1, 3, 8);
+            }
+            else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
+                teleport(0, 54, 16);
+            }
+
+            // CASA 4
+            else if (hit(0, 56,21, "up") == true) {
+                teleport(1, 3, 8);
+            }
+            else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
+                teleport(0, 56, 21);
+            }
+
+            // CASA 5
+            else if (hit(0, 48,25, "up") == true) {
+                teleport(1, 3, 8);
+            }
+            else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
+                teleport(0, 48,25);
+            }
+
+            // CASA 6
+            else if (hit(0, 28,27, "up") == true) {
+                teleport(1, 3, 8);
+            }
+            else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
+                teleport(0, 28,27);
+            }
+
+            // CASA 7
+            else if (hit(0, 18,25, "up") == true) {
+                teleport(1, 3, 8);
+            }
+            else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
+                teleport(0, 18,25);
+            }
+
+            // CASA 8
+            else if (hit(0, 27, 34, "up") == true) {
+                teleport(1, 3, 8);
+            }
+            else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
+                teleport(0, 27, 24);
+            }
+
+            // CASAS AINDA NÃO FINALIZADAS
+            else if (hit(0, 43, 84, "up") == true || hit(0, 34, 75, "up") == true || hit(0, 27, 72, "up") == true || hit(0, 38, 68, "up") == true || hit(0, 47, 65, "up") == true || hit(0, 28, 63, "up") == true || hit(0, 34, 56, "up") == true || hit(0, 42, 55, "up") == true || hit(0, 51, 57, "up") == true || hit(0, 57, 60, "up") == true || hit(0, 66, 61, "up") == true || hit(0, 77, 77, "up") == true || hit(0, 67, 74, "up") == true || hit(0, 73, 68, "up") == true || hit(0, 82, 63, "up") == true || hit(0, 76, 60, "up") == true || hit(0, 69, 54, "up") == true || hit(0, 84, 53, "up") == true || hit(0, 79, 47, "up") == true || hit(0, 71, 48, "up") == true || hit(0, 61, 53, "up") == true || hit(0, 24, 53, "up") == true || hit(0, 18, 48, "up") == true || hit(0, 30, 47, "up") == true || hit(0, 23, 40, "up") == true || hit(0, 33, 39, "up") == true || hit(0, 40, 43, "up") == true || hit(0, 48, 43, "up") == true || hit(0, 45, 38, "up") == true || hit(0, 60, 43, "up") == true || hit(0, 74, 39, "up") == true || hit(0, 83, 37, "up") == true || hit(0, 67, 34, "up") == true) {
+                lockedDoor();
+            }
+
             // else if (hit(0, 10, 10, "any") == true) {
             //     cutscene();
             // }
@@ -112,6 +175,11 @@ public class EventHandler{
         gp.ui.currentNewspaper = 0;
         eventMaster.startDialogue(eventMaster, 0);
         gp.gameState = gp.investigationState;
+        canTouchEvent = false;
+    }
+
+    public void lockedDoor() {
+        eventMaster.startDialogue(eventMaster, 0);
         canTouchEvent = false;
     }
 

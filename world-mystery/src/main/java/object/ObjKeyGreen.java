@@ -9,7 +9,7 @@ public class ObjKeyGreen extends Entity{
         super(gp);
 
         type = type_usable;
-        name = "Key Green";
+        name = "Chave verde";
         down1 = setup("/objects/key_green");
         price = 1;
     }

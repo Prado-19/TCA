@@ -1,10 +1,5 @@
 package main;
 
-import entity.NpcMerchant;
-import entity.NpcOldMan;
-import object.ObjKeyBlue;
-import tile_interactive.IT_DryTree;
-
 public class AssetSetter {
 
     GamePanel gp;
@@ -15,12 +10,12 @@ public class AssetSetter {
 
     public void setObject () {
         // MAPA 0
-        int i = 0;
-        int mapNum = 0;
-        gp.obj[mapNum][i] = new ObjKeyBlue(gp);
-        gp.obj[mapNum][i].worldX = gp.tileSize * 13;
-        gp.obj[mapNum][i].worldY = gp.tileSize * 12;
-        i++;
+        // int i = 0;
+        // int mapNum = 0;
+        // gp.obj[mapNum][i] = new ObjKeyBlue(gp);
+        // gp.obj[mapNum][i].worldX = gp.tileSize * 13;
+        // gp.obj[mapNum][i].worldY = gp.tileSize * 12;
+        // i++;
 
         // MAPA 1
         // i = 0;
@@ -29,8 +24,8 @@ public class AssetSetter {
 
     public void setNPC() {
         // MAPA 0
-        int i = 0;
-        int mapNum = 0;
+        // int i = 0;
+        // int mapNum = 0;
         // gp.npc[mapNum][i] = new NpcOldMan(gp);
         // gp.npc[mapNum][i].worldX = gp.tileSize * 15;
         // gp.npc[mapNum][i].worldY = gp.tileSize * 12;
@@ -52,34 +47,34 @@ public class AssetSetter {
         // i++;
 
         // MAPA 1
-        i = 0;
-        mapNum++;
-        gp.npc[mapNum][i] = new NpcOldMan(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 3;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 7;
-        i++;
+        // i = 0;
+        // mapNum++;
+        // gp.npc[mapNum][i] = new NpcOldMan(gp);
+        // gp.npc[mapNum][i].worldX = gp.tileSize * 3;
+        // gp.npc[mapNum][i].worldY = gp.tileSize * 7;
+        // i++;
 
-        gp.npc[mapNum][i] = new NpcMerchant(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 3;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 7;
-        i++;
+        // gp.npc[mapNum][i] = new NpcMerchant(gp);
+        // gp.npc[mapNum][i].worldX = gp.tileSize * 3;
+        // gp.npc[mapNum][i].worldY = gp.tileSize * 7;
+        // i++;
     }
 
     public void setInteractiveTile() {
         // MAPA 0
-        int i = 0;
-        int mapNum = 0;
-        gp.iTile[mapNum][i] = new IT_DryTree(gp, 4, 4);
-        i++;
+        // int i = 0;
+        // int mapNum = 0;
+        // gp.iTile[mapNum][i] = new IT_DryTree(gp, 4, 4);
+        // i++;
 
-        gp.iTile[mapNum][i] = new IT_DryTree(gp, 5, 4);
-        i++;
+        // gp.iTile[mapNum][i] = new IT_DryTree(gp, 5, 4);
+        // i++;
 
-        gp.iTile[mapNum][i] = new IT_DryTree(gp, 6, 4);
-        i++;
+        // gp.iTile[mapNum][i] = new IT_DryTree(gp, 6, 4);
+        // i++;
 
-        gp.iTile[mapNum][i] = new IT_DryTree(gp, 7, 4);
-        i++;
+        // gp.iTile[mapNum][i] = new IT_DryTree(gp, 7, 4);
+        // i++;
 
         // MAPA 1
     }

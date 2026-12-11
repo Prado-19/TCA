@@ -13,7 +13,6 @@ public class NpcMerchant extends Entity{
         
         direction = "down";
         speed = 1;
-        exp = 3;
         name = "Merchant";
 
         getImage();

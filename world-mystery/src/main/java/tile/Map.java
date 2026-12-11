@@ -27,7 +27,6 @@ public class Map extends TileManager{
         for (int i = 0; i < gp.maxMap; i++) {
             worldMap[i] = new BufferedImage(worldMapWidth, worldMapHeight, BufferedImage.TYPE_INT_ARGB);
             Graphics2D g2 = (Graphics2D)worldMap[i].createGraphics();
-
             int col = 0;
             int row = 0;
             
@@ -36,7 +35,6 @@ public class Map extends TileManager{
                 int x = gp.tileSize * col;
                 int y = gp.tileSize * row;
                 g2.drawImage(tile[tileNum].image, x, y, null);
-
                 col++;
                 if (col == gp.maxWorldCol) {
                     row++;
@@ -52,7 +50,7 @@ public class Map extends TileManager{
         g2.setColor(Color.BLACK);
         g2.drawRect(0, 0, gp.screenWidth, gp.screenHeight);
 
-        // DESENAR MAPA
+        // DESENHAR MAPA
         int width = 900;
         int height = 900;
         int x = gp.screenWidth / 2 - width / 2;
@@ -70,10 +68,10 @@ public class Map extends TileManager{
     public void drawMiniMap(Graphics2D g2) {
         if (miniMapOn == true) {
             // DESENHAR MINI MAPA
-            int width = 200;
-            int height = 200;
             int x = gp.tileSize;
             int y = gp.tileSize;
+            int width = 300;
+            int height = 300;
             g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.7f));
             g2.drawImage(worldMap[gp.currentMap], x, y, width, height, null);
 
