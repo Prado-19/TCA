@@ -212,16 +212,20 @@ public class Entity {
             }
 
             spriteCounter++;
-            if (spriteCounter > 12) {
-                if (spriteNum == 1) {
-                    spriteNum = 2;
-                } else if (spriteNum == 2) {
-                    spriteNum = 1;
+            if (spriteCounter > 6) {
+                switch (spriteNum) {
+                    case 1 -> spriteNum = 2;
+                    case 2 -> spriteNum = 3;
+                    case 3 -> spriteNum = 4;
+                    case 4 -> spriteNum = 5;
+                    case 5 -> spriteNum = 6;
+                    case 6 -> spriteNum = 7;
+                    case 7 -> spriteNum = 1;
                 }
                 spriteCounter = 0;
             }
         } else {
-
+            
         }
     }
 

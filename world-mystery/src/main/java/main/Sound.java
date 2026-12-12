@@ -16,7 +16,6 @@ public class Sound {
     float volume;
 
     public Sound() {
-
         soundURL[0] = getClass().getResource("/res/sound/music.wav");
         soundURL[1] = getClass().getResource("/res/sound/coin.wav");
         soundURL[2] = getClass().getResource("/res/sound/powerup.wav");
@@ -24,8 +23,8 @@ public class Sound {
         soundURL[4] = getClass().getResource("/res/sound/fanfare.wav");
         soundURL[5] = getClass().getResource("/res/sound/cursor.wav");
     }
-    public void setFile(int i) {
 
+    public void setFile(int i) {
         try {
             AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL[i]);
             clip = AudioSystem.getClip();
@@ -33,6 +32,7 @@ public class Sound {
             fc = (FloatControl)clip.getControl(FloatControl.Type.MASTER_GAIN);
             checkVolume();
         } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

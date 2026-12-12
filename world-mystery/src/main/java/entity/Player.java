@@ -30,7 +30,7 @@ public class Player extends Entity {
         solidArea.y = 20;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
-        solidArea.width = 28;
+        solidArea.width = 32;
         solidArea.height = 36;
 
         setDefaultValues();

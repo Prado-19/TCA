@@ -21,6 +21,15 @@ public class UI {
     public BufferedImage screenTiTle, image, arrow;
     public Entity npc;
 
+    {
+        try {
+            screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
+            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow-white.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     // TEXTOS
     Font C059_20, C059_30, C059_40, C059_60, C059_80;
     Color sombra, c1, c2, c3, c4;
@@ -62,10 +71,19 @@ public class UI {
     public void draw(Graphics2D g2) {
         this.g2 = g2;
 
+        // ESTADO DE INICÍO
+        if (gp.gameState == gp.homeState) {
+            drawHomeScreen();
+        }
         // ESTADO DE TÍTULO
         if (gp.gameState == gp.titleState) {
             drawTitleScreen();
         }
+
+        if (gp.gameState == gp.helpState) {
+            drawHelpScreen();
+        }
+
         if (gp.gameState == gp.loadGameState) {
             drawLoadGameScreen();
         }
@@ -108,41 +126,79 @@ public class UI {
             drawInvestigationsScreen();
         }
         // ESTADO DE CONTROLES
-        if (gp.gameState == gp.controlsState) {
-            drawControlsScreen();
-        }
+        
+        
     }
 
-    public void drawTitleScreen() {
+    public void drawHomeScreen() {
+        // DESENHAR QUADRO
         g2.setColor(Color.BLACK);
         g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
 
         // IMAGEM TELA
-        try {
-            screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
         g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
 
         // TÍTULO
         g2.setFont(C059_80);
-        String text = "WORLD MYSTERY";
+        String text = "BOSTON MYSTERY";
         int x = getXforCenteredText(text);
         int y = gp.tileSize * 6;
 
         g2.setColor(sombra);
-        g2.drawString(text, x + 3, y + 3); // sombra
+        g2.drawString(text, x + 3, y + 3); 
 
         g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y); // texto
+        g2.drawString(text, x, y);
 
-        // IMAGEM SETA
-        try {
-            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow-white.png"));
-        } catch (IOException e) {
-            e.printStackTrace();
+        // TEXTOS
+        g2.setFont(C059_20);
+        text = "PRESSIONE ENTER PARA INICIAR";
+        x = getXforCenteredText(text);
+        y = gp.tileSize * 9;
+
+        g2.setColor(new Color(45, 45, 45, counterTransition * 5));
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(new Color(255, 255, 255, counterTransition * 5));
+        g2.drawString(text, x, y);
+
+        // CONTADOR DE TRANSPARENCIA
+        counterTransition++;
+        if (counterTransition == 50) {
+            counterTransition = 0;
         }
+
+        g2.setFont(C059_20);
+        text = "FEITO POR: ISABELI & LEANDRO - 2026";
+        x = getXforCenteredText(text);
+        y = gp.tileSize * 14 + gp.tileSize / 2;
+
+        g2.setColor(new Color(45, 45, 45));
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(new Color(255, 255, 255));
+        g2.drawString(text, x, y);
+    }
+
+    public void drawTitleScreen() {
+        // DESENHAR QUADRO
+        g2.setColor(Color.BLACK);
+        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+        
+        // IMAGEM TELA
+        g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
+
+        // TÍTULO
+        g2.setFont(C059_80);
+        String text = "BOSTON MYSTERY";
+        int x = getXforCenteredText(text);
+        int y = gp.tileSize * 6;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y);
 
         // MENU
         g2.setFont(C059_40);
@@ -151,10 +207,10 @@ public class UI {
         y += gp.tileSize * 3;
 
         g2.setColor(sombra);
-        g2.drawString(text, x + 3, y + 3); // sombra
+        g2.drawString(text, x + 3, y + 3);
 
         g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y); // texto
+        g2.drawString(text, x, y);
         if (commandNum == 0) {
             g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
@@ -164,10 +220,10 @@ public class UI {
         y += gp.tileSize;
 
         g2.setColor(sombra);
-        g2.drawString(text, x + 3, y + 3); // sombra
+        g2.drawString(text, x + 3, y + 3);
 
         g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y); // texto
+        g2.drawString(text, x, y);
         if (commandNum == 1) {
             g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
@@ -175,11 +231,11 @@ public class UI {
         text = "OPÇÕES";
         x = getXforCenteredText(text);
         y += gp.tileSize;
-        g2.setColor(sombra); // sombra
+        g2.setColor(sombra);
         g2.drawString(text, x + 3, y + 3);
 
         g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y); // texto
+        g2.drawString(text, x, y);
         if (commandNum == 2) {
             g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
@@ -187,32 +243,44 @@ public class UI {
         text = "SAIR";
         x = getXforCenteredText(text);
         y += gp.tileSize;
-        g2.setColor(sombra); // sombra
+        g2.setColor(sombra);
         g2.drawString(text, x + 3, y + 3);
 
         g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y); // texto
+        g2.drawString(text, x, y);
         if (commandNum == 3) {
             g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
     }
 
-    public void drawControlsScreen() {
-        int frameX = gp.tileSize * 5;
+    public void drawHelpScreen() {
+        // DESENHAR QUADRO
+        g2.setColor(Color.BLACK);
+        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+
+        // DESENHAR FUNDO
+        g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
+
+        // DESENHAR TELA
+        int frameX = gp.tileSize * 4;
         int frameY = gp.tileSize;
-        int frameWidth = gp.tileSize * 10;
-        int frameHeight = gp.tileSize * 12;
+        int frameWidth = gp.tileSize * 12;
+        int frameHeight = gp.tileSize * 13;
         drawSubWindow(frameX, frameY, frameWidth, frameHeight);
-        
+
+        switch (subState) {
+            case 0 -> optionsGame(frameX, frameY);
+            case 1 -> optionsControls(frameX, frameY);
+            case 2 -> howToPlay(frameX, frameY);
+        }
+        gp.keyH.enterPressed = false;
+    }
+
+
+
+    public void optionsControls(int frameX, int frameY) {
         int textX;
         int textY;
-
-        // IMAGEM SETA
-        try {
-            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow.png"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
 
         // TÍTULO
         g2.setFont(C059_60);
@@ -253,8 +321,100 @@ public class UI {
         g2.drawString("VOLTAR", textX, textY);
         if (commandNum == 0) {
             g2.drawImage(arrow, textX - 40, textY - 31, 40, 40, null);
-            if (gp.keyH.spacePressed == true) {
+            if (gp.keyH.enterPressed == true) {
+                subState = 0;
                 commandNum = 0;
+            }
+        }
+    }
+
+    public void optionsGame(int frameX, int frameY) {
+        int textX;
+        int textY;
+
+        // TÍTULO
+        g2.setFont(C059_60);
+        String text = "OPÇÕES";
+        textX = getXforCenteredText(text);
+        textY = frameY + (gp.tileSize + (gp.tileSize / 2));
+        g2.drawString(text, textX, textY);
+
+        // MENU
+        g2.setFont(C059_30);
+        text = "CONTROLES";
+        textX = frameX + gp.tileSize;
+        textY += gp.tileSize * 2;
+        g2.drawString(text, textX, textY);
+        if (commandNum == 0) {
+            g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
+            if (gp.keyH.enterPressed == true) {
+                subState = 1;
+                commandNum = 0;
+            }
+        }
+
+        g2.setFont(C059_30);
+        text = "COMO JOGAR";
+        textX = frameX + gp.tileSize;
+        textY += gp.tileSize * 2;
+        g2.drawString(text, textX, textY);
+        if (commandNum == 1) {
+            g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
+            if (gp.keyH.enterPressed == true) {
+                subState = 2;
+                commandNum = 0;
+            }
+        }
+
+        // VOLTAR
+        g2.setFont(C059_30);
+        text = "VOLTAR";
+        textX = frameX + gp.tileSize;
+        textY += gp.tileSize * 2;
+        g2.drawString(text, textX, textY);
+        if (commandNum == 2) {
+            g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
+            if (gp.keyH.enterPressed == true) {
+                subState = 0;
+                commandNum = 2;
+                gp.gameState = gp.titleState;
+            }
+        }
+    }
+
+    public void howToPlay(int frameX, int frameY) {
+        int textX;
+        int textY;
+
+        // TÍTULO
+        g2.setFont(C059_60);
+        String text = "COMO JOGAR";
+        textX = getXforCenteredText(text);
+        textY = gp.tileSize * 2 + gp.tileSize / 3;
+        g2.drawString(text, textX, textY);
+
+        // TEXTO
+        g2.setFont(C059_20);
+        textY += gp.tileSize;
+        text = "O jogo se passa em uma cidade no campo no ano de 1984, onde\nvocê é o detetive e terá que encontrar e prender um assassino\nem série, para que isso aconteça você terá que passar por enigmas\nque te levarão até no assassino, é importante lembrar que um enigma\ndesbloqueia o outro epor isso você deve seguir a ordem do jogo.\nHaverá pelo mapa alguns NPCs que você poderá interagir e\ncomprar os itens que precisar para resolver os enigmas, além\nde comprar você também poderá vender os itens do seu\ninventário se necessário até porque seu inventário só comporta\naté 25 itens. Nem todos os NPCs vendem e compram itens,\nalguns irão conversar com você e te direcionar onde você\nprecisará ir, então também é muito importante que você interaja\ncom os NPCs para não ficar perdido. Terá também algumas\nmensagens, cartas, recados espalhadas pelo mapa, também é\nimportante que você as leia para conseguir dar segmento em seu\njogo e entender o que precisará fazer. Se você ficar confuso\nou em dúvida de para que serve algum item, você pode entrar\nem seu inventário e a descrição de cada item aparecerá lá,\nbasta você selecioná-lo.";
+
+        for(String line : text.split("\n")) {
+            textX = getXforCenteredText(line);
+            g2.drawString(line, textX, textY);
+            textY += gp.tileSize / 2;
+        }
+
+        // VOLTAR
+        g2.setFont(C059_30);
+        text = "VOLTAR";
+        textX = frameX + gp.tileSize;
+        textY += gp.tileSize / 2;
+        g2.drawString(text, textX, textY);
+        if (commandNum == 0) {
+            g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
+            if (gp.keyH.enterPressed == true) {
+                subState = 0;
+                commandNum = 1;
             }
         }
     }
@@ -827,13 +987,6 @@ public class UI {
         textY = frameY + (gp.tileSize + (gp.tileSize / 2));
         g2.drawString(text, textX, textY);
 
-        // IMAGEM SETA
-        try {
-            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow.png"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
         // MÚSICA
         g2.setFont(C059_30);
         textX = frameX + gp.tileSize;
@@ -1028,6 +1181,7 @@ public class UI {
             g2.drawImage(arrow, textX - 40, textY - 31, 40, 40, null);
             if (gp.keyH.spacePressed == true) {
                 subState = 0;
+                commandNum = 0;
                 gp.gameState = gp.titleState;
                 gp.stopMusic();
             }

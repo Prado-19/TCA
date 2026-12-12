@@ -1,5 +1,7 @@
 package entity;
 
+import java.awt.Rectangle;
+
 import main.GamePanel;
 
 public class NpcPolicieOfficer extends Entity{
@@ -13,6 +15,15 @@ public class NpcPolicieOfficer extends Entity{
         type = type_npc;
 
         dialogueSet = -1;
+
+        // ÁREA DE COLISÃO
+        solidArea = new Rectangle();
+        solidArea.x = 8;
+        solidArea.y = 20;
+        solidAreaDefaultX = solidArea.x;
+        solidAreaDefaultY = solidArea.y;
+        solidArea.width = 48;
+        solidArea.height = 36;
 
         getImage();
         setDialogue();

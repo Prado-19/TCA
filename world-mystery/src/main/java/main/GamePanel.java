@@ -5,9 +5,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -67,20 +64,22 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
 
     // GAME STATE
     public int gameState;
-    public final int titleState = 0;
-    public final int playState = 1;
-    public final int pauseState = 2;
-    public final int dialogueState = 3;
-    public final int characterInventoryState = 4;
-    public final int optionsState = 5;
-    public final int transitionState = 6;
-    public final int tradeState = 7;
-    public final int investigationState = 8;
-    public final int mapState = 9;
-    public final int cutsceneState = 10;
-    public final int loadGameState = 11;
-    public final int createCharacterState = 12;
-    public final int controlsState = 13;
+    public final int homeState = 0;
+    public final int titleState = 1;
+    public final int helpState = 2;
+    public final int playState = 3;
+    public final int pauseState = 14;
+    public final int dialogueState = 4;
+    public final int characterInventoryState = 5;
+    public final int optionsState = 6;
+    public final int transitionState = 7;
+    public final int tradeState = 8;
+    public final int investigationState = 9;
+    public final int mapState = 10;
+    public final int cutsceneState = 11;
+    public final int loadGameState = 12;
+    public final int createCharacterState = 13;
+    
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight)); // tamanho sugerido da janela
@@ -94,7 +93,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         aSetter.setObject(); // chama o método para declarar e definir a posição dos objetos do jogo
         aSetter.setNPC(); // chama o método para declarar e definir a posição inicial dos NPCs do jogo
         aSetter.setInteractiveTile(); // chama o método para declarar e definir a posição dos blocos com interação do jogo
-        gameState = titleState; // define o estado inicial do jogo
+        gameState = homeState; // define o estado inicial do jogo
 
     }
 
@@ -155,8 +154,12 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             drawStart = System.nanoTime();
         }
 
-        // TITLE SCREEN
-        if (gameState == titleState) {
+        // HOME SCREEN
+        if (gameState == homeState) {
+            ui.draw(g2);
+        }
+        // HELP SCREEN
+        else if (gameState == helpState) {
             ui.draw(g2);
         }
         // MAP SCREEN

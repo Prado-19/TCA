@@ -7,20 +7,40 @@ import java.sql.SQLException;
 
 public class PlayerDAO {
 
-    public void insert(int posicaoX, int posicaoY, String direcaoPlayer, int moedas) {
-        String sql = "INSERT INTO player (posicao_x, posicao_y, direcao_player, moedas) VALUES (?,?,?,?)";
+    public void insert(String nome) {
+        String sql = "INSERT INTO player (nome) VALUES (?)";
 
         try (Connection conn = Conexao.conectarBD();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, posicaoX);
-            stmt.setInt(2, posicaoY);
-            stmt.setString(3, direcaoPlayer);
-            stmt.setInt(4, moedas);
+            stmt.setString(1, nome);
             stmt.executeUpdate();
             System.out.println("Player inserido com sucesso!");
         } catch (SQLException e) {
             System.err.println("Erro ao inserir: " + e.getMessage());
         }
+    }
+
+    public String getNome() {
+        String nome = "";
+        String sql = "SELECT nome FROM player WHERE id_player = 1";
+
+        try (Connection conexao = Conexao.conectarBD();
+            PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    nome = rs.getString("nome");
+
+                    System.out.println("Nome: " + nome);
+                } else {
+                    System.out.println("Nenhum nome encontrada para o usuário ID: ");
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Erro ao pegar valor: " + e.getMessage());
+        }
+        return nome;
     }
 
     public void list() {
@@ -42,12 +62,11 @@ public class PlayerDAO {
         }
     }
 
-    public void delete(int idPlayer) {
-        String sql = "DELETE FROM player WHERE id_player = ?";
+    public void delete() {
+        String sql = "DELETE FROM player WHERE id_player = 1";
 
         try (Connection conn = Conexao.conectarBD();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, idPlayer); 
             stmt.executeUpdate();
             System.out.println("Player deletado com sucesso!");
         } catch (SQLException e) {
@@ -71,6 +90,19 @@ public class PlayerDAO {
         } catch (SQLException e) {
             System.err.println("Erro ao atualizar: " + e.getMessage());
         }
+    }
+
+    public boolean registroJaExiste() {
+        String sql = "SELECT 1 FROM player LIMIT 1";
+
+        try (Connection conexao = Conexao.conectarBD();
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            return rs.next();
+        } catch (SQLException e) {
+            System.err.println("Erro ao pegar valor: " + e.getMessage());
+        }
+        return false;
     }
 
     public int getPosicaoX() { 

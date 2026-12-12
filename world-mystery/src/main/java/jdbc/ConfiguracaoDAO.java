@@ -7,13 +7,11 @@ import java.sql.SQLException;
 
 public class ConfiguracaoDAO {
 
-    public void insert(int musica, int efeitoSonoro, boolean telaCheia) {
-        String sql = "INSERT INTO configuracao (musica, efeito_sonoro) VALUES (?,?)";
+    public void insert() {
+        String sql = "INSERT IGNORE INTO configuracao () VALUES ()";
 
         try (Connection conn = Conexao.conectarBD();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, musica);
-            stmt.setInt(2, efeitoSonoro);
             stmt.executeUpdate();
             System.out.println("configurações inserido com sucesso!");
         } catch (SQLException e) {
@@ -53,28 +51,14 @@ public class ConfiguracaoDAO {
         }
     }
 
-    public void updateMusic(int musica) {
-        String sql = "UPDATE configuracao SET musica = ? WHERE id_configuracao = 1";
+    public void update(int musica, int efeitoSonoro) {
+        String sql = "UPDATE configuracao SET musica = ?, efeito_sonoro = ? WHERE id_configuracao = 1";
 
         try (Connection conexao = Conexao.conectarBD();
             PreparedStatement stmt = conexao.prepareStatement(sql)) {
 
             stmt.setInt(1, musica);
-            stmt.executeUpdate();
-            System.out.println("Registro atualizado com sucesso!");
-
-        } catch (SQLException e) {
-            System.err.println("Erro ao atualizar: " + e.getMessage());
-        }
-    }
-
-    public void updateSFX(int efeitoSonoro) {
-        String sql = "UPDATE configuracao SET efeito_sonoro = ? WHERE id_configuracao = 1";
-
-        try (Connection conexao = Conexao.conectarBD();
-            PreparedStatement stmt = conexao.prepareStatement(sql)) {
-
-            stmt.setInt(1, efeitoSonoro);
+            stmt.setInt(2, efeitoSonoro);
             stmt.executeUpdate();
             System.out.println("Registro atualizado com sucesso!");
 
@@ -128,5 +112,18 @@ public class ConfiguracaoDAO {
             System.err.println("Erro ao pegar valor: " + e.getMessage());
         }
         return getSFX;
+    }
+
+    public boolean registroJaExiste() {
+        String sql = "SELECT 1 FROM configuracao LIMIT 1";
+
+        try (Connection conexao = Conexao.conectarBD();
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            return rs.next();
+        } catch (SQLException e) {
+            System.err.println("Erro ao pegar valor: " + e.getMessage());
+        }
+        return false;
     }
 }
