@@ -32,7 +32,7 @@ public class UI {
 
     // TEXTOS
     Font C059_20, C059_30, C059_40, C059_60, C059_80;
-    Color sombra, c1, c2, c3, c4;
+    Color sombra, c1, c2, c3, c4, c5;
     ArrayList<String> message = new ArrayList<>();
     public String currentDialogue = "";
     public boolean messageOn = false;
@@ -49,7 +49,9 @@ public class UI {
     ArrayList<Integer> messageCounter = new ArrayList<>();
     int subState = 0;
     public int currentNewspaper = 0;
+    public int currentPapers = 0;
     public int commandNum = 0;
+    int counterTransparency = 0;
     int counterTransition = 0;
     int counter;
 
@@ -66,6 +68,7 @@ public class UI {
         c2 = new Color(180, 118, 79);
         c3 = new Color(230,182,139);
         c4 = new Color(240, 190, 90);
+        c5 = new Color(0, 0, 0, 210);
     }
 
     public void draw(Graphics2D g2) {
@@ -79,11 +82,23 @@ public class UI {
         if (gp.gameState == gp.titleState) {
             drawTitleScreen();
         }
-
+        // ESTADO DE AJUDA
         if (gp.gameState == gp.helpState) {
             drawHelpScreen();
         }
 
+
+        // ESTADO DE JOGO
+        if (gp.gameState == gp.playState) {
+            drawMessage();
+            drawInventorySmall();
+        }
+
+        if (gp.gameState == gp.readPapersState) {
+            drawReadPapersScreen();
+        }
+
+        
         if (gp.gameState == gp.loadGameState) {
             drawLoadGameScreen();
         }
@@ -91,11 +106,7 @@ public class UI {
         if (gp.gameState == gp.createCharacterState) {
             drawCreateCharacterScreen();
         }
-        // ESTADO DE JOGO
-        if (gp.gameState == gp.playState) {
-            drawMessage();
-            drawInventorySmall();
-        }
+        
         // ESTADO DE PAUSE
         if (gp.gameState == gp.pauseState) {
             drawPauseScreen();
@@ -125,9 +136,6 @@ public class UI {
         if (gp.gameState == gp.investigationState) {
             drawInvestigationsScreen();
         }
-        // ESTADO DE CONTROLES
-        
-        
     }
 
     public void drawHomeScreen() {
@@ -154,30 +162,29 @@ public class UI {
         g2.setFont(C059_20);
         text = "PRESSIONE ENTER PARA INICIAR";
         x = getXforCenteredText(text);
-        y = gp.tileSize * 9;
+        y += gp.tileSize * 3;
 
-        g2.setColor(new Color(45, 45, 45, counterTransition * 5));
+        g2.setColor(new Color(45, 45, 45, counterTransparency * 5));
         g2.drawString(text, x + 3, y + 3);
 
-        g2.setColor(new Color(255, 255, 255, counterTransition * 5));
+        g2.setColor(new Color(255, 255, 255, counterTransparency * 5));
+        g2.drawString(text, x, y);
+
+        text = "FEITO POR: ISABELI & LEANDRO - 2026";
+        x = getXforCenteredText(text);
+        y += gp.tileSize * 5 + gp.tileSize / 2;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3);
+
+        g2.setColor(Color.WHITE);
         g2.drawString(text, x, y);
 
         // CONTADOR DE TRANSPARENCIA
-        counterTransition++;
-        if (counterTransition == 50) {
-            counterTransition = 0;
+        counterTransparency++;
+        if (counterTransparency == 50) {
+            counterTransparency = 0;
         }
-
-        g2.setFont(C059_20);
-        text = "FEITO POR: ISABELI & LEANDRO - 2026";
-        x = getXforCenteredText(text);
-        y = gp.tileSize * 14 + gp.tileSize / 2;
-
-        g2.setColor(new Color(45, 45, 45));
-        g2.drawString(text, x + 3, y + 3);
-
-        g2.setColor(new Color(255, 255, 255));
-        g2.drawString(text, x, y);
     }
 
     public void drawTitleScreen() {
@@ -211,6 +218,7 @@ public class UI {
 
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y);
+
         if (commandNum == 0) {
             g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
@@ -224,6 +232,7 @@ public class UI {
 
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y);
+
         if (commandNum == 1) {
             g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
@@ -236,6 +245,7 @@ public class UI {
 
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y);
+
         if (commandNum == 2) {
             g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
@@ -248,6 +258,7 @@ public class UI {
 
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y);
+
         if (commandNum == 3) {
             g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
         }
@@ -261,6 +272,31 @@ public class UI {
         // DESENHAR FUNDO
         g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
 
+
+        switch (subState) {
+            case 0 -> optionsGame();
+            case 1 -> optionsControls();
+            case 2 -> howToPlay();
+        }
+        gp.keyH.enterPressed = false;
+    }
+
+
+    public void drawReadPapersScreen() {
+        switch (currentPapers) {
+            case 0:
+                try {
+                    image = ImageIO.read(getClass().getResourceAsStream("/res/papers/paper-1.png"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                g2.drawImage(image, gp.tileSize * 3, gp.tileSize * 2, gp.tileSize * 14, gp.tileSize * 11, null);
+                break;
+        }
+    }
+
+
+    public void optionsControls() {
         // DESENHAR TELA
         int frameX = gp.tileSize * 4;
         int frameY = gp.tileSize;
@@ -268,17 +304,6 @@ public class UI {
         int frameHeight = gp.tileSize * 13;
         drawSubWindow(frameX, frameY, frameWidth, frameHeight);
 
-        switch (subState) {
-            case 0 -> optionsGame(frameX, frameY);
-            case 1 -> optionsControls(frameX, frameY);
-            case 2 -> howToPlay(frameX, frameY);
-        }
-        gp.keyH.enterPressed = false;
-    }
-
-
-
-    public void optionsControls(int frameX, int frameY) {
         int textX;
         int textY;
 
@@ -290,21 +315,23 @@ public class UI {
         g2.drawString(text, textX, textY);
 
         // CONTROLES
-        g2.setFont(C059_30);
+        g2.setFont(C059_20);
         textX = frameX + gp.tileSize;
         textY += gp.tileSize * 2;
         g2.drawString("MOVIMENTAÇÃO", textX, textY);
         textY += gp.tileSize;
-        g2.drawString("CONFIRMAR", textX, textY);
+        g2.drawString("ABRIR/FECHAR INVENTÁRIO & STATUS", textX, textY);
         textY += gp.tileSize;
-        g2.drawString("STATUS", textX, textY);
+        g2.drawString("MOVIMENTAÇÃO INVENTÁRIO", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("CONFIRMAR", textX, textY);
         textY += gp.tileSize;
         g2.drawString("PAUSAR", textX, textY);
         textY += gp.tileSize;
         g2.drawString("OPÇÕES", textX, textY);
 
-        textX = frameX + gp.tileSize * 7;
-        textY = frameY + ((gp.tileSize * 3) + (gp.tileSize / 2));
+        textX = frameX + gp.tileSize * 10;
+        textY = frameY + gp.tileSize * 3 + gp.tileSize / 2;
         g2.drawString("WASD", textX, textY);
         textY += gp.tileSize;
         g2.drawString("SPACE", textX, textY);
@@ -328,7 +355,14 @@ public class UI {
         }
     }
 
-    public void optionsGame(int frameX, int frameY) {
+    public void optionsGame() {
+        // DESENHAR TELA
+        int frameX = gp.tileSize * 4;
+        int frameY = gp.tileSize * 4;
+        int frameWidth = gp.tileSize * 12;
+        int frameHeight = gp.tileSize * 7;
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
         int textX;
         int textY;
 
@@ -345,6 +379,7 @@ public class UI {
         textX = frameX + gp.tileSize;
         textY += gp.tileSize * 2;
         g2.drawString(text, textX, textY);
+
         if (commandNum == 0) {
             g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
             if (gp.keyH.enterPressed == true) {
@@ -353,11 +388,10 @@ public class UI {
             }
         }
 
-        g2.setFont(C059_30);
         text = "COMO JOGAR";
-        textX = frameX + gp.tileSize;
-        textY += gp.tileSize * 2;
+        textY += gp.tileSize;
         g2.drawString(text, textX, textY);
+
         if (commandNum == 1) {
             g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
             if (gp.keyH.enterPressed == true) {
@@ -367,11 +401,10 @@ public class UI {
         }
 
         // VOLTAR
-        g2.setFont(C059_30);
         text = "VOLTAR";
-        textX = frameX + gp.tileSize;
-        textY += gp.tileSize * 2;
+        textY += gp.tileSize;
         g2.drawString(text, textX, textY);
+
         if (commandNum == 2) {
             g2.drawImage(arrow, textX - 40, textY - 26, gp.tileSize / 2, gp.tileSize / 2, null);
             if (gp.keyH.enterPressed == true) {
@@ -382,7 +415,14 @@ public class UI {
         }
     }
 
-    public void howToPlay(int frameX, int frameY) {
+    public void howToPlay() {
+        // DESENHAR TELA
+        int frameX = gp.tileSize * 4;
+        int frameY = gp.tileSize;
+        int frameWidth = gp.tileSize * 12;
+        int frameHeight = gp.tileSize * 13;
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
         int textX;
         int textY;
 
@@ -643,14 +683,14 @@ public class UI {
                 currentDialogue = combinedText;
                 charIndex++;
             }
-            if (gp.keyH.spacePressed == true) {
+            if (gp.keyH.enterPressed == true) {
                 charIndex = 0;
                 combinedText = "";
                 if (gp.gameState == gp.dialogueState
                     // || gp.gameState == gp.cutsceneState
                 ) {
                     npc.dialogueIndex++;
-                    gp.keyH.spacePressed = false;
+                    gp.keyH.enterPressed = false;
                 }
             }
         } else {
@@ -1249,13 +1289,12 @@ public class UI {
     }
 
     public void drawSubWindow(int x, int y, int width, int height) {
-        g2.setColor(c2);
-        g2.fillRect(x, y, width, height);
+        g2.setColor(c5);
+        g2.fillRoundRect(x, y, width, height, 30, 30);
 
-        g2.setColor(c1);
+        g2.setColor(Color.WHITE);
         g2.setStroke(new BasicStroke(5));
-        g2.drawRect(x, y, width, height);
-        g2.drawRect(x + 13, y + 15, width - 26, height - 30);
+        g2.drawRoundRect(x, y, width, height, 30, 30);
     }
 
     public void drawSubWindowStatus(int x, int y, int width, int height) {

@@ -45,10 +45,32 @@ public class EventHandler{
     }
 
     public void setDialogue() {
+        // DIÁLOGOS DAS CASAS NÃO FINALIZADAS
         eventMaster.dialogues[0][0] = "Os desenvolvedores não trabalharam\npara finalizar o jogo por isso não deu\npara terminar!";
+
+        // DIÁLOGOS DA CASA 1
+        eventMaster.dialogues[1][0] = "É melhor eu não mexer nessa geladei-\nra, opa espera tem alguma coisa presa\naqui. ▼";
+        eventMaster.dialogues[1][1] = "Tem um bilhete preso na geladeira!";
+
+        eventMaster.dialogues[2][0] = "Tem um bolo assando nesse fogão!";
+
+        eventMaster.dialogues[3][0] = "Esse ármario está trancado.";
+
+        eventMaster.dialogues[4][0] = "Parece que essa pia está entupida é\nmelhor encontrar um desentupidor.";
     }
 
     public void checkEvent() {
+        int itemIndex = gp.ui.getItemIndexOnSlot(gp.ui.playerSlotCol, gp.ui.playerSlotRow);
+        boolean magnifyingGlassOn = false;
+        
+        if (itemIndex < gp.player.inventory.size()) {
+            Entity selectedItem = gp.player.inventory.get(itemIndex);
+
+            if (selectedItem.type == gp.player.type_MagnifyingGlass) {
+                magnifyingGlassOn = true;
+            }
+        }
+
         int xDistance = Math.abs(gp.player.worldX - previousEventX);
         int yDistance = Math.abs(gp.player.worldY - previousEventY);
         int distance = Math.max(xDistance, yDistance);
@@ -59,11 +81,26 @@ public class EventHandler{
         if (canTouchEvent == true) {
             // CASA 1
             if (hit(0, 36, 19, "up") == true) {
-                teleport(1, 3, 8);
+                teleport(1, 50, 53);
             }
-            else if (hit(1, 2, 8, "any") == true || hit(1, 3, 8, "any") == true || hit(1, 4, 8, "any") == true) {
+            else if (hit(1, 50, 53, "any") == true) {
                 teleport(0, 36, 19);
             }
+            else if (gp.keyH.iPressed == true && magnifyingGlassOn == true) {
+                if (hit(1, 55, 48, "any") == true) {
+                    mensage(1);
+                }
+                else if (hit(1, 54, 48, "any") == true) {
+                    mensage(2);
+                }
+                else if (hit(1, 53, 48, "any") == true) {
+                    mensage(3);
+                }
+                else if (hit(1, 52, 48, "any") == true) {
+                    mensage(4);
+                }
+            }
+
 
             // CASA 2
             else if (hit(0, 49,18, "up") == true) {
@@ -180,6 +217,21 @@ public class EventHandler{
 
     public void lockedDoor() {
         eventMaster.startDialogue(eventMaster, 0);
+        canTouchEvent = false;
+    }
+
+    public void mensage(int numMessage) {
+        eventMaster.startDialogue(eventMaster, numMessage);
+        gp.keyH.iPressed = false;
+        canTouchEvent = false;
+        if (numMessage == 1) {
+            readPapers();
+        }
+    }
+
+    public void readPapers() {
+        gp.ui.currentPapers = 0;
+        gp.gameState = gp.readPapersState;
         canTouchEvent = false;
     }
 

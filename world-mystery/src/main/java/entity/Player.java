@@ -5,8 +5,10 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
+import jdbc.ItemDAO;
 import main.GamePanel;
 import main.KeyHandler;
+import object.ObjMagnifyingGlass;
 
 public class Player extends Entity {
 
@@ -31,10 +33,9 @@ public class Player extends Entity {
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
         solidArea.width = 32;
-        solidArea.height = 36;
+        solidArea.height = 40;
 
         setDefaultValues();
-        
     }
 
     public void setDefaultValues() {
@@ -182,7 +183,7 @@ public class Player extends Entity {
     }
 
     public void update() {
-        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true || keyH.spacePressed == true) {
+        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true || keyH.enterPressed == true) {
             if (keyH.upPressed == true) {
                 direction = "up";
             }
@@ -217,7 +218,7 @@ public class Player extends Entity {
             gp.eHandler.checkEvent();
 
             // SE A COLISÃO FOR FALSA, O JOGADOR PODE SE MOVER
-            if (collisionOn == false && keyH.spacePressed == false) {
+            if (collisionOn == false && keyH.enterPressed == false) {
                 switch (direction) {
                     case "up":
                         worldY -= speed;
@@ -234,7 +235,7 @@ public class Player extends Entity {
                 }
             }
 
-            gp.keyH.spacePressed = false;
+            gp.keyH.enterPressed = false;
 
             // TROCADOR DE SPRITES
             spriteCounter++;
@@ -261,6 +262,13 @@ public class Player extends Entity {
     }
 
     public void setItems() {
+        inventory.add(new ObjMagnifyingGlass(gp));
+        ItemDAO itemDAO = new ItemDAO();
+        
+        if (itemDAO.registroJaExiste() == false) {
+            itemDAO.insert(inventory.get(0).name, inventory.get(0).type, inventory.get(0).price);
+            itemDAO.list();
+        }
     }
 
     public void damageInteractiveTile(int i) {
@@ -270,6 +278,7 @@ public class Player extends Entity {
     }
 
     public void pickUpObject(int i) {
+        ItemDAO itemDAO = new ItemDAO();
         if (i != 999) {
             // PEGAR ITENS SEM ARMAZENAR
             if (gp.obj[gp.currentMap][i].type == type_pickUpOnly) {
@@ -279,10 +288,13 @@ public class Player extends Entity {
             // ITENS INVENTÁRIO
             else {
                 String text;
-                if (inventory.size() != maxInventorySize) {      
+                if (inventory.size() != maxInventorySize) {    
+                    Entity item = gp.obj[gp.currentMap][i]; 
                     inventory.add(gp.obj[gp.currentMap][i]);
                     text = "Got a " + gp.obj[gp.currentMap][i].name + "!";
                     gp.obj[gp.currentMap][i] = null;
+                    itemDAO.insert(item.name, item.type, item.price);
+                    itemDAO.list();
                 } else {
                     text = "You cannot carry any more!";
                 }
@@ -293,7 +305,7 @@ public class Player extends Entity {
 
     public void interactNPC(int i) {
         if (i != 999) {
-            if (gp.keyH.spacePressed == true) {
+            if (gp.keyH.enterPressed == true) {
                 gp.npc[gp.currentMap][i].speak();
                 gp.ui.addMessage("NPC");
             }

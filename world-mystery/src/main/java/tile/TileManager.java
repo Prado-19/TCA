@@ -19,7 +19,7 @@ public class TileManager {
 
     public TileManager(GamePanel gp) {
         this.gp = gp;
-        tile = new Tile[300];
+        tile = new Tile[500];
         mapTileNum = new int[gp.maxMap][gp.maxWorldCol][gp.maxWorldRow];
 
         getTileImage();
@@ -129,7 +129,7 @@ public class TileManager {
             setup(97, "house-1/interior/interior-1-7-4", false);
             setup(98, "house-1/interior/interior-1-8-1", false);
 
-            
+            // ILHA
             setup(100, "100", false);
             setup(101, "101", false);
             setup(102, "102", false);
@@ -313,6 +313,55 @@ public class TileManager {
             setup(280, "280", true);
             setup(281, "281", true);
             setup(282, "282", true);
+
+            // CASA 1
+            setup(283, "283", true);
+            setup(284, "284", true);
+            setup(285, "285", true);
+            setup(286, "286", true);
+            setup(287, "287", true);
+            setup(288, "288", true);
+            setup(289, "289", true);
+            setup(290, "290", true);
+            setup(291, "291", true);
+            setup(292, "292", true);
+            setup(293, "293", true);
+            setup(294, "294", true);
+            setup(295, "295", true);
+            setup(296, "296", true);
+            setup(297, "297", true);
+            setup(298, "298", false);
+            setup(299, "299", false);
+            setup(300, "300", false);
+            setup(301, "301", true);
+            setup(302, "302", true);
+            setup(303, "303", true);
+            setup(304, "304", true);
+            setup(305, "305", true);
+            setup(306, "306", true);
+            setup(307, "307", true);
+            setup(308, "308", true);
+            setup(309, "309", true);
+            setup(310, "310", true);
+            setup(311, "311", false);
+            setup(312, "312", true);
+            setup(313, "313", true);
+            setup(314, "314", false);
+            setup(315, "315", true);
+            setup(316, "316", true);
+            setup(317, "317", true);
+            setup(318, "318", true);
+            setup(319, "319", true);
+            setup(320, "320", false);
+            setup(321, "321", false);
+            setup(322, "322", false);
+            setup(323, "323", false);
+            setup(324, "324", true);
+            setup(325, "325", true);
+            setup(326, "326", true);
+            setup(327, "327", true);
+            setup(328, "328", true);
+            setup(329, "329", true);
     }
 
     public void setup(int index, String imageName, boolean collision) {

@@ -5,6 +5,7 @@ import java.awt.event.KeyListener;
 import java.util.Collections;
 
 import jdbc.ConfiguracaoDAO;
+import jdbc.ItemDAO;
 import jdbc.PlayerDAO;
 
 public class KeyHandler implements KeyListener {
@@ -12,7 +13,7 @@ public class KeyHandler implements KeyListener {
     GamePanel gp;
 
     // TECLAS PRESSIONADAS
-    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed, enterPressed, gPressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed, ePressed, enterPressed, gPressed, iPressed;
 
     // INVENTÁRIO
     int selectedSlotIndex = -1;
@@ -85,6 +86,9 @@ public class KeyHandler implements KeyListener {
         else if (gp.gameState == gp.mapState) {
             mapState(code);
         }
+        else if (gp.gameState == gp.readPapersState) {
+            readPapersState(code);
+        }
 
         
     }
@@ -116,6 +120,9 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_RIGHT) {
             rightPressed = false;
         }
+        if (code == KeyEvent.VK_I) {
+            iPressed = false;
+        }
     }
     
     public void homeState(int code) {
@@ -131,14 +138,8 @@ public class KeyHandler implements KeyListener {
 
         // CRIAR PLAYER NO BANCO DE DADOS
         PlayerDAO playerDAO = new PlayerDAO();
-        if (playerDAO.registroJaExiste() == false) {
-            playerDAO.insert("fulano");
-            gp.player.name = playerDAO.getNome();
-            gp.player.worldX = playerDAO.getPosicaoX() * gp.tileSize;
-            gp.player.worldY = playerDAO.getPosicaoY() * gp.tileSize;
-            gp.player.direction = playerDAO.getDirecaoPlayer();
-            gp.player.coin = playerDAO.getMoedas();
-        }
+
+        ItemDAO itemDAO = new ItemDAO();
 
         // MOVIMENTAÇÃO DAS OPÇÕES
         if (code == KeyEvent.VK_W) {
@@ -186,16 +187,12 @@ public class KeyHandler implements KeyListener {
                 gp.se.volumeScale = configuracaoDAO.getSFX();
                 configuracaoDAO.list();
 
+                itemDAO.delete(1);
+
                 gp.playSE(5);
                 gp.gameState = gp.playState;
                 gp.ui.commandNum = 0;
                 gp.playMusic(0);
-
-                // // ITEM
-                // ItemDAO itemDAO = new ItemDAO();
-                // itemDAO.insert("Espada", "Arma");
-                // itemDAO.list();
-                // // itemDAO.delete(1);
             }
             if (gp.ui.commandNum == 1) {
                 // RECUPERA CONFIGURAÇÃO NO BANCO DE DADOS
@@ -367,6 +364,12 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_D) {
             rightPressed = true;
         }
+
+        // INVESTIGAR
+        if (code == KeyEvent.VK_I) {
+            iPressed = true;
+        }
+
         // INVENTÁRIO PEQUENO
         if (code == KeyEvent.VK_LEFT) {
             if (gp.ui.playerSlotCol != 0) {
@@ -379,7 +382,7 @@ public class KeyHandler implements KeyListener {
             }
         }
         currentSlotIndex = gp.ui.getItemIndexOnSlot(gp.ui.playerSlotCol, gp.ui.playerSlotRow);
-        if (code == KeyEvent.VK_ENTER && currentSlotIndex < gp.player.inventory.size()) {
+        if (code == KeyEvent.VK_SPACE && currentSlotIndex < gp.player.inventory.size()) {
             gp.playSE(5);
             if (selectedSlotIndex == -1) {
                 selectedSlotIndex = currentSlotIndex;
@@ -412,8 +415,8 @@ public class KeyHandler implements KeyListener {
             gp.ui.playerSlotRow = 0;
         }
         // INTERAÇÃO COM OS NPC
-        if (code == KeyEvent.VK_SPACE) {
-            spacePressed = true;
+        if (code == KeyEvent.VK_ENTER) {
+            enterPressed = true;
         }
         // CONFIRMAR
         if (code == KeyEvent.VK_ENTER) {
@@ -516,11 +519,12 @@ public class KeyHandler implements KeyListener {
     }
 
     public void investigationState(int code) {
-        if (code == KeyEvent.VK_SPACE) {
-            spacePressed = true;
+        if (code == KeyEvent.VK_ENTER) {
+            enterPressed = true;
         }
-        if (spacePressed == true) {
-            spacePressed = false;
+
+        if (enterPressed == true) {
+            enterPressed = false;
             gp.ui.currentNewspaper++;
             if (gp.ui.currentNewspaper < 1) {
                 gp.ui.currentNewspaper++;
@@ -532,9 +536,27 @@ public class KeyHandler implements KeyListener {
         }
     }
 
+    public void readPapersState(int code) {
+        if (code == KeyEvent.VK_ENTER) {
+            enterPressed = true;
+        }
+
+        if (enterPressed == true) {
+            enterPressed = false;
+            gp.ui.currentPapers++;
+            if (gp.ui.currentNewspaper < 1) {
+                gp.ui.currentNewspaper++;
+            }
+            if (gp.ui.currentNewspaper > 0) {
+                gp.ui.currentNewspaper = -1;
+                gp.gameState = gp.playState;
+            }
+        }
+    }
+
     public void dialogueState(int code) {
-        if (code == KeyEvent.VK_SPACE) {
-            spacePressed = true;
+        if (code == KeyEvent.VK_ENTER) {
+            enterPressed = true;
         }
     }
 
@@ -563,26 +585,6 @@ public class KeyHandler implements KeyListener {
     }
 
     public void playerInventory(int code) {
-        if (code == KeyEvent.VK_W) {
-            if (gp.ui.playerSlotRow != 0) {
-                gp.ui.playerSlotRow--;
-            }
-        }
-        if (code == KeyEvent.VK_S) {
-            if (gp.ui.playerSlotRow != 4) {
-                gp.ui.playerSlotRow++;
-            }
-        }
-        if (code == KeyEvent.VK_A) {
-            if (gp.ui.playerSlotCol != 0) {
-                gp.ui.playerSlotCol--;
-            }
-        }
-        if (code == KeyEvent.VK_D) {
-            if (gp.ui.playerSlotCol != 4) {
-                gp.ui.playerSlotCol++;
-            }
-        }
         if (code == KeyEvent.VK_UP) {
             if (gp.ui.playerSlotRow != 0) {
                 gp.ui.playerSlotRow--;
@@ -609,26 +611,6 @@ public class KeyHandler implements KeyListener {
     }
 
     public void npcInventory(int code) {
-        if (code == KeyEvent.VK_W) {
-            if (gp.ui.npcSlotRow != 0) {
-                gp.ui.npcSlotRow--;
-            }
-        }
-        if (code == KeyEvent.VK_S) {
-            if (gp.ui.npcSlotRow != 4) {
-                gp.ui.npcSlotRow++;
-            }
-        }
-        if (code == KeyEvent.VK_A) {
-            if (gp.ui.npcSlotCol != 0) {
-                gp.ui.npcSlotCol--;
-            }
-        }
-        if (code == KeyEvent.VK_D) {
-            if (gp.ui.npcSlotCol != 4) {
-                gp.ui.npcSlotCol++;
-            }
-        }
         if (code == KeyEvent.VK_UP) {
             if (gp.ui.npcSlotRow != 0) {
                 gp.ui.npcSlotRow--;

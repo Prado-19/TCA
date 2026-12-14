@@ -61,6 +61,7 @@ public class Entity {
     public final int type_usable = 2;
     public final int type_pickUpOnly = 3;
     public final int type_newspaper = 4;
+    public final int type_MagnifyingGlass = 5;
     
     public Entity(GamePanel gp){
         this.gp = gp;

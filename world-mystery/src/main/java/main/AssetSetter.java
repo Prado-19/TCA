@@ -1,7 +1,6 @@
 package main;
 
-import entity.NpcBald;
-import entity.NpcPolicieOfficer;
+import object.ObjKeyBlue;
 
 public class AssetSetter {
 
@@ -13,12 +12,12 @@ public class AssetSetter {
 
     public void setObject () {
         // MAPA 0
-        // int i = 0;
-        // int mapNum = 0;
-        // gp.obj[mapNum][i] = new ObjKeyBlue(gp);
-        // gp.obj[mapNum][i].worldX = gp.tileSize * 13;
-        // gp.obj[mapNum][i].worldY = gp.tileSize * 12;
-        // i++;
+        int i = 0;
+        int mapNum = 0;
+        gp.obj[mapNum][i] = new ObjKeyBlue(gp);
+        gp.obj[mapNum][i].worldX = gp.tileSize * 50;
+        gp.obj[mapNum][i].worldY = gp.tileSize * 11;
+        i++;
 
         // MAPA 1
         // i = 0;
@@ -27,18 +26,18 @@ public class AssetSetter {
 
     public void setNPC() {
         // MAPA 0
-        int i = 0;
-        int mapNum = 0;
+        // int i = 0;
+        // int mapNum = 0;
 
-        gp.npc[mapNum][i] = new NpcPolicieOfficer(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 42;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 16;
-        i++;
+        // gp.npc[mapNum][i] = new NpcPolicieOfficer(gp);
+        // gp.npc[mapNum][i].worldX = gp.tileSize * 42;
+        // gp.npc[mapNum][i].worldY = gp.tileSize * 16;
+        // i++;
 
-        gp.npc[mapNum][i] = new NpcBald(gp);
-        gp.npc[mapNum][i].worldX = gp.tileSize * 37;
-        gp.npc[mapNum][i].worldY = gp.tileSize * 21;
-        i++;
+        // gp.npc[mapNum][i] = new NpcBald(gp);
+        // gp.npc[mapNum][i].worldX = gp.tileSize * 37;
+        // gp.npc[mapNum][i].worldY = gp.tileSize * 21;
+        // i++;
 
         // MAPA 1
         // i = 0;

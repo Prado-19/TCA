@@ -35,9 +35,6 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int maxMap = 10; // quantidade de mapas 
     public int currentMap = 0; // mapa atual
 
-    // FOR FULL SCREEN
-    Graphics2D g2;
-
     // FPS
     int FPS = 60;
 
@@ -79,6 +76,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int cutsceneState = 11;
     public final int loadGameState = 12;
     public final int createCharacterState = 13;
+    public final int readPapersState = 15;
     
 
     public GamePanel() {
@@ -94,7 +92,6 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         aSetter.setNPC(); // chama o método para declarar e definir a posição inicial dos NPCs do jogo
         aSetter.setInteractiveTile(); // chama o método para declarar e definir a posição dos blocos com interação do jogo
         gameState = homeState; // define o estado inicial do jogo
-
     }
 
     public void starGameThread() {
