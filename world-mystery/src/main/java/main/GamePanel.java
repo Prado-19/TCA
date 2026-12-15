@@ -65,8 +65,9 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int titleState = 1;
     public final int helpState = 2;
     public final int playState = 3;
+    public final int createCharacterState = 4;
     public final int pauseState = 14;
-    public final int dialogueState = 4;
+    public final int dialogueState = 13;
     public final int characterInventoryState = 5;
     public final int optionsState = 6;
     public final int transitionState = 7;
@@ -75,7 +76,7 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int mapState = 10;
     public final int cutsceneState = 11;
     public final int loadGameState = 12;
-    public final int createCharacterState = 13;
+    
     public final int readPapersState = 15;
     
 

@@ -18,12 +18,13 @@ public class UI {
     Graphics2D g2;
 
     // OUTROS
-    public BufferedImage screenTiTle, image, arrow;
+    public BufferedImage screenTiTle, image, arrow, screenCreateCharacter;
     public Entity npc;
 
     {
         try {
             screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
+            screenCreateCharacter = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-create-character.png"));
             arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow-white.png"));
         } catch (IOException e) {
             e.printStackTrace();
@@ -87,6 +88,11 @@ public class UI {
             drawHelpScreen();
         }
 
+        
+        if (gp.gameState == gp.createCharacterState) {
+            drawCreateCharacterScreen();
+        }
+
 
         // ESTADO DE JOGO
         if (gp.gameState == gp.playState) {
@@ -103,9 +109,7 @@ public class UI {
             drawLoadGameScreen();
         }
 
-        if (gp.gameState == gp.createCharacterState) {
-            drawCreateCharacterScreen();
-        }
+        
         
         // ESTADO DE PAUSE
         if (gp.gameState == gp.pauseState) {
@@ -143,7 +147,7 @@ public class UI {
         g2.setColor(Color.BLACK);
         g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
 
-        // IMAGEM TELA
+        // IMAGEM TELA FUNDO
         g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
 
         // TÍTULO
@@ -192,7 +196,7 @@ public class UI {
         g2.setColor(Color.BLACK);
         g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
         
-        // IMAGEM TELA
+        // IMAGEM TELA FUNDO
         g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
 
         // TÍTULO
@@ -269,7 +273,7 @@ public class UI {
         g2.setColor(Color.BLACK);
         g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
 
-        // DESENHAR FUNDO
+        // IMAGEM TELA FUNDO
         g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
 
 
@@ -292,66 +296,6 @@ public class UI {
                 }
                 g2.drawImage(image, gp.tileSize * 3, gp.tileSize * 2, gp.tileSize * 14, gp.tileSize * 11, null);
                 break;
-        }
-    }
-
-
-    public void optionsControls() {
-        // DESENHAR TELA
-        int frameX = gp.tileSize * 4;
-        int frameY = gp.tileSize;
-        int frameWidth = gp.tileSize * 12;
-        int frameHeight = gp.tileSize * 13;
-        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
-
-        int textX;
-        int textY;
-
-        // TÍTULO
-        g2.setFont(C059_60);
-        String text = "CONTROLES";
-        textX = getXforCenteredText(text);
-        textY = frameY + (gp.tileSize + (gp.tileSize / 2));
-        g2.drawString(text, textX, textY);
-
-        // CONTROLES
-        g2.setFont(C059_20);
-        textX = frameX + gp.tileSize;
-        textY += gp.tileSize * 2;
-        g2.drawString("MOVIMENTAÇÃO", textX, textY);
-        textY += gp.tileSize;
-        g2.drawString("ABRIR/FECHAR INVENTÁRIO & STATUS", textX, textY);
-        textY += gp.tileSize;
-        g2.drawString("MOVIMENTAÇÃO INVENTÁRIO", textX, textY);
-        textY += gp.tileSize;
-        g2.drawString("CONFIRMAR", textX, textY);
-        textY += gp.tileSize;
-        g2.drawString("PAUSAR", textX, textY);
-        textY += gp.tileSize;
-        g2.drawString("OPÇÕES", textX, textY);
-
-        textX = frameX + gp.tileSize * 10;
-        textY = frameY + gp.tileSize * 3 + gp.tileSize / 2;
-        g2.drawString("WASD", textX, textY);
-        textY += gp.tileSize;
-        g2.drawString("SPACE", textX, textY);
-        textY += gp.tileSize;
-        g2.drawString("C", textX, textY);
-        textY += gp.tileSize;
-        g2.drawString("P", textX, textY);
-        textY += gp.tileSize;
-        g2.drawString("ESC", textX, textY);
-
-        // VOLTAR
-        textX = frameX + gp.tileSize;
-        textY = frameY + (gp.tileSize * 11);
-        g2.drawString("VOLTAR", textX, textY);
-        if (commandNum == 0) {
-            g2.drawImage(arrow, textX - 40, textY - 31, 40, 40, null);
-            if (gp.keyH.enterPressed == true) {
-                subState = 0;
-                commandNum = 0;
-            }
         }
     }
 
@@ -411,6 +355,63 @@ public class UI {
                 subState = 0;
                 commandNum = 2;
                 gp.gameState = gp.titleState;
+            }
+        }
+    }
+
+    public void optionsControls() {
+        // DESENHAR TELA
+        int frameX = gp.tileSize * 4;
+        int frameY = gp.tileSize;
+        int frameWidth = gp.tileSize * 12;
+        int frameHeight = gp.tileSize * 13;
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
+        int textX;
+        int textY;
+
+        // TÍTULO
+        g2.setFont(C059_60);
+        String text = "CONTROLES";
+        textX = getXforCenteredText(text);
+        textY = frameY + (gp.tileSize + (gp.tileSize / 2));
+        g2.drawString(text, textX, textY);
+
+        // CONTROLES
+        g2.setFont(C059_20);
+        textX = frameX + gp.tileSize;
+        textY += gp.tileSize * 2;
+        g2.drawString("MOVIMENTAÇÃO", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("INVENTÁRIO & STATUS DO JOGADOR", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("MOVIMENTAÇÃO INVENTÁRIO", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("CONFIRMAR", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("OPÇÕES", textX, textY);
+
+        textX = frameX + gp.tileSize * 10;
+        textY = frameY + gp.tileSize * 3 + gp.tileSize / 2;
+        g2.drawString("WASD", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("C", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("↑ ← ↓ →", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("ENTER", textX, textY);
+        textY += gp.tileSize;
+        g2.drawString("ESC", textX, textY);
+
+        // VOLTAR
+        textX = frameX + gp.tileSize;
+        textY = frameY + (gp.tileSize * 11);
+        g2.drawString("VOLTAR", textX, textY);
+        if (commandNum == 0) {
+            g2.drawImage(arrow, textX - 40, textY - 31, 40, 40, null);
+            if (gp.keyH.enterPressed == true) {
+                subState = 0;
+                commandNum = 0;
             }
         }
     }
@@ -520,63 +521,61 @@ public class UI {
     }
 
     public void drawCreateCharacterScreen() {
+        // DESENHAR QUADRO
         g2.setColor(Color.BLACK);
         g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
 
-        // IMAGEM TELA
-        try {
-            screenTiTle = ImageIO.read(getClass().getResourceAsStream("/res/title-screen/screen-title.png"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        // IMAGEM TELA FUNDO
         g2.drawImage(screenTiTle, 0, 0, gp.screenWidth, gp.screenHeight, null);
 
+        // DESENHAR TELA
+        int frameX = gp.tileSize * 2;
+        int frameY = gp.tileSize * 2;
+        int frameWidth = gp.tileSize * 16;
+        int frameHeight = gp.tileSize * 11;
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
         // TÍTULO
-        g2.setFont(C059_80);
-        String text = "WORLD MYSTERY";
+        g2.setFont(C059_60);
+        String text = "CRIAR PERSONAGEM";
         int x = getXforCenteredText(text);
-        int y = gp.tileSize * 6;
+        int y = frameX + gp.tileSize;
 
         g2.setColor(sombra);
         g2.drawString(text, x + 3, y + 3); // sombra
 
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
-
-        // IMAGEM SETA
-        try {
-            arrow = ImageIO.read(getClass().getResourceAsStream("/res/icon/arrow-white.png"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
 
         // MENU
-        g2.setFont(C059_40);
-        text = "CRIAR PERSONAGEM";
-        x = getXforCenteredText(text);
-        y += gp.tileSize * 3;
+        g2.setFont(C059_30);
+        text = "NOME";
+        x = frameX + gp.tileSize;
+        y += gp.tileSize * 2;
 
         g2.setColor(sombra);
         g2.drawString(text, x + 3, y + 3); // sombra
 
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
-        if (commandNum == 0) {
-            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
-        }
-
-        text = "CANCELAR";
-        x = getXforCenteredText(text);
-        y += gp.tileSize;
+        
+        text = "GÊNERO";
+        y += gp.tileSize * 2;
 
         g2.setColor(sombra);
         g2.drawString(text, x + 3, y + 3); // sombra
 
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
-        if (commandNum == 1) {
-            g2.drawImage(arrow, x - 40, y - 30, gp.tileSize / 2, gp.tileSize / 2, null);
-        }
+
+        text = "COR";
+        y += gp.tileSize * 2;
+
+        g2.setColor(sombra);
+        g2.drawString(text, x + 3, y + 3); // sombra
+
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y); // texto
     }
 
     public void drawMessage() {

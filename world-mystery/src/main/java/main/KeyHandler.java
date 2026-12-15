@@ -43,17 +43,20 @@ public class KeyHandler implements KeyListener {
         else if (gp.gameState == gp.titleState) {
             titleState(code);
         }
-
+        // ESTADO DE AJUDA
         else if (gp.gameState == gp.helpState) {
             helpState(code);
+        }
+
+
+        else if (gp.gameState == gp.createCharacterState) {
+            createCharacterState(code);
         }
         // ESTADO DE CARREGAR JOGO
         else if (gp.gameState == gp.loadGameState) {
             loadGameState(code);
         }
-        else if (gp.gameState == gp.createCharacterState) {
-            createCharacterState(code);
-        }
+        
         // ESTADO DE JOGO
         else if (gp.gameState == gp.playState) {
             playState(code);
@@ -174,25 +177,26 @@ public class KeyHandler implements KeyListener {
         // ESCOLHER OPÇÃO DO JOGO
         if (code == KeyEvent.VK_ENTER) {
             if (gp.ui.commandNum == 0) {
-                // CRIAR PLAYER NO BANCO DE DADOS
-                playerDAO.update(42, 11, "down", 0);
-                gp.player.worldX = playerDAO.getPosicaoX() * gp.tileSize;
-                gp.player.worldY = playerDAO.getPosicaoY() * gp.tileSize;
-                gp.player.direction = playerDAO.getDirecaoPlayer();
-                gp.player.coin = playerDAO.getMoedas();
-                playerDAO.list();
+                gp.gameState = gp.createCharacterState;
+                // // CRIAR PLAYER NO BANCO DE DADOS
+                // playerDAO.update(42, 11, "down", 0);
+                // gp.player.worldX = playerDAO.getPosicaoX() * gp.tileSize;
+                // gp.player.worldY = playerDAO.getPosicaoY() * gp.tileSize;
+                // gp.player.direction = playerDAO.getDirecaoPlayer();
+                // gp.player.coin = playerDAO.getMoedas();
+                // playerDAO.list();
 
-                configuracaoDAO.update(4, 4);
-                gp.music.volumeScale = configuracaoDAO.getMusic();
-                gp.se.volumeScale = configuracaoDAO.getSFX();
-                configuracaoDAO.list();
+                // configuracaoDAO.update(4, 4);
+                // gp.music.volumeScale = configuracaoDAO.getMusic();
+                // gp.se.volumeScale = configuracaoDAO.getSFX();
+                // configuracaoDAO.list();
 
-                itemDAO.delete(1);
+                // itemDAO.delete(1);
 
-                gp.playSE(5);
-                gp.gameState = gp.playState;
-                gp.ui.commandNum = 0;
-                gp.playMusic(0);
+                // gp.playSE(5);
+                // gp.gameState = gp.playState;
+                // gp.ui.commandNum = 0;
+                // gp.playMusic(0);
             }
             if (gp.ui.commandNum == 1) {
                 // RECUPERA CONFIGURAÇÃO NO BANCO DE DADOS
@@ -319,34 +323,6 @@ public class KeyHandler implements KeyListener {
     }
 
     public void createCharacterState(int code) {
-        if (code == KeyEvent.VK_W) {
-            gp.ui.commandNum--;
-            if (gp.ui.commandNum < 0) {
-                gp.ui.commandNum = 2;
-            }
-            gp.playSE(5);
-        }
-        if (code == KeyEvent.VK_S) {
-            gp.ui.commandNum++;
-            if (gp.ui.commandNum > 2) {
-                gp.ui.commandNum = 0;
-            }
-            gp.playSE(5);
-        }
-        if (code == KeyEvent.VK_UP) {
-            gp.ui.commandNum--;
-            if (gp.ui.commandNum < 0) {
-                gp.ui.commandNum = 2;
-            }
-            gp.playSE(5);
-        }
-        if (code == KeyEvent.VK_DOWN) {
-            gp.ui.commandNum++;
-            if (gp.ui.commandNum > 2) {
-                gp.ui.commandNum = 0;
-            }
-            gp.playSE(5);
-        }
         
     }
 
