@@ -5,11 +5,20 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Insets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
 
 import ai.PathFinder;
 import entity.Entity;
@@ -78,7 +87,17 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int loadGameState = 12;
     
     public final int readPapersState = 15;
-    
+
+
+    public JTextField campoNomeUI = new JTextField();
+    public JRadioButton campoGeneroHomemUI;
+    public JRadioButton campoGeneroMulherUI;
+    public ButtonGroup campoGeneroUI;
+        
+    public ImageIcon manNormal = new ImageIcon(getClass().getResource("/res/icon/man1.png"));
+    public ImageIcon womanNormal = new ImageIcon(getClass().getResource("/res/icon/woman1.png"));
+    public ImageIcon manSelecionado = new ImageIcon(getClass().getResource("/res/icon/man2.png"));
+    public ImageIcon womanSelecionado = new ImageIcon(getClass().getResource("/res/icon/woman2.png"));
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight)); // tamanho sugerido da janela
@@ -86,6 +105,37 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         this.setDoubleBuffered(true); // remove as piscadas na tela
         this.addKeyListener(keyH); // reconhece a entrada de teclas
         this.setFocusable(true); // coloca a janela como selecionada pelo usuário
+        this.setLayout(null);
+
+        campoNomeUI.setBounds(tileSize * 6, tileSize * 5, tileSize * 4, tileSize / 2); // tamanho do botão
+        campoNomeUI.setFont(ui.C059_30); // fonte
+        campoNomeUI.setBackground(ui.outra); // fundo escuro
+        campoNomeUI.setForeground(Color.WHITE); // texto branco
+        campoNomeUI.setCaretColor(Color.WHITE); // barrinha que pisca branca
+        campoNomeUI.setBorder(BorderFactory.createLineBorder(ui.sombra, 3)); // borda branca estilo RPG
+        campoNomeUI.setVisible(false);
+
+        campoGeneroHomemUI = new JRadioButton(manNormal);
+        campoGeneroHomemUI.setSelectedIcon(manSelecionado);
+        campoGeneroHomemUI.setBounds(tileSize * 6, tileSize * 7, 64, 64);
+        campoGeneroHomemUI.setVisible(false);
+        campoGeneroHomemUI.setOpaque(false);
+        campoGeneroHomemUI.setBorder(null);
+
+        campoGeneroMulherUI = new JRadioButton(womanNormal);
+        campoGeneroMulherUI.setSelectedIcon(womanSelecionado);
+        campoGeneroMulherUI.setBounds(tileSize * 8, tileSize * 7, 64, 64);
+        campoGeneroMulherUI.setVisible(false);
+        campoGeneroMulherUI.setOpaque(false);
+        campoGeneroMulherUI.setBorder(null);
+
+        campoGeneroUI = new ButtonGroup();
+        campoGeneroUI.add(campoGeneroHomemUI);
+        campoGeneroUI.add(campoGeneroMulherUI);
+
+        this.add(campoNomeUI);
+        this.add(campoGeneroHomemUI);
+        this.add(campoGeneroMulherUI);
     }
 
     public void setupGame() {
@@ -242,6 +292,8 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
             y += lineHeight;
             g2.drawString("Draw Time: " + passed, x, y);
         }
+
+        super.paintChildren(g);
 
         g2.dispose();
     }

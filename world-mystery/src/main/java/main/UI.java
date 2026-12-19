@@ -32,8 +32,8 @@ public class UI {
     }
 
     // TEXTOS
-    Font C059_20, C059_30, C059_40, C059_60, C059_80;
-    Color sombra, c1, c2, c3, c4, c5;
+    Font C059_20, C059_30, C059_40, C059_PLAIN_40, C059_60, C059_70, C059_80;
+    Color sombra, outra, c1, c2, c3, c4, c5;
     ArrayList<String> message = new ArrayList<>();
     public String currentDialogue = "";
     public boolean messageOn = false;
@@ -60,11 +60,14 @@ public class UI {
         this.gp = gp;
 
         C059_80 = new Font("C059", Font.BOLD, 80);
+        C059_70 = new Font("C059", Font.BOLD, 70);
         C059_60 = new Font("C059", Font.BOLD, 60);
+        C059_PLAIN_40 = new Font("C059", Font.PLAIN, 40);
         C059_40 = new Font("C059", Font.BOLD, 40);
         C059_30 = new Font("C059", Font.BOLD, 30);
         C059_20 = new Font("C059", Font.BOLD, 20);
         sombra = new Color(45, 45, 45);
+        outra = new Color(30, 30, 30);
         c1 = new Color(91, 31, 0);
         c2 = new Color(180, 118, 79);
         c3 = new Color(230,182,139);
@@ -536,10 +539,10 @@ public class UI {
         drawSubWindow(frameX, frameY, frameWidth, frameHeight);
 
         // TÍTULO
-        g2.setFont(C059_60);
+        g2.setFont(C059_70);
         String text = "CRIAR PERSONAGEM";
         int x = getXforCenteredText(text);
-        int y = frameX + gp.tileSize;
+        int y = frameY + gp.tileSize + gp.tileSize / 2;
 
         g2.setColor(sombra);
         g2.drawString(text, x + 3, y + 3); // sombra
@@ -548,8 +551,8 @@ public class UI {
         g2.drawString(text, x, y); // texto
 
         // MENU
-        g2.setFont(C059_30);
-        text = "NOME";
+        g2.setFont(C059_40);
+        text = "NOME:";
         x = frameX + gp.tileSize;
         y += gp.tileSize * 2;
 
@@ -558,8 +561,13 @@ public class UI {
 
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
+
+        if (!gp.campoNomeUI.isVisible()) {
+            gp.campoNomeUI.setVisible(true);
+            gp.campoNomeUI.requestFocusInWindow();
+        }
         
-        text = "GÊNERO";
+        text = "SEXO:";
         y += gp.tileSize * 2;
 
         g2.setColor(sombra);
@@ -568,7 +576,15 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
 
-        text = "COR";
+        if (!gp.campoGeneroHomemUI.isVisible()) {
+            gp.campoGeneroHomemUI.setVisible(true);
+        }
+
+        if (!gp.campoGeneroMulherUI.isVisible()) {
+            gp.campoGeneroMulherUI.setVisible(true);
+        }
+
+        text = "PELE:";
         y += gp.tileSize * 2;
 
         g2.setColor(sombra);
@@ -576,6 +592,13 @@ public class UI {
 
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
+
+        // DESENHAR PERSONAGEM
+        frameX = gp.tileSize * 12;
+        frameY = gp.tileSize * 5;
+        frameWidth = gp.tileSize * 5;
+        frameHeight = gp.tileSize * 5;
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
     }
 
     public void drawMessage() {
