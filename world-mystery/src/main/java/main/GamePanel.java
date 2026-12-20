@@ -1,5 +1,6 @@
 package main;
 
+import java.awt.Button;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -18,6 +19,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+import javax.swing.JSlider;
 import javax.swing.JTextField;
 
 import ai.PathFinder;
@@ -89,15 +91,12 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
     public final int readPapersState = 15;
 
 
-    public JTextField campoNomeUI = new JTextField();
+    public JTextField campoNomeUI;
     public JRadioButton campoGeneroHomemUI;
     public JRadioButton campoGeneroMulherUI;
     public ButtonGroup campoGeneroUI;
-        
-    public ImageIcon manNormal = new ImageIcon(getClass().getResource("/res/icon/man1.png"));
-    public ImageIcon womanNormal = new ImageIcon(getClass().getResource("/res/icon/woman1.png"));
-    public ImageIcon manSelecionado = new ImageIcon(getClass().getResource("/res/icon/man2.png"));
-    public ImageIcon womanSelecionado = new ImageIcon(getClass().getResource("/res/icon/woman2.png"));
+    public JSlider campoCorUI;
+    public JButton botaoConfirmar;
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight)); // tamanho sugerido da janela
@@ -107,24 +106,30 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         this.setFocusable(true); // coloca a janela como selecionada pelo usuário
         this.setLayout(null);
 
+        campoNomeUI = new JTextField();
         campoNomeUI.setBounds(tileSize * 6, tileSize * 5, tileSize * 4, tileSize / 2); // tamanho do botão
-        campoNomeUI.setFont(ui.C059_30); // fonte
+        campoNomeUI.setFont(ui.C059_20); // fonte
         campoNomeUI.setBackground(ui.outra); // fundo escuro
         campoNomeUI.setForeground(Color.WHITE); // texto branco
         campoNomeUI.setCaretColor(Color.WHITE); // barrinha que pisca branca
-        campoNomeUI.setBorder(BorderFactory.createLineBorder(ui.sombra, 3)); // borda branca estilo RPG
+        campoNomeUI.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(ui.sombra, 1),BorderFactory.createEmptyBorder(5, 8, 1, 8)));
         campoNomeUI.setVisible(false);
+
+        ImageIcon manNormal = new ImageIcon(getClass().getResource("/res/icon/man1.png"));
+        ImageIcon womanNormal = new ImageIcon(getClass().getResource("/res/icon/woman1.png"));
+        ImageIcon manSelecionado = new ImageIcon(getClass().getResource("/res/icon/man2.png"));
+        ImageIcon womanSelecionado = new ImageIcon(getClass().getResource("/res/icon/woman2.png"));
 
         campoGeneroHomemUI = new JRadioButton(manNormal);
         campoGeneroHomemUI.setSelectedIcon(manSelecionado);
-        campoGeneroHomemUI.setBounds(tileSize * 6, tileSize * 7, 64, 64);
+        campoGeneroHomemUI.setBounds(tileSize * 6, tileSize * 7, tileSize, tileSize);
         campoGeneroHomemUI.setVisible(false);
         campoGeneroHomemUI.setOpaque(false);
         campoGeneroHomemUI.setBorder(null);
 
         campoGeneroMulherUI = new JRadioButton(womanNormal);
         campoGeneroMulherUI.setSelectedIcon(womanSelecionado);
-        campoGeneroMulherUI.setBounds(tileSize * 8, tileSize * 7, 64, 64);
+        campoGeneroMulherUI.setBounds(tileSize * 8, tileSize * 7, tileSize, tileSize);
         campoGeneroMulherUI.setVisible(false);
         campoGeneroMulherUI.setOpaque(false);
         campoGeneroMulherUI.setBorder(null);
@@ -133,9 +138,40 @@ public class GamePanel extends JPanel implements Runnable { // herda os atributo
         campoGeneroUI.add(campoGeneroHomemUI);
         campoGeneroUI.add(campoGeneroMulherUI);
 
+        campoCorUI = new JSlider(1, 4, 1);
+        campoCorUI.setBounds(tileSize * 6, tileSize * 8 + tileSize / 2 + tileSize / 4, tileSize * 4, tileSize);
+        campoCorUI.setMajorTickSpacing(1);
+        campoCorUI.setPaintTicks(true);
+        campoCorUI.setOpaque(false);
+        campoCorUI.setVisible(false);
+        campoCorUI.setBorder(null);
+        campoCorUI.setFont(ui.C059_20);
+        campoCorUI.setBackground(ui.outra);
+        campoCorUI.setForeground(Color.WHITE);
+        campoCorUI.setFocusable(false);
+
+        botaoConfirmar = new JButton("CONFIRMAR");
+        botaoConfirmar.setBounds(tileSize * 8, tileSize * 10, tileSize, tileSize);
+        botaoConfirmar.setVisible(false);
+        botaoConfirmar.addActionListener(e -> {
+            String a = campoNomeUI.getText().trim();
+            String b = "";
+            if (campoGeneroHomemUI.isSelected()) {
+                b = "Homem";
+            } else if (campoGeneroMulherUI.isSelected()) {
+                b = "Mulher";
+            }
+            int c = campoCorUI.getValue();
+            System.out.println(a);
+            System.out.println(b);
+            System.out.println(c);
+        });
+
         this.add(campoNomeUI);
         this.add(campoGeneroHomemUI);
         this.add(campoGeneroMulherUI);
+        this.add(campoCorUI);
+        this.add(botaoConfirmar);
     }
 
     public void setupGame() {

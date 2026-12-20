@@ -593,6 +593,14 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y); // texto
 
+        if (!gp.campoCorUI.isVisible()) {
+            gp.campoCorUI.setVisible(true);
+        }
+
+        if (!gp.botaoConfirmar.isVisible()) {
+            gp.botaoConfirmar.setVisible(true);
+        }
+
         // DESENHAR PERSONAGEM
         frameX = gp.tileSize * 12;
         frameY = gp.tileSize * 5;
